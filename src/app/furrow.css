@@ -1428,7 +1428,8 @@ button,input,select,textarea { font: inherit; }
   padding:6px 2px 0;
   font-size:.52rem;
 }
-.hero-anatomy-float__foot span:last-child { color:var(--color-accent); }
+.hero-anatomy-float__foot a { color:var(--color-accent); text-decoration:none; }
+.hero-anatomy-float__foot a:hover { text-decoration:underline; text-underline-offset:3px; }
 
 @media (max-width:75rem) {
   .hero-anatomy-float {
