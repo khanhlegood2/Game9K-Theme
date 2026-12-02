@@ -54,8 +54,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <p className="footer-manifesto">Chơi để trưởng thành.<br/>Khám phá điều tốt đẹp, cùng nhau kiến tạo.</p>
             </div>
             <div className="footer-links">
-              <div><strong>Khám phá</strong><Link href="/">Thư viện game</Link><Link href="/standards">Chuẩn tuyển chọn</Link></div>
-              <div><strong>Cộng đồng</strong><Link href="/loyalty">Hành trình 9K</Link><Link href="/launchpad">Game9K Launchpad</Link></div>
+              <div><strong>Khám phá</strong><Link href="/">Thư viện game</Link><Link href="/#book">Game Book</Link><Link href="/atlas">Play Atlas</Link></div>
+              <div><strong>Hành trình</strong><Link href="/#day">Một ngày tại Game9K</Link><Link href="/loyalty">Hành trình 9K</Link><Link href="/#inspection">Hồ sơ review</Link></div>
               <div><strong>Dành cho studio</strong><Link href="/launchpad">Quy trình phát hành</Link><Link href="/standards">Tiêu chí nội dung</Link></div>
             </div>
           </div>
