@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 
 export type FolioPlateName = "heart" | "grid" | "hashmap" | "attention";
 
@@ -23,6 +26,23 @@ export function FolioExhibit({
   className?: string;
 }) {
   const meta = plateMeta[plate];
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  useEffect(() => {
+    const onFolioResize = (event: MessageEvent) => {
+      const frame = frameRef.current;
+      if (!frame || event.source !== frame.contentWindow) return;
+      const data = event.data as { folio?: string; h?: number } | null;
+      if (!data || data.folio !== plate || typeof data.h !== "number" || !Number.isFinite(data.h)) return;
+      const height = Math.max(260, Math.min(compact ? 520 : 480, Math.round(data.h)));
+      frame.style.height = height + "px";
+      if (frame.parentElement) frame.parentElement.style.height = height + "px";
+    };
+
+    window.addEventListener("message", onFolioResize);
+    return () => window.removeEventListener("message", onFolioResize);
+  }, [plate, compact]);
+
   return (
     <figure className={"folio-exhibit" + (compact ? " folio-exhibit--compact" : "") + (className ? " " + className : "")}>
       <div className="folio-exhibit__topline">
@@ -31,6 +51,7 @@ export function FolioExhibit({
       </div>
       <div className="folio-exhibit__frame">
         <iframe
+          ref={frameRef}
           src={"/folio/" + plate + ".html"}
           title={meta.title + " — interactive Folio Anatomy illustration"}
           loading="lazy"
