@@ -91,3 +91,8 @@ The current portal contains concept game profiles and sample Launchpad version s
 ## Recording project
 
 [Open the source recording and transcript project in Descript](https://web.descript.com/06ed6232-8f0e-4cda-8acd-520e472c9106/9c2e2).
+
+## 10. Interactive illustration provenance
+
+The portal reuses four explanatory interactive plates from Folio Anatomy under its MIT license: a human heart, an attention mechanism, a miniature power grid, and a hash map. They are used as editorial illustrations beside Game9K content. They are not playable games, Bible quotations, Game9K screening decisions, or measurements of player health or behaviour. Attribution and the complete MIT notice are stored at public/folio/THIRD_PARTY_NOTICES.txt.
+
