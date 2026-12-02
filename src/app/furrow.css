@@ -935,3 +935,8 @@ button,input,select,textarea { font: inherit; }
   background:var(--color-accent);
   clip-path:circle(50%);
 }
+
+.game-register__game { display:flex; align-items:flex-start; gap:var(--space-sm); }
+.game-register__number { width:24px; flex:0 0 24px; padding-top:2px; }
+.game-register__name { display:grid; gap:4px; min-width:0; }
+.game-register__learning { max-width:36ch; color:var(--color-muted); line-height:1.4; }
