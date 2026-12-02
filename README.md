@@ -48,18 +48,17 @@ The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhleg
 
 The catalogue data is local and static in src/lib/catalog.ts. This keeps the prototype usable before database credentials or production services exist.
 
-## Game9K cultural philosophy
+## Recording-grounded product direction
 
-The founder-provided **Sơ đồ triết lý văn hóa GAME9K** defines three connected levels:
+The concept recording identifies the following product anchors:
 
-| Level | Three K values | Focus |
-|---|---|---|
-| K1 — KNOW | KNOWLEDGE · KREATIVITY · KURIOSITY | INDIVIDUAL · Con người |
-| K2 — KINSHIP | KINDNESS · KEEP PROMISES · KAIZEN | TEAM · Tập thể |
-| K3 — CREATE | KINETIC · KATALYST · KINGDOM | FUTURE · Tương lai |
+- **Core content:** Scripture is the founding content axis, with New Testament parables and everyday stories as an especially memorable format.
+- **Mission:** education, human development, character, positive culture and communicating good values.
+- **Editorial filter:** do not publish violent, sexualised, degrading or otherwise harmful content, especially where children are the audience.
+- **Platform model:** a curated portal closer to Netflix than an open upload platform; studios keep creative freedom while meeting a shared Game9K standard.
+- **Production path:** existing suitable games can be screened for the initial catalogue; new concepts can seek support by version and milestone.
 
-The K spellings above are preserved as they appear in the supplied diagram. The portal presents the sequence as an individual → team → future progression. It is a cultural philosophy layer, distinct from the player-facing KNOW → CREATE → DISCOVER / COMMIT → ACT → IMPROVE / CARE → CONNECT → BUILD operating loop.
-
+The recording does not define a K1/K2/K3 vocabulary list. The homepage therefore presents these transcript-grounded anchors rather than assigning additional values to the recording.
 ## Target architecture
 
 ~~~mermaid
