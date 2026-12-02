@@ -165,3 +165,18 @@ npm run build
 ## Deployment
 
 The app is prepared for a standard Vercel Next.js deployment. Configure Game9K-Theme as a new Vercel project and use the defaults (Next.js, root directory ./). No environment variables are required for this prototype. Add Supabase and payment secrets only when those backend features are implemented.
+
+
+## Interactive Folio illustrations
+
+Game9K embeds four interactive educational plates adapted from [Folio Anatomy](https://github.com/khanhlegood2/folio-anatomy) and its [live documentation](https://ramakm.github.io/folio-anatomy/docs/):
+
+- /folio/heart.html — Parable Path thumbnail and Loyalty exhibit.
+- /folio/hashmap.html — Play Atlas catalogue/index exhibit.
+- /folio/attention.html — Standards/editorial inspection exhibit.
+- /folio/grid.html — Launchpad/studio network exhibit.
+
+The original SVG/WebGL/3D views, numbered part inspection and loupe interaction are retained inside local, same-origin iframe documents. These are explanatory illustrations, not playable Game9K games, not automated review tools, and not evidence of actual user or studio activity.
+
+Folio Anatomy is distributed under the MIT License. The required notice is preserved in public/folio/THIRD_PARTY_NOTICES.txt.
+
