@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FolioExhibit } from "@/components/FolioExhibit";
 
 const standards = [
   { id:"01", title:"Mục đích giáo dục", copy:"Mỗi game cần nói rõ người chơi sẽ học, hiểu, luyện tập hoặc phát triển điều gì. Giải trí vẫn quan trọng, nhưng không phải mục đích rỗng." },
@@ -15,10 +16,13 @@ export default function StandardsPage() {
   return (
     <main>
       <section className="page-hero">
-        <div className="container">
-          <p className="page-kicker">THE GAME9K STANDARD</p>
+        <div className="container page-hero-grid">
+          <div className="page-hero-copy">
+<p className="page-kicker">THE GAME9K STANDARD</p>
           <h1>Không phải game nào<br/>cũng lên kệ.<br/><em>Và đó là chủ đích.</em></h1>
           <p className="page-lead">Game9K vận hành như một nhà tuyển chọn: đưa đến người chơi những trải nghiệm có mục đích, phù hợp độ tuổi và được review theo một chuẩn minh bạch.</p>
+          </div>
+          <FolioExhibit plate="attention" label="GAME9K / EDITORIAL INSPECTION" description="Mô hình attention tương tác như một minh họa về việc tập trung và cân nhắc tín hiệu; không phải công cụ kiểm duyệt tự động." />
         </div>
       </section>
       <section className="content-section">
