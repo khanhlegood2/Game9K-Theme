@@ -1357,3 +1357,109 @@ button,input,select,textarea { font: inherit; }
   .anatomy-game-art__credit { right:7px; bottom:7px; font-size:.48rem; }
   .anatomy-game-art--detail { height:340px; }
 }
+
+
+/* Homepage hero — the arcade cabinet is a floating object study over the map artwork. */
+.hero-anatomy-float {
+  position:absolute;
+  z-index:4;
+  top:24px;
+  right:clamp(14px,4.5%,38px);
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  width:clamp(230px,47%,390px);
+  height:clamp(250px,29vw,355px);
+  padding:8px;
+  overflow:hidden;
+  border:1px solid color-mix(in oklab,var(--color-ink) 18%,transparent);
+  border-radius:5px;
+  background:var(--color-paper);
+  box-shadow:
+    0 22px 50px rgb(31 28 24 / 20%),
+    0 5px 14px rgb(31 28 24 / 12%),
+    inset 0 1px 0 rgb(255 255 255 / 82%);
+  transform:rotate(1.15deg);
+  transform-origin:75% 50%;
+  transition:transform 280ms var(--ease-out),box-shadow 280ms var(--ease-out);
+}
+.hero-anatomy-float:hover {
+  transform:translateY(-4px) rotate(0deg);
+  box-shadow:0 28px 60px rgb(31 28 24 / 24%),0 7px 18px rgb(31 28 24 / 14%);
+}
+.hero-anatomy-float__head,
+.hero-anatomy-float__foot {
+  display:flex;
+  flex:0 0 auto;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  min-width:0;
+  color:var(--color-muted);
+  font-family:var(--font-outlier);
+  font-size:.56rem;
+  letter-spacing:.075em;
+  line-height:1.25;
+  white-space:nowrap;
+}
+.hero-anatomy-float__head {
+  min-height:24px;
+  padding:0 2px 7px;
+}
+.hero-anatomy-float__head strong {
+  overflow:hidden;
+  color:var(--color-ink);
+  font-size:.59rem;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-overflow:ellipsis;
+}
+.hero-anatomy-float iframe {
+  display:block;
+  flex:1 1 auto;
+  width:100%;
+  min-width:0;
+  min-height:0;
+  border:1px solid color-mix(in oklab,var(--color-ink) 10%,transparent);
+  background:#f2f2ef;
+}
+.hero-anatomy-float__foot {
+  min-height:21px;
+  padding:6px 2px 0;
+  font-size:.52rem;
+}
+.hero-anatomy-float__foot span:last-child { color:var(--color-accent); }
+
+@media (max-width:75rem) {
+  .hero-anatomy-float {
+    right:3.5%;
+    width:49%;
+    height:clamp(245px,31vw,330px);
+  }
+}
+@media (max-width:60rem) {
+  .hero-anatomy-float {
+    top:18px;
+    right:4%;
+    width:min(48%,390px);
+    height:clamp(250px,39vw,320px);
+  }
+}
+@media (max-width:40rem) {
+  .hero-art { min-height:340px; }
+  .hero-anatomy-float {
+    top:12px;
+    right:12px;
+    width:min(72%,286px);
+    height:190px;
+    padding:6px;
+    transform:rotate(.8deg);
+  }
+  .hero-anatomy-float:hover { transform:translateY(-2px) rotate(0deg); }
+  .hero-anatomy-float__head { min-height:20px; padding-bottom:5px; font-size:.48rem; }
+  .hero-anatomy-float__head strong { font-size:.5rem; }
+  .hero-anatomy-float__foot { min-height:17px; padding-top:4px; font-size:.44rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .hero-anatomy-float,.hero-anatomy-float:hover { transition:none; transform:none; }
+}
