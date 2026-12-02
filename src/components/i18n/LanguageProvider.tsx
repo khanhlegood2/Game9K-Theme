@@ -16,7 +16,7 @@ const LanguageContext = createContext<LanguageContextValue>({
 });
 
 const STORAGE_KEY = "game9k-language";
-const ATTRIBUTE_KEYS = ["aria-label", "aria-description", "title", "alt", "placeholder", "data-tooltip"];
+const ATTRIBUTE_KEYS = ["aria-label", "aria-description", "title", "alt", "placeholder", "data-tooltip", "content"];
 
 function normalise(value: string) {
   return value.replace(/\s+/g, " ").trim();
@@ -78,6 +78,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
     if (!document.body) return;
 
+    applyLanguage(document.head, language);
     applyLanguage(document.body, language);
 
     const observer = new MutationObserver((records) => {
