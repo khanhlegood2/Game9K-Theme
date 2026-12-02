@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FolioExhibit } from "@/components/FolioExhibit";
 
 const stages = [
   { label: "MINDSET", title: "Know · Create · Discover", copy: "Học một điều mới, thử sáng tạo và khám phá một góc nhìn khác." },
@@ -10,10 +11,13 @@ export default function LoyaltyPage() {
   return (
     <main>
       <section className="page-hero">
-        <div className="container">
-          <p className="page-kicker">GAME9K · PLAYER JOURNEY</p>
+        <div className="container page-hero-grid">
+          <div className="page-hero-copy">
+<p className="page-kicker">GAME9K · PLAYER JOURNEY</p>
           <h1>Tiến bộ là<br/><em>phần thưởng.</em></h1>
           <p className="page-lead">Một hệ thống loyalty lấy cảm hứng từ động lực học tập của Duolingo — nhưng đặt chất lượng trải nghiệm, sự cân bằng và giá trị người chơi tạo ra lên trước thời gian online.</p>
+          </div>
+          <FolioExhibit plate="heart" label="GAME9K / HEALTHY PLAYER RHYTHM" description="Mô hình trái tim vận hành như một ẩn dụ về nhịp điệu cân bằng và sự quan tâm đến con người; không phải dữ liệu sức khỏe người chơi." />
         </div>
       </section>
       <section className="content-section">
