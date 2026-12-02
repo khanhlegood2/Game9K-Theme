@@ -135,7 +135,8 @@ The final policy, age-rating scheme, and theology review process need approval f
 ### P0 — portal prototype
 - [x] Establish Next.js App Router and the Furrow visual system.
 - [x] Demonstrate curated rails, filters, concept game pages, loyalty, launchpad, standards, and the Play Atlas.
-- [ ] Replace concept artwork and text with verified game assets and editorial records.
+- [x] Replace all six concept-game covers with local interactive Anatomy figures.
+- [ ] Replace illustrative game descriptions with verified game assets and approved editorial records when those are available.
 
 ### P1 — catalogue and screening
 - [ ] Supabase schema, row-level security, audit events, storage for game builds and review evidence.
@@ -196,7 +197,7 @@ These are animated editorial illustrations, not playable Game9K games or evidenc
 
 Game9K embeds four interactive educational plates adapted from [Folio Anatomy](https://github.com/khanhlegood2/folio-anatomy) and its [live documentation](https://ramakm.github.io/folio-anatomy/docs/):
 
-- /folio/heart.html — Parable Path thumbnail and Loyalty exhibit.
+- /folio/heart.html — Loyalty exhibit.
 - /folio/hashmap.html — Play Atlas catalogue/index exhibit.
 - /folio/attention.html — Standards/editorial inspection exhibit.
 - /folio/grid.html — Launchpad/studio network exhibit.
