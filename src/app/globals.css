@@ -531,3 +531,201 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   .atlas-zone-index-item, .atlas-zone, .atlas-pin { transition: none !important; }
 }
+
+
+/* --------------------------------------------------------------------------
+   Responsive system: laptop, tablet and mobile
+   Keep every layout fluid, prevent long labels from forcing horizontal scroll,
+   and preserve touch-friendly controls at narrow widths.
+   -------------------------------------------------------------------------- */
+:where(.container) { min-width: 0; }
+:where(.section, .featured-section, .atlas-section) { min-width: 0; }
+:where(.hero-grid, .featured-grid, .content-two-col, .game-detail-top,
+       .launchpad-band-inner, .loyalty-map, .standards-grid, .game-grid,
+       .atlas-zone-index, .atlas-process) > * { min-width: 0; }
+:where(p, li, .game-card-info, .featured-copy, .page-lead) {
+  overflow-wrap: anywhere;
+}
+:where(button, .button, input, select, textarea) { max-width: 100%; }
+:where(table) { max-width: 100%; }
+:where(pre, code) { overflow-wrap: anywhere; }
+
+@media (min-width: 761px) and (max-width: 1100px) {
+  :root { --gutter: clamp(22px, 3vw, 36px); }
+  .nav-inner { gap: 14px; }
+  .main-nav { gap: clamp(10px, 1.5vw, 18px); }
+  .main-nav a { font-size: .78rem; white-space: nowrap; }
+  .nav-actions { gap: 9px; }
+  .nav-actions .button { padding-inline: 12px; }
+  .hero-grid { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: 28px; }
+  .hero-copy h1 { font-size: clamp(3.2rem, 6.2vw, 5.4rem); }
+  .hero-art { min-height: clamp(360px, 43vw, 470px); }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; }
+  .featured-grid { gap: 38px; }
+  .featured-art { min-height: 420px; }
+  .atlas-zone-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .atlas-zone-index-item:nth-child(4) { border-left: 0; padding-left: 0; }
+  .atlas-zone-index-item:nth-child(n+4) { border-top: 1px solid var(--rule); }
+  .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 760px) {
+  :root { --gutter: 20px; --s7: 36px; --s8: 48px; --s9: 64px; --s10: 76px; }
+  .container { padding-inline: var(--gutter); }
+  .site-header { position: sticky; }
+  .nav-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    min-height: 0;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+  .brand { order: 0; min-width: 0; gap: 8px; }
+  .brand-mark { width: 32px; height: 32px; }
+  .brand-word { font-size: 1.18rem; }
+  .nav-actions {
+    order: 1;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+    margin-left: auto;
+    gap: 7px;
+  }
+  .nav-actions .button { min-height: 38px; padding-inline: 12px; white-space: nowrap; }
+  .main-nav {
+    order: 2;
+    display: flex;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 0 2px;
+    gap: 8px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a {
+    flex: 0 0 auto;
+    padding: 8px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper-2);
+    font-size: .78rem;
+    white-space: nowrap;
+  }
+  .hero-grid, .featured-grid, .content-two-col, .game-detail-top,
+  .launchpad-band-inner, .loyalty-map { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy h1 { font-size: clamp(3rem, 11vw, 5rem); }
+  .hero-art-wrap { width: 100%; max-width: 620px; }
+  .hero-art { min-height: clamp(300px, 74vw, 440px); }
+  .hero-art-copy strong { font-size: clamp(2rem, 9vw, 3.6rem); }
+  .section-heading-row { align-items: flex-start; }
+  .catalog-toolbar { align-items: stretch; }
+  .category-tabs { width: 100%; }
+  .game-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .game-art { min-height: 0; }
+  .featured-art { min-height: clamp(300px, 70vw, 430px); }
+  .nine-k-card { grid-template-columns: 34px minmax(0, 1fr) 42px; gap: 10px; }
+  .nine-k-card p { overflow-wrap: anywhere; }
+  .footer-main { gap: 28px; }
+  .footer-links { min-width: 0; }
+  .game-detail-top { gap: 28px; }
+  .game-detail-art { min-height: 300px; }
+  .game-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .standards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-map-stage { max-width: 100%; }
+  .atlas-map { min-width: 720px; }
+  .atlas-zone-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-process { grid-template-columns: 1fr; }
+  .page-hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 480px) {
+  :root { --gutter: 16px; }
+  html { font-size: 15px; }
+  .container { padding-inline: 16px; }
+  .nav-inner { gap: 8px; }
+  .brand { flex: 0 1 auto; }
+  .brand-mark { width: 29px; height: 29px; font-size: .9rem; }
+  .brand-word { font-size: 1.05rem; }
+  .nav-actions { flex: 1 1 auto; gap: 5px; }
+  .nav-actions .button {
+    min-height: 34px;
+    padding-inline: 9px;
+    font-size: .7rem;
+    gap: 5px;
+  }
+  .language-toggle { gap: 2px; padding: 2px 3px; }
+  .language-toggle button { min-height: 25px; padding-inline: 4px; font-size: .58rem; }
+  .main-nav { gap: 6px; }
+  .main-nav a { padding: 7px 9px; font-size: .72rem; }
+  .hero-section { padding-block: 42px 50px; }
+  .hero-copy h1 { font-size: clamp(2.65rem, 13vw, 4rem); }
+  .hero-kicker { margin-bottom: 20px; }
+  .hero-lead { margin-top: 20px; font-size: 1rem; }
+  .hero-actions { align-items: stretch; flex-direction: column; gap: 12px; }
+  .hero-actions .button { width: 100%; }
+  .hero-note { margin-top: 26px; align-items: flex-start; }
+  .hero-art { min-height: 300px; }
+  .hero-art-top, .hero-art-bottom { font-size: .53rem; }
+  .hero-gate { top: 34%; }
+  .hero-art-copy { bottom: 10%; }
+  .hero-coordinate { right: 6%; bottom: 7%; font-size: .52rem; }
+  .section, .featured-section, .atlas-section { padding-block: 56px; }
+  .section-heading { margin-bottom: 28px; }
+  .section-heading-row { gap: 12px; }
+  .section-intro { font-size: .94rem; }
+  .catalog-toolbar { gap: 12px; margin-bottom: 22px; }
+  .category-tabs { gap: 5px; }
+  .filter-chip { padding: 7px 10px; font-size: .72rem; }
+  .game-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .game-art { aspect-ratio: 1.35 / 1; }
+  .game-card h3 { font-size: 1.2rem; }
+  .featured-grid { gap: 26px; }
+  .featured-art { min-height: 280px; }
+  .featured-art-title { font-size: clamp(2.7rem, 14vw, 4.4rem); }
+  .featured-detail { grid-template-columns: 88px minmax(0, 1fr); gap: 10px; }
+  .nine-k-card { grid-template-columns: 25px minmax(0, 1fr); padding: 18px 14px; }
+  .nine-k-symbol { display: none; }
+  .nine-k-card h3 { font-size: 1rem; }
+  .nine-k-card p { font-size: .76rem; }
+  .flow-footer { align-items: flex-start; flex-direction: column; }
+  .launchpad-band-inner { padding-block: 48px; }
+  .launchpad-band h2 { font-size: clamp(2.5rem, 12vw, 3.8rem); }
+  .footer-main { flex-direction: column; }
+  .footer-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .footer-bottom { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .content-two-col { gap: 22px; }
+  .game-detail-top { padding-block: 32px 48px; gap: 22px; }
+  .game-detail-art { min-height: 260px; }
+  .game-facts { grid-template-columns: minmax(0, 1fr); }
+  .version-row { grid-template-columns: minmax(0, 1fr); }
+  .standards-grid { grid-template-columns: minmax(0, 1fr); }
+  .standard-item.wide { grid-column: auto; }
+  .loyalty-card { min-height: 170px; }
+  .atlas-heading { margin-bottom: 26px; }
+  .atlas-caption { padding: 11px 13px; }
+  .atlas-legend { gap: 10px 14px; font-size: .7rem; }
+  .atlas-zone-index { grid-template-columns: minmax(0, 1fr); }
+  .atlas-zone-index-item,
+  .atlas-zone-index-item + .atlas-zone-index-item,
+  .atlas-zone-index-item:nth-child(odd) { border-left: 0; padding: 13px 0; }
+  .atlas-zone-index-item:nth-child(n+2) { border-top: 1px solid var(--rule); }
+  .page-hero-actions { flex-wrap: wrap; }
+  .page-hero-actions .button { width: 100%; }
+  .folio-exhibit__frame { max-width: 100%; }
+}
+
+@media (max-width: 360px) {
+  .brand-word { font-size: .98rem; }
+  .nav-actions .button { padding-inline: 7px; font-size: .66rem; }
+  .language-toggle button { padding-inline: 3px; font-size: .54rem; }
+  .hero-copy h1 { font-size: 2.55rem; }
+  .game-meta { gap: 6px; font-size: .68rem; }
+}
