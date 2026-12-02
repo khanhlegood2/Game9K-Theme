@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { GameAtlas } from "@/components/GameAtlas";
+import { FolioExhibit } from "@/components/FolioExhibit";
 
 export const metadata = {
   title: "Game9K Play Atlas — Bản đồ thế giới game",
@@ -10,14 +11,17 @@ export default function AtlasPage() {
   return (
     <main>
       <section className="page-hero atlas-page-hero">
-        <div className="container">
-          <p className="page-kicker">GAME9K / FIELD SHEET 001</p>
-          <h1>Map a world of<br/><em>better play.</em></h1>
-          <p className="page-lead">Một bản đồ biên tập của Game9K: từ những câu chuyện khơi mở lòng trắc ẩn đến khoa học, tư duy, sáng tạo và hợp tác. Studio có thể tự do tạo nên thế giới riêng — nhưng mọi phiên bản đều đi qua cổng review trước khi được xuất bản.</p>
-          <div style={{display:"flex",gap:18,flexWrap:"wrap",marginTop:28}}>
-            <Link className="button button-dark" href="/">Khám phá thư viện <span>↗</span></Link>
-            <Link className="text-link" href="/standards">Cách Game9K tuyển chọn</Link>
+        <div className="container page-hero-grid">
+          <div className="page-hero-copy">
+            <p className="page-kicker">GAME9K / FIELD SHEET 001</p>
+            <h1>Map a world of<br/><em>better play.</em></h1>
+            <p className="page-lead">Một bản đồ biên tập của Game9K: từ những câu chuyện khơi mở lòng trắc ẩn đến khoa học, tư duy, sáng tạo và hợp tác. Studio có thể tự do tạo nên thế giới riêng — nhưng mọi phiên bản đều đi qua cổng review trước khi được xuất bản.</p>
+            <div className="page-hero-actions">
+              <Link className="button button-dark" href="/">Khám phá thư viện <span>↗</span></Link>
+              <Link className="text-link" href="/standards">Cách Game9K tuyển chọn</Link>
+            </div>
           </div>
+          <FolioExhibit plate="hashmap" label="GAME9K / CATALOGUE INDEX" description="Một mô hình sắp xếp và tra cứu tương tác — gợi hình cho thư viện game được tuyển chọn." />
         </div>
       </section>
       <GameAtlas standalone />
