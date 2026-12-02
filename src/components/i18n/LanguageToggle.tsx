@@ -11,18 +11,20 @@ export function LanguageToggle() {
         type="button"
         className={language === "vi" ? "is-active" : ""}
         aria-pressed={language === "vi"}
+        aria-label="Tiếng Việt"
         onClick={() => setLanguage("vi")}
       >
-        VI
+        🇻🇳 Tiếng Việt
       </button>
       <span aria-hidden="true">/</span>
       <button
         type="button"
         className={language === "en" ? "is-active" : ""}
         aria-pressed={language === "en"}
+        aria-label="English"
         onClick={() => setLanguage("en")}
       >
-        EN
+        🇬🇧 English
       </button>
     </div>
   );
