@@ -15,6 +15,7 @@ export const metadata: Metadata = {
 
 const nav = [
   { href: "/", label: "Khám phá" },
+  { href: "/atlas", label: "Play Atlas" },
   { href: "/standards", label: "Chuẩn Game9K" },
   { href: "/loyalty", label: "Hành trình 9K" },
   { href: "/launchpad", label: "Launchpad" }
