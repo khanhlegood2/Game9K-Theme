@@ -62,7 +62,19 @@ The supplied diagram gives the three connected layers:
 
 The prototype uses this as a platform-level learning loop rather than only as decorative branding.
 
-## 7. Editorial and safety questions to resolve
+## 7. Game9K cultural philosophy
+
+The founder-provided **Sơ đồ triết lý văn hóa GAME9K** defines three connected levels. The original K spellings are preserved:
+
+| Level | Three K values | Focus |
+|---|---|---|
+| K1 — KNOW | KNOWLEDGE · KREATIVITY · KURIOSITY | INDIVIDUAL · Con người |
+| K2 — KINSHIP | KINDNESS · KEEP PROMISES · KAIZEN | TEAM · Tập thể |
+| K3 — CREATE | KINETIC · KATALYST · KINGDOM | FUTURE · Tương lai |
+
+This is the cultural philosophy layer: individual growth develops into team culture and then into future-oriented creation. It is distinct from the operating loop above, which describes the player's learning and action journey.
+
+## 8. Editorial and safety questions to resolve
 
 Before production launch, the founding team should approve:
 
@@ -73,7 +85,7 @@ Before production launch, the founding team should approve:
 5. How children and guardians report a problem, how quickly it is handled, and how a game can be suspended.
 6. Whether Launchpad supports grants, sponsorship, reward-based support, revenue share, debt, equity, or another instrument — and the legal basis for each.
 
-## 8. Prototype boundaries
+## 9. Prototype boundaries
 
 The current portal contains concept game profiles and sample Launchpad version stages. They are clearly marked as illustrative. It does not yet contain playable games, authenticated studio submissions, user accounts, a real screening workflow, loyalty balances, payment processing, live funding rounds, or reward redemption.
 
