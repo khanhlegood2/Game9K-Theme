@@ -438,7 +438,79 @@ pairs.push(
   ["Không có game nào trong danh sách này được xác nhận là đã phát hành hoặc đã vượt qua quy trình review.", "No game in this list is confirmed as released or as having passed review."]
 );
 
-export const viToEn: Record<string, string> = Object.fromEntries(pairs);
+
+const reversed = new Set([
+  "One day, across the game world\u0000Một ngày trong thế giới game",
+  "A Day at Game9K\u0000Một ngày tại Game9K",
+  "The heart, as a double pump\u0000Trái tim như một máy bơm kép",
+  "The grid, as a miniature\u0000Lưới điện thu nhỏ",
+  "The hash map, as a sorting office\u0000Hash map như một bưu cục phân loại",
+  "Attention, as an assay bench\u0000Attention như một bàn thí nghiệm",
+  "Plate II\u0000Tấm II",
+  "Plate III\u0000Tấm III",
+  "Plate IV\u0000Tấm IV",
+  "Plate I\u0000Tấm I",
+  "Map a world of\u0000Lập bản đồ thế giới",
+  "better play.\u0000trò chơi tốt đẹp hơn.",
+  "Review gate\u0000Cổng review",
+  "Content, age and safety\u0000Nội dung, độ tuổi và an toàn",
+  "Studio yard\u0000Khu studio",
+  "Submit a game version\u0000Gửi một game version",
+  "The curated grounds\u0000Vùng game được tuyển chọn",
+  "A library with a point of view\u0000Thư viện có định hướng biên tập",
+  "Game9K / Field sheet 001\u0000Game9K / Tờ bản đồ 001",
+  "Play with purpose\u0000Chơi có mục đích",
+  "Concept map · Editorial taxonomy, not a geographic map\u0000Bản đồ concept · Phân loại biên tập, không phải bản đồ địa lý",
+  "THE GAME9K PRINCIPLE\u0000NGUYÊN TẮC GAME9K"
+]);
+const finalPairs = pairs.filter(([vi, en]) => !reversed.has(vi + "\u0000" + en));
+finalPairs.push(
+  ["Ngôn ngữ", "Language"],
+  ["Một ngày trong thế giới game", "One day, across the game world"],
+  ["Một ngày tại Game9K", "A Day at Game9K"],
+  ["Trái tim như một máy bơm kép", "The heart, as a double pump"],
+  ["Lưới điện thu nhỏ", "The grid, as a miniature"],
+  ["Hash map như một bưu cục phân loại", "The hash map, as a sorting office"],
+  ["Attention như một bàn thí nghiệm", "Attention, as an assay bench"],
+  ["Tấm II", "Plate II"],
+  ["Tấm III", "Plate III"],
+  ["Tấm IV", "Plate IV"],
+  ["Tấm I", "Plate I"],
+  ["Lập bản đồ thế giới", "Map a world of"],
+  ["trò chơi tốt đẹp hơn.", "better play."],
+  ["Cổng review", "Review gate"],
+  ["Nội dung, độ tuổi và an toàn", "Content, age and safety"],
+  ["Khu studio", "Studio yard"],
+  ["Gửi một game version", "Submit a game version"],
+  ["Vùng game được tuyển chọn", "The curated grounds"],
+  ["Thư viện có định hướng biên tập", "A library with a point of view"],
+  ["Game9K / Tờ bản đồ 001", "Game9K / Field sheet 001"],
+  ["Chơi có mục đích", "Play with purpose"],
+  ["Bản đồ concept · Phân loại biên tập, không phải bản đồ địa lý", "Concept map · Editorial taxonomy, not a geographic map"],
+  ["NGUYÊN TẮC GAME9K", "THE GAME9K PRINCIPLE"],
+  ["Sổ game", "The game book"],
+  ["Hồ sơ review Game9K", "Game9K review record"],
+  ["Chỉ là concept · Chưa phê duyệt phát hành", "Concept only · No release approval"],
+  ["Bản nháp · Chưa review", "Draft · Not reviewed"],
+  ["Nhấn và kéo", "Press and pull"],
+  ["Nhấn, sau đó kéo ← →", "Press, then pull ← →"],
+  ["Kính khi đang được giữ", "The glass while it is held"],
+  ["Vị trí nghỉ", "Where it rests"],
+  ["Lực kéo từ điểm nhấn đến ngón tay", "The pull, from where I pressed to the finger"],
+  ["Ở trạng thái nghỉ", "At rest"],
+  ["Đang nhấn", "Pressed"],
+  ["Đang đàn hồi trở lại", "Springing back"],
+  ["Nút kính trên giàn thử: nhấn Space để nhấn hoặc thả, dùng phím mũi tên để di chuyển ngón tay và kéo", "Glass button on a test rig: Space presses or lets go, arrow keys move the finger and pull"],
+  ["FIGURE · ARCADE CABINET", "MÔ HÌNH · ARCADE CABINET"],
+  ["ANATOMY / INTERACTIVE FIGURE", "ANATOMY / HÌNH MINH HỌA TƯƠNG TÁC"],
+  ["FIGURE · RIPPLE TANK", "MÔ HÌNH · BỂ SÓNG"],
+  ["FIGURE · DIAL INDICATOR", "MÔ HÌNH · ĐỒNG HỒ ĐO"],
+  ["FIGURE · RAPTOR 2 ENGINE", "MÔ HÌNH · ĐỘNG CƠ RAPTOR 2"],
+  ["FIGURE · DESK COMPUTER", "MÔ HÌNH · MÁY TÍNH BÀN"],
+  ["FIGURE · PUSH BUTTON", "MÔ HÌNH · NÚT NHẤN"]
+);
+
+export const viToEn: Record<string, string> = Object.fromEntries(finalPairs);
 export const enToVi: Record<string, string> = Object.fromEntries(
-  pairs.filter(([vi, en]) => vi !== en).map(([vi, en]) => [en, vi])
+  finalPairs.filter(([vi, en]) => vi !== en).map(([vi, en]) => [en, vi])
 );
