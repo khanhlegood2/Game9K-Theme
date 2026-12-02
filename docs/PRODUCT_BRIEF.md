@@ -62,18 +62,17 @@ The supplied diagram gives the three connected layers:
 
 The prototype uses this as a platform-level learning loop rather than only as decorative branding.
 
-## 7. Game9K cultural philosophy
+## 7. Recording-grounded product direction
 
-The founder-provided **Sơ đồ triết lý văn hóa GAME9K** defines three connected levels. The original K spellings are preserved:
+The concept recording identifies the following product anchors:
 
-| Level | Three K values | Focus |
-|---|---|---|
-| K1 — KNOW | KNOWLEDGE · KREATIVITY · KURIOSITY | INDIVIDUAL · Con người |
-| K2 — KINSHIP | KINDNESS · KEEP PROMISES · KAIZEN | TEAM · Tập thể |
-| K3 — CREATE | KINETIC · KATALYST · KINGDOM | FUTURE · Tương lai |
+- **Core content:** Scripture is the founding content axis, with New Testament parables and everyday stories as an especially memorable format.
+- **Mission:** education, human development, character, positive culture and communicating good values.
+- **Editorial filter:** do not publish violent, sexualised, degrading or otherwise harmful content, especially where children are the audience.
+- **Platform model:** a curated portal closer to Netflix than an open upload platform; studios keep creative freedom while meeting a shared Game9K standard.
+- **Production path:** existing suitable games can be screened for the initial catalogue; new concepts can seek support by version and milestone.
 
-This is the cultural philosophy layer: individual growth develops into team culture and then into future-oriented creation. It is distinct from the operating loop above, which describes the player's learning and action journey.
-
+The recording does not define a K1/K2/K3 vocabulary list. The website therefore presents these transcript-grounded anchors rather than assigning additional values to the recording.
 ## 8. Editorial and safety questions to resolve
 
 Before production launch, the founding team should approve:
