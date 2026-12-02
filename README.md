@@ -206,3 +206,10 @@ The original SVG/WebGL/3D views, numbered part inspection and loupe interaction 
 
 Folio Anatomy is distributed under the MIT License. The required notice is preserved in public/folio/THIRD_PARTY_NOTICES.txt.
 
+
+
+## Homepage floating Test Rig
+
+The homepage hero's floating object study uses the interactive **Test Rig / Press and pull** figure from [khanhlegood2/anatomy/examples/test-rig](https://github.com/khanhlegood2/anatomy/tree/main/examples/test-rig). The React/SVG source is ported into `src/components/test-rig/`, preserving the spring physics, pointer/touch drag, automatic in-view demonstration, live dial/readout and keyboard controls.
+
+The Test Rig is rendered as a native React component in the hero rather than an iframe. The six game catalogue thumbnails remain mapped to their own Anatomy figures.
