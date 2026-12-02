@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from "react";
 import type { Language } from "@/i18n/translations";
 import { enToVi, viToEn } from "@/i18n/translations";
+import { getStoredValue, setStoredValue } from "@/lib/indexedDb";
 
 type LanguageContextValue = {
   language: Language;
@@ -15,7 +16,6 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLanguage: () => undefined
 });
 
-const STORAGE_KEY = "game9k-language";
 const ATTRIBUTE_KEYS = ["aria-label", "aria-description", "title", "alt", "placeholder", "data-tooltip", "content"];
 
 function normalise(value: string) {
@@ -68,20 +68,19 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLanguage = useCallback((next: Language) => {
     setLanguageState(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      // Language selection still works when storage is unavailable.
-    }
+    void setStoredValue("game9k-language", next).catch(() => {
+      // The selected language remains active for this session if IndexedDB is unavailable.
+    });
   }, []);
 
   useEffect(() => {
-    try {
-      const saved = window.localStorage.getItem(STORAGE_KEY);
-      if (saved === "vi" || saved === "en") setLanguageState(saved);
-    } catch {
-      // Keep Vietnamese as the default.
-    }
+    let active = true;
+    void getStoredValue<Language>("game9k-language").then((saved) => {
+      if (active && (saved === "vi" || saved === "en")) setLanguageState(saved);
+    }).catch(() => {
+      // Keep Vietnamese as the default if IndexedDB is unavailable.
+    });
+    return () => { active = false; };
   }, []);
 
   useEffect(() => {
