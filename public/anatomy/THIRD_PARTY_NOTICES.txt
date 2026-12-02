@@ -1,4 +1,4 @@
-Arcade Cabinet source reference requested for the homepage hero:
+Arcade Cabinet source reference for the Parable Path concept thumbnail:
 https://github.com/khanhlegood2/anatomy/tree/main/examples/arcade-cabinet
 
 The arcade-cabinet-light.html source blob in this fork matches the adapted figure byte-for-byte before the local Game9K embed wrapper and this attribution comment are applied.
