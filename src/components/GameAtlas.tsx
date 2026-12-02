@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AtlasMagnifier } from "@/components/AtlasMagnifier";
 
 function contourPath(index: number, variant: number) {
   const points: string[] = [];
@@ -36,6 +37,7 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
         )}
 
         <figure className="atlas-figure">
+          <AtlasMagnifier>
           <div className="atlas-map-stage" tabIndex={0} role="region" aria-label="Bản đồ tương tác Game9K. Có thể cuộn ngang để xem toàn bộ bản đồ.">
             <svg className="atlas-map" viewBox="0 0 1400 780" role="group" aria-labelledby="atlas-title atlas-desc">
               <title id="atlas-title">Game9K Play Atlas — bản đồ các vùng trải nghiệm game</title>
@@ -163,6 +165,7 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
               </g>
             </svg>
           </div>
+          </AtlasMagnifier>
           <figcaption className="atlas-caption">
             <span>Game9K Play Atlas / 001</span>
             <span>Concept map · Editorial taxonomy, not a geographic map</span>
