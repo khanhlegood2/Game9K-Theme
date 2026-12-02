@@ -72,7 +72,17 @@ The concept recording identifies the following product anchors:
 - **Platform model:** a curated portal closer to Netflix than an open upload platform; studios keep creative freedom while meeting a shared Game9K standard.
 - **Production path:** existing suitable games can be screened for the initial catalogue; new concepts can seek support by version and milestone.
 
-The recording does not define a K1/K2/K3 vocabulary list. The website therefore presents these transcript-grounded anchors rather than assigning additional values to the recording.
+The K1–K3 vocabulary below is retained from the founder-provided cultural diagram and is distinct from the recording-grounded product direction.
+## 7. K1–K3 cultural vocabulary
+
+| Level | Keywords | Scope |
+|---|---|---|
+| K1 — KNOW | KNOWLEDGE · KREATIVITY · KURIOSITY | INDIVIDUAL · Con người |
+| K2 — KINSHIP | KINDNESS · KEEP PROMISES · KAIZEN | TEAM · Tập thể |
+| K3 — CREATE | KINETIC · KATALYST · KINGDOM | FUTURE · Tương lai |
+
+The original spellings from the Game9K cultural diagram are preserved.
+
 ## 8. Editorial and safety questions to resolve
 
 Before production launch, the founding team should approve:
@@ -95,4 +105,8 @@ The current portal contains concept game profiles and sample Launchpad version s
 ## 10. Interactive illustration provenance
 
 The portal reuses four explanatory interactive plates from Folio Anatomy under its MIT license: a human heart, an attention mechanism, a miniature power grid, and a hash map. They are used as editorial illustrations beside Game9K content. They are not playable games, Bible quotations, Game9K screening decisions, or measurements of player health or behaviour. Attribution and the complete MIT notice are stored at public/folio/THIRD_PARTY_NOTICES.txt.
+
+## 11. Interactive Anatomy illustrations
+
+All six concept games use a distinct interactive figure adapted from [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy): Parable Path (arcade cabinet), Seed & Seasons (ripple tank), Wisdom Workshop (dial indicator), River of Courage (Raptor 2 engine), Wordbuilders (desk computer), and Kindred Quest (push button). The figures retain the source projects' SVG animations and pointer/keyboard interactions. They are illustrations only, not playable games. Complete MIT notices are stored in public/anatomy/THIRD_PARTY_NOTICES.txt and in each adapted HTML file.
 
