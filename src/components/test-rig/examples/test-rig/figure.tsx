@@ -1,7 +1,6 @@
 import { Plate } from "../../kit/react/draw";
 import { StretchArt } from "./art";
 import { readoutOf, PULLED } from "./rig";
-import "./stretch.css";
 
 export function TestRigFigure() {
   return (
