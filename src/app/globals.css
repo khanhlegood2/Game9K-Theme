@@ -475,7 +475,7 @@ p { text-wrap: pretty; }
 .atlas-yard-cross { stroke: var(--atlas-pin-paper); stroke-width: 2; }
 .atlas-map-label { font-family: var(--body); font-size: 15px; font-weight: 600; fill: var(--atlas-label); letter-spacing: .15px; }
 .atlas-map-small { font-family: var(--body); font-size: 12px; fill: var(--atlas-muted); }
-.atlas-sheet-code { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; }
+.atlas-sheet-code { font-family: var(--body); font-size: 12px; letter-spacing: 0; }
 .atlas-library-label { font-family: var(--display); font-size: 24px; font-weight: 700; fill: var(--atlas-ink); letter-spacing: -.8px; }
 .atlas-library-sub { font-family: var(--body); font-size: 14px; fill: var(--atlas-muted); }
 .atlas-annotation-rule { stroke: var(--atlas-boundary); stroke-width: 2; }
