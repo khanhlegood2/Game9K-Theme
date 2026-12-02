@@ -48,6 +48,16 @@ The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhleg
 
 The catalogue data is local and static in src/lib/catalog.ts. This keeps the prototype usable before database credentials or production services exist.
 
+## K1–K3 cultural vocabulary
+
+| Level | Keywords | Scope |
+|---|---|---|
+| K1 — KNOW | KNOWLEDGE · KREATIVITY · KURIOSITY | INDIVIDUAL · Con người |
+| K2 — KINSHIP | KINDNESS · KEEP PROMISES · KAIZEN | TEAM · Tập thể |
+| K3 — CREATE | KINETIC · KATALYST · KINGDOM | FUTURE · Tương lai |
+
+The original spellings from the Game9K cultural diagram are preserved.
+
 ## Recording-grounded product direction
 
 The concept recording identifies the following product anchors:
@@ -58,7 +68,7 @@ The concept recording identifies the following product anchors:
 - **Platform model:** a curated portal closer to Netflix than an open upload platform; studios keep creative freedom while meeting a shared Game9K standard.
 - **Production path:** existing suitable games can be screened for the initial catalogue; new concepts can seek support by version and milestone.
 
-The recording does not define a K1/K2/K3 vocabulary list. The homepage therefore presents these transcript-grounded anchors rather than assigning additional values to the recording.
+The K1–K3 vocabulary below is retained from the founder-provided cultural diagram and is distinct from the three-part operating loop above.
 ## Target architecture
 
 ~~~mermaid
@@ -166,6 +176,21 @@ npm run build
 
 The app is prepared for a standard Vercel Next.js deployment. Configure Game9K-Theme as a new Vercel project and use the defaults (Next.js, root directory ./). No environment variables are required for this prototype. Add Supabase and payment secrets only when those backend features are implemented.
 
+
+## Interactive Anatomy figures for the six concept games
+
+The six concept-game cards and their detail-page thumbnails use local interactive figures adapted from [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy):
+
+| Game | Anatomy figure | Local exhibit |
+|---|---|---|
+| Parable Path | Arcade cabinet | public/anatomy/arcade-cabinet.html |
+| Seed & Seasons | Ripple tank | public/anatomy/ripple-tank.html |
+| Wisdom Workshop | Dial indicator | public/anatomy/dial-indicator.html |
+| River of Courage | Raptor 2 engine | public/anatomy/raptor-engine.html |
+| Wordbuilders | Desk computer | public/anatomy/desk-computer.html |
+| Kindred Quest | Push button | public/anatomy/push-button.html |
+
+These are animated editorial illustrations, not playable Game9K games or evidence that the concept games have been built. Their original hover and keyboard interactions remain available inside the thumbnails. The six standalone HTML figures and the MIT notice are stored locally in public/anatomy/.
 
 ## Interactive Folio illustrations
 
