@@ -8,6 +8,7 @@ import { GameAtlas } from "@/components/GameAtlas";
 import { GameBook } from "@/components/GameBook";
 import { GameDay } from "@/components/GameDay";
 import { GameInspection } from "@/components/GameInspection";
+import { TestRigObject } from "@/components/test-rig/TestRigObject";
 
 export function PortalHome() {
   const [active, setActive] = useState<string>("Tất cả");
@@ -41,17 +42,13 @@ export function PortalHome() {
               <div className="hero-gate"><span>KNOW</span><span>CREATE</span><span>DISCOVER</span></div>
               <div className="hero-anatomy-float" aria-label="Mô hình Arcade Cabinet tương tác từ Anatomy">
                 <div className="hero-anatomy-float__head">
-                  <span>OBJECT STUDY / 01</span>
-                  <strong>ARCADE CABINET</strong>
+                  <span>INTERACTIVE OBJECT / 06</span>
+                  <strong>TEST RIG / PRESS & PULL</strong>
                 </div>
-                <iframe
-                  src="/anatomy/arcade-cabinet.html"
-                  title="Arcade cabinet — interactive Anatomy illustration"
-                  loading="lazy"
-                  sandbox="allow-scripts"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><a href="https://github.com/khanhlegood2/anatomy/tree/main/examples/arcade-cabinet" target="_blank" rel="noreferrer">ANATOMY ↗</a></div>
+                <div className="hero-anatomy-float__test-rig">
+                  <TestRigObject />
+                </div>
+                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><a href="https://github.com/khanhlegood2/anatomy/tree/main/examples/arcade-cabinet" target="_blank" rel="noreferrer">TEST RIG SOURCE ↗</a></div>
               </div>
               <div className="hero-art-copy"><span>LEARN THROUGH PLAY</span><strong>Make room<br/>for wonder.</strong></div>
               <div className="hero-coordinate">9K — 01<br/>A BETTER KIND OF PLAY</div>
