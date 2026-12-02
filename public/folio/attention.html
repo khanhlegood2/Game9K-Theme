@@ -32,40 +32,99 @@ SOFTWARE.
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<script>/* Folio theme: light by default. Dark only when the reader chooses it; the choice is remembered
-   and shared with every Folio page and embedded plate on the same site. */
+<script>
+/* Folio theme preferences are stored in IndexedDB and synchronized across Folio frames. */
 (function () {
   "use strict";
-  var KEY = "folio-theme", doc = document.documentElement;
-  function get() { try { return localStorage.getItem(KEY) === "dark" ? "dark" : "light"; } catch (e) { return "light"; } }
-  function label() {
-    var t = doc.dataset.theme === "dark" ? "dark" : "light";
-    document.querySelectorAll("[data-theme-toggle]").forEach(function (b) {
-      b.setAttribute("aria-pressed", t === "dark");
-      b.textContent = t === "dark" ? "Light" : "Dark";
-      b.title = t === "dark" ? "Switch to the light theme" : "Switch to the dark theme";
+  var KEY = "folio-theme";
+  var DB_NAME = "game9k-storage";
+  var STORE = "keyval";
+  var doc = document.documentElement;
+  var channel = "BroadcastChannel" in window ? new BroadcastChannel("game9k-folio-theme") : null;
+
+  function openDatabase() {
+    return new Promise(function (resolve, reject) {
+      if (!("indexedDB" in window)) return reject(new Error("IndexedDB unavailable"));
+      var request = indexedDB.open(DB_NAME, 1);
+      request.onupgradeneeded = function () {
+        if (!request.result.objectStoreNames.contains(STORE)) request.result.createObjectStore(STORE);
+      };
+      request.onsuccess = function () { resolve(request.result); };
+      request.onerror = function () { reject(request.error || new Error("IndexedDB open failed")); };
     });
   }
-  function apply(t) {
-    doc.dataset.theme = t;
-    doc.style.colorScheme = t;
-    label();
-    document.querySelectorAll("iframe").forEach(function (f) { try { f.contentWindow.postMessage({ folioTheme: t }, "*"); } catch (e) {} });
+
+  function readTheme() {
+    return openDatabase().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var request = db.transaction(STORE, "readonly").objectStore(STORE).get(KEY);
+        request.onsuccess = function () { resolve(request.result === "dark" ? "dark" : "light"); };
+        request.onerror = function () { reject(request.error || new Error("IndexedDB read failed")); };
+      });
+    }).catch(function () { return "light"; });
   }
-  apply(get());
-  addEventListener("storage", function (e) { if (e.key === KEY) apply(get()); });
-  addEventListener("message", function (e) { var d = e.data; if (d && (d.folioTheme === "dark" || d.folioTheme === "light")) apply(d.folioTheme); });
-  document.addEventListener("click", function (e) {
-    var b = e.target.closest && e.target.closest("[data-theme-toggle]");
-    if (!b) return;
-    var t = doc.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem(KEY, t); } catch (err) {}
-    apply(t);
+
+  function saveTheme(theme) {
+    return openDatabase().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(theme, KEY);
+        tx.oncomplete = resolve;
+        tx.onerror = function () { reject(tx.error || new Error("IndexedDB write failed")); };
+        tx.onabort = function () { reject(tx.error || new Error("IndexedDB write aborted")); };
+      });
+    });
+  }
+
+  function apply(theme, broadcast) {
+    doc.dataset.theme = theme;
+    doc.style.colorScheme = theme;
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      button.setAttribute("aria-pressed", theme === "dark");
+      button.textContent = theme === "dark" ? "Light" : "Dark";
+      button.title = theme === "dark" ? "Switch to the light theme" : "Switch to the dark theme";
+    });
+    document.querySelectorAll("iframe").forEach(function (frame) {
+      try { frame.contentWindow.postMessage({ folioTheme: theme }, "*"); } catch (error) {}
+    });
+    if (broadcast && channel) channel.postMessage({ folioTheme: theme });
+  }
+
+  function choose(theme) {
+    apply(theme, true);
+    saveTheme(theme).catch(function () {
+      // Theme remains usable for this session when IndexedDB is unavailable.
+    });
+  }
+
+  if (channel) channel.addEventListener("message", function (event) {
+    var data = event.data;
+    if (data && (data.folioTheme === "dark" || data.folioTheme === "light")) apply(data.folioTheme, false);
   });
-  document.addEventListener("DOMContentLoaded", label);
-  // a plate embedded in this page learns the theme as soon as it loads
-  document.addEventListener("load", function (e) {
-    if (e.target && e.target.tagName === "IFRAME") try { e.target.contentWindow.postMessage({ folioTheme: doc.dataset.theme }, "*"); } catch (err) {}
+
+  addEventListener("message", function (event) {
+    var data = event.data;
+    if (data && (data.folioTheme === "dark" || data.folioTheme === "light")) apply(data.folioTheme, false);
+  });
+
+  readTheme().then(function (theme) { apply(theme, true); });
+  document.addEventListener("click", function (event) {
+    var target = event.target;
+    var button = target && target.closest && target.closest("[data-theme-toggle]");
+    if (!button) return;
+    choose(doc.dataset.theme === "dark" ? "light" : "dark");
+  });
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("[data-theme-toggle]").forEach(function (button) {
+      var theme = doc.dataset.theme === "dark" ? "dark" : "light";
+      button.setAttribute("aria-pressed", theme === "dark");
+      button.textContent = theme === "dark" ? "Light" : "Dark";
+    });
+  });
+  document.addEventListener("load", function (event) {
+    if (event.target && event.target.tagName === "IFRAME") {
+      try { event.target.contentWindow.postMessage({ folioTheme: doc.dataset.theme || "light" }, "*"); } catch (error) {}
+    }
   }, true);
 })();
 </script>
