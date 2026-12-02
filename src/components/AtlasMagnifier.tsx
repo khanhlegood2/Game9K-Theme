@@ -57,8 +57,8 @@ export function AtlasMagnifier({ children }: { children: ReactNode }) {
       });
     });
 
-    const radius = 78;
-    const diameter = radius * 2 + 44;
+    const radius = 76;
+    const diameter = radius * 2 + 48;
     const magnification = 1.9;
     lens.style.width = diameter + "px";
     lens.style.height = diameter + "px";
