@@ -21,7 +21,7 @@
   --r: var(--radius-card);
   --r-in: 4px;
   --r-pill: var(--radius-pill);
-  --shadow-card: var(--shadow-card);
+  --shadow-card: 0 1px 2px oklch(18% .006 60 / .08), 0 14px 28px -16px oklch(18% .006 60 / .28);
   --ease: var(--ease-out);
   --dur-fast: var(--dur-micro);
   --dur: var(--dur-short);
