@@ -51,13 +51,16 @@ export function GameBook() {
               <tbody>
                 {visible.map((game, index) => (
                   <tr key={game.slug} className={index === 0 && active === "Tất cả" ? "is-lead" : ""}>
-                    <td className="num game-register__number">{String(games.findIndex((item) => item.slug === game.slug)+1).padStart(2,"0")}</td>
-                    <th scope="row">
-                      <Link href={"/games/" + game.slug} className="game-register__title">{game.title}</Link>
-                      <span className="game-register__subtitle">{game.subtitle}</span>
+                    <th scope="row" className="game-register__game">
+                      <span className="num game-register__number">{String(games.findIndex((item) => item.slug === game.slug)+1).padStart(2,"0")}</span>
+                      <span className="game-register__name">
+                        <Link href={"/games/" + game.slug} className="game-register__title">{game.title}</Link>
+                        <span className="game-register__subtitle">{game.subtitle}</span>
+                      </span>
                     </th>
                     <td><span className="game-register__category">{game.category}</span></td>
                     <td className="game-register__format">{game.format}</td>
+                    <td className="game-register__learning">{game.learning}</td>
                     <td className="game-register__stage">
                       <span className="chip chip--held">Concept demo</span>
                       <span className="game-register__age">{game.age}</span>
