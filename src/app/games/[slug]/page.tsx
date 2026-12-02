@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getGame, games } from "@/lib/catalog";
-import { FolioExhibit } from "@/components/FolioExhibit";
+import { AnatomyThumbnail } from "@/components/AnatomyThumbnail";
 
 export function generateStaticParams() {
   return games.map((game) => ({ slug: game.slug }));
@@ -15,24 +15,8 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
   return (
     <main>
       <section className="container game-detail-top">
-        {game.slug === "parable-path" ? (
-          <FolioExhibit
-            plate="heart"
-            compact
-            className="folio-game-detail"
-            label="PARABLE PATH / HUMAN DEVELOPMENT"
-            description="Một plate giải phẫu tương tác của Folio Anatomy, dùng như hình minh họa khoa học về trái tim và sự sống; không phải nội dung hay trích dẫn Kinh Thánh."
-          />
-        ) : (
-          <div className={"game-detail-art game-art art-" + game.art}>
-            <span className="art-orbit art-orbit-one" />
-            <span className="art-orbit art-orbit-two" />
-            <span className="art-sigil" aria-hidden="true">✳</span>
-            <span className="art-title">{game.title}</span>
-            <span className="art-caption">GAME CONCEPT · 9K</span>
-          </div>
-        )}
-        <div className="game-detail-copy">
+        <AnatomyThumbnail figure={game.anatomy} slug={game.slug} title={game.title} detail />
+                <div className="game-detail-copy">
           <div className="game-meta"><span>{game.category}</span><span>{game.age}</span><span>{game.format}</span></div>
           <h1>{game.title}</h1>
           <p className="game-subtitle">{game.subtitle}</p>
