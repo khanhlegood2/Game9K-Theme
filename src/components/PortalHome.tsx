@@ -110,39 +110,43 @@ export function PortalHome() {
       <section className="section container ninek-section" id="culture" aria-labelledby="culture-title">
         <div className="section-heading section-heading-row">
           <div>
-            <p className="section-kicker">GAME9K / FOUNDING DIRECTION</p>
-            <h2 id="culture-title">Một trục nội dung.<br/>Một sứ mệnh rõ ràng.</h2>
+            <p className="section-kicker">GAME9K CULTURAL PHILOSOPHY</p>
+            <h2 id="culture-title">Sơ đồ triết lý<br/>văn hóa GAME9K.</h2>
           </div>
-          <p className="section-intro">Game9K lấy Kinh Thánh làm trục cốt lõi cho giai đoạn đầu, kể những câu chuyện gần gũi thành trải nghiệm học hỏi, tương tác và phát triển con người.</p>
+          <p className="section-intro">Ba tầng phát triển kết nối thành một triết lý chung: bắt đầu từ con người, lớn lên trong tập thể và cùng kiến tạo tương lai.</p>
         </div>
-        <div className="culture-register">
-          <article>
-            <span>01 / CORE</span>
-            <h3>Kinh Thánh là trục nội dung</h3>
-            <p>Các trò chơi xoay quanh nền tảng nội dung đã được xác định, với nguồn tham chiếu rõ ràng.</p>
+        <div className="nine-k-flow culture-9k-diagram" aria-label="Ba tầng triết lý văn hóa Game9K">
+          <article className="nine-k-card culture-tier culture-k1" aria-labelledby="culture-k1">
+            <h3 id="culture-k1">K1 · KNOW</h3>
+            <ul className="nine-k-words">
+              <li>KNOWLEDGE</li>
+              <li>KREATIVITY</li>
+              <li>KURIOSITY</li>
+            </ul>
+            <p className="nine-k-scope"><strong>INDIVIDUAL</strong><span>· Con người</span></p>
           </article>
-          <article>
-            <span>02 / STORY FORM</span>
-            <h3>Dụ ngôn và chuyện đời thường</h3>
-            <p>Những câu chuyện gần gũi, dễ nhớ — đặc biệt là các dụ ngôn trong Tân Ước — được chuyển thành trải nghiệm tương tác.</p>
+          <div className="nine-k-flow-arrow" aria-hidden="true">↓</div>
+          <article className="nine-k-card culture-tier culture-k2" aria-labelledby="culture-k2">
+            <h3 id="culture-k2">K2 · KINSHIP</h3>
+            <ul className="nine-k-words">
+              <li>KINDNESS</li>
+              <li>KEEP PROMISES</li>
+              <li>KAIZEN</li>
+            </ul>
+            <p className="nine-k-scope"><strong>TEAM</strong><span>· Tập thể</span></p>
           </article>
-          <article>
-            <span>03 / MISSION</span>
-            <h3>Giáo dục và phát triển con người</h3>
-            <p>Game không chỉ thu hút người chơi; mục tiêu là học hỏi, nhân cách, văn hóa và những điều tốt đẹp.</p>
-          </article>
-          <article>
-            <span>04 / CONTENT FILTER</span>
-            <h3>Không dung nạp nội dung có hại</h3>
-            <p>Sàng lọc bạo lực, tình dục hóa và những nội dung không phù hợp với trẻ em hoặc đi ngược sứ mệnh.</p>
-          </article>
-          <article>
-            <span>05 / PLATFORM MODEL</span>
-            <h3>Tuyển chọn như Netflix</h3>
-            <p>Hợp tác với nhiều studio, tôn trọng sáng tạo nhưng cùng đáp ứng chuẩn nội dung và chất lượng của Game9K.</p>
+          <div className="nine-k-flow-arrow" aria-hidden="true">↓</div>
+          <article className="nine-k-card culture-tier culture-k3" aria-labelledby="culture-k3">
+            <h3 id="culture-k3">K3 · CREATE</h3>
+            <ul className="nine-k-words">
+              <li>KINETIC</li>
+              <li>KATALYST</li>
+              <li>KINGDOM</li>
+            </ul>
+            <p className="nine-k-scope"><strong>FUTURE</strong><span>· Tương lai</span></p>
           </article>
         </div>
-        <div className="flow-footer"><span> SCRIPTURE → STORIES → HUMAN DEVELOPMENT </span><Link className="text-link" href="/standards">Đọc chuẩn tuyển chọn ↗</Link></div>
+        <div className="flow-footer"><span>INDIVIDUAL → TEAM → FUTURE</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
       </section>
 
       <GameInspection />
