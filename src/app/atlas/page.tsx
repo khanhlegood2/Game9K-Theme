@@ -1,0 +1,32 @@
+import Link from "next/link";
+import { GameAtlas } from "@/components/GameAtlas";
+
+export const metadata = {
+  title: "Game9K Play Atlas — Bản đồ thế giới game",
+  description: "Khám phá bản đồ các vùng nội dung game, cổng review và đường đi từ studio đến thư viện Game9K."
+};
+
+export default function AtlasPage() {
+  return (
+    <main>
+      <section className="page-hero atlas-page-hero">
+        <div className="container">
+          <p className="page-kicker">GAME9K / FIELD SHEET 001</p>
+          <h1>Map a world of<br/><em>better play.</em></h1>
+          <p className="page-lead">Một bản đồ biên tập của Game9K: từ những câu chuyện khơi mở lòng trắc ẩn đến khoa học, tư duy, sáng tạo và hợp tác. Studio có thể tự do tạo nên thế giới riêng — nhưng mọi phiên bản đều đi qua cổng review trước khi được xuất bản.</p>
+          <div style={{display:"flex",gap:18,flexWrap:"wrap",marginTop:28}}>
+            <Link className="button button-dark" href="/">Khám phá thư viện <span>↗</span></Link>
+            <Link className="text-link" href="/standards">Cách Game9K tuyển chọn</Link>
+          </div>
+        </div>
+      </section>
+      <GameAtlas standalone />
+      <section className="container closing-note">
+        <p className="section-kicker">THE GAME9K PRINCIPLE</p>
+        <h2>Không giới hạn<br/>sự sáng tạo.<br/>Giữ vững mục đích.</h2>
+        <p>Game9K không yêu cầu mọi game phải trông giống nhau. Chúng cùng chia sẻ chuẩn về giá trị, nội dung, độ tuổi phù hợp và sự an toàn.</p>
+        <Link href="/launchpad" className="button button-primary">Đưa game vào Launchpad <span>↗</span></Link>
+      </section>
+    </main>
+  );
+}
