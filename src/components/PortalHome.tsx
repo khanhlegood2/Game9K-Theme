@@ -107,17 +107,46 @@ export function PortalHome() {
 
       <GameDay />
 
-      <section className="section container ninek-section">
+      <section className="section container ninek-section" id="culture" aria-labelledby="culture-title">
         <div className="section-heading section-heading-row">
-          <div><p className="section-kicker">THE 9K CONNECTION</p><h2>Một vòng tròn<br/>phát triển.</h2></div>
-          <p className="section-intro">Không dừng ở việc chơi xong một màn. Game9K kết nối cách ta học, hành động và tạo tác động tích cực.</p>
+          <div>
+            <p className="section-kicker">GAME9K CULTURAL PHILOSOPHY</p>
+            <h2 id="culture-title">Sơ đồ triết lý<br/>văn hóa Game9K.</h2>
+          </div>
+          <p className="section-intro">Ba tầng phát triển kết nối thành một triết lý chung: bắt đầu từ con người, lớn lên trong tập thể và cùng kiến tạo tương lai.</p>
         </div>
-        <div className="nine-k-flow">
-          <div className="nine-k-card mindset"><span className="nine-k-number">01</span><div><span className="nine-k-label">MINDSET</span><h3>KNOW <i>→</i> CREATE <i>→</i> DISCOVER</h3><p>Học hỏi → Sáng tạo → Khám phá</p></div><span className="nine-k-symbol">知</span></div>
-          <div className="nine-k-card action"><span className="nine-k-number">02</span><div><span className="nine-k-label">ACTION</span><h3>COMMIT <i>→</i> ACT <i>→</i> IMPROVE</h3><p>Cam kết → Hành động → Cải tiến</p></div><span className="nine-k-symbol">行</span></div>
-          <div className="nine-k-card impact"><span className="nine-k-number">03</span><div><span className="nine-k-label">IMPACT</span><h3>CARE <i>→</i> CONNECT <i>→</i> BUILD</h3><p>Từ tâm → Gắn kết → Kiến tạo</p></div><span className="nine-k-symbol">心</span></div>
+        <div className="nine-k-flow" aria-label="Ba tầng triết lý văn hóa Game9K">
+          <article className="nine-k-card mindset culture-k1" aria-labelledby="culture-k1">
+            <h3 id="culture-k1">K1 · KNOW</h3>
+            <ul className="nine-k-words">
+              <li>KNOWLEDGE</li>
+              <li>KREATIVITY</li>
+              <li>KURIOSITY</li>
+            </ul>
+            <p className="nine-k-scope"><strong>INDIVIDUAL</strong><span>· Con người</span></p>
+          </article>
+          <div className="nine-k-flow-arrow" aria-hidden="true">↓</div>
+          <article className="nine-k-card action culture-k2" aria-labelledby="culture-k2">
+            <h3 id="culture-k2">K2 · KINSHIP</h3>
+            <ul className="nine-k-words">
+              <li>KINDNESS</li>
+              <li>KEEP PROMISES</li>
+              <li>KAIZEN</li>
+            </ul>
+            <p className="nine-k-scope"><strong>TEAM</strong><span>· Tập thể</span></p>
+          </article>
+          <div className="nine-k-flow-arrow" aria-hidden="true">↓</div>
+          <article className="nine-k-card impact culture-k3" aria-labelledby="culture-k3">
+            <h3 id="culture-k3">K3 · CREATE</h3>
+            <ul className="nine-k-words">
+              <li>KINETIC</li>
+              <li>KATALYST</li>
+              <li>KINGDOM</li>
+            </ul>
+            <p className="nine-k-scope"><strong>FUTURE</strong><span>· Tương lai</span></p>
+          </article>
         </div>
-        <div className="flow-footer"><span>LEARN WITH PURPOSE</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
+        <div className="flow-footer"><span>INDIVIDUAL → TEAM → FUTURE</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
       </section>
 
       <GameInspection />
