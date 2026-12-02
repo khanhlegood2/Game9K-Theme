@@ -26,7 +26,8 @@ Game9K is an editorially curated educational-game portal: closer to Netflix's se
 
 The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhlegood2/Theme9K/blob/main/skills/hallmark/references/themes/furrow.md), and follows the guardrails in [Game9K SKILL.md](https://github.com/khanhlegood2/Theme9K/blob/main/skills/hallmark/SKILL.md).
 
-- Warm manila paper, near-black ink, tangerine signal, and grass green for reviewed/current states.
+- Canonical Furrow tokens and base layer: 1440px canvas, 64px desktop gutters, 4px-derived spacing, Red Hat Display/Text/Mono, warm manila paper, near-black ink, tangerine signal, and grass green for reviewed/current states.
+- Furrow-style map loupe on the Play Atlas: pointer-following circular glass, 1.9× magnification, smoothed motion, keyboard-readable source map, and no hover-only lens on touch/reduced-motion devices.
 - Red Hat Display and Red Hat Text; Red Hat Mono only for figures and measured values.
 - OKLCH tokens, a centred capped container, keyboard focus, and reduced-motion support.
 - No invented user counts, ratings, testimonials, funding totals, or published-game claims.
