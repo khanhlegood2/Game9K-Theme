@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import "./furrow.tokens.css";
+import "./furrow.base.css";
 import "./globals.css";
+import "./furrow.css";
 
 export const metadata: Metadata = {
   title: "Game9K — Chơi để trưởng thành",
