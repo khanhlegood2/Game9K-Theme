@@ -1181,3 +1181,179 @@ button,input,select,textarea { font: inherit; }
 @media (prefers-reduced-motion:reduce) {
   .folio-exhibit iframe { scroll-behavior:auto; }
 }
+
+/* Game9K / 9K cultural philosophy diagram. */
+.culture-9k-diagram {
+  width:100%;
+  max-width:1080px;
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  padding:12px;
+  border:1px solid var(--color-rule);
+  border-radius:14px;
+  background:var(--color-paper-2);
+  box-shadow:var(--shadow-card);
+}
+.culture-9k-diagram .nine-k-card.culture-tier {
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:center;
+  justify-items:stretch;
+  gap:var(--space-md);
+  padding:var(--space-xl);
+  border:0;
+  border-radius:10px;
+  color:#fff;
+  text-align:center;
+}
+.culture-9k-diagram .culture-k1 { background:#193D5C; }
+.culture-9k-diagram .culture-k2 { background:#18543F; }
+.culture-9k-diagram .culture-k3 { background:#50366B; }
+.culture-9k-diagram .culture-tier h3 {
+  max-width:none;
+  margin:0;
+  color:#fff;
+  font-size:clamp(1.2rem,1rem + .55vw,1.55rem);
+  font-weight:600;
+  line-height:1.1;
+  text-align:center;
+}
+.nine-k-words {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:6px;
+  width:100%;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.nine-k-words li {
+  display:grid;
+  place-items:center;
+  min-height:42px;
+  padding:9px 7px;
+  border:1px solid rgb(255 255 255 / 10%);
+  border-radius:7px;
+  background:rgb(255 255 255 / 12%);
+  color:#fff;
+  font-family:var(--font-outlier);
+  font-size:clamp(.68rem,.62rem + .2vw,.82rem);
+  font-weight:600;
+  line-height:1.25;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.nine-k-scope {
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:6px;
+  max-width:none;
+  margin:0!important;
+  color:rgb(255 255 255 / 82%)!important;
+  font-size:var(--text-sm)!important;
+  line-height:1.35;
+}
+.nine-k-scope strong {
+  color:#fff;
+  font-family:var(--font-outlier);
+  font-size:.72rem;
+  font-weight:600;
+  letter-spacing:.02em;
+}
+.nine-k-flow-arrow {
+  display:grid;
+  place-items:center;
+  height:34px;
+  color:var(--color-muted);
+  font-size:1.25rem;
+  line-height:1;
+}
+.culture-9k-diagram .nine-k-number,
+.culture-9k-diagram .nine-k-label,
+.culture-9k-diagram .nine-k-symbol { display:none!important; }
+
+/* Anatomy's self-contained figures replace the concept-art thumbnails. */
+.anatomy-game-art {
+  position:relative;
+  isolation:isolate;
+  background:#f2f2ef;
+  cursor:default;
+}
+.anatomy-game-art::before,
+.anatomy-game-art::after { display:none!important; }
+.anatomy-game-art__frame {
+  position:absolute;
+  inset:0;
+  z-index:1;
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#f2f2ef;
+}
+.anatomy-game-art__label,
+.anatomy-game-art__credit {
+  position:absolute;
+  z-index:2;
+  max-width:calc(100% - 24px);
+  padding:5px 7px;
+  border:1px solid rgb(31 28 24 / 10%);
+  border-radius:3px;
+  background:rgb(251 251 250 / 90%);
+  color:#57575a;
+  font-family:var(--font-outlier);
+  font-size:.57rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  line-height:1.2;
+  pointer-events:none;
+}
+.anatomy-game-art__label { top:9px; left:9px; }
+.anatomy-game-art__credit { right:9px; bottom:9px; font-size:.54rem; }
+.anatomy-game-art__open {
+  position:absolute;
+  z-index:3;
+  top:8px;
+  right:8px;
+  display:grid;
+  place-items:center;
+  width:29px;
+  height:29px;
+  border:1px solid rgb(31 28 24 / 15%);
+  border-radius:50%;
+  background:rgb(251 251 250 / 92%);
+  color:#1f1c18;
+  font-family:var(--font-outlier);
+  text-decoration:none;
+  transition:background-color var(--dur-short) var(--ease-out),transform var(--dur-short) var(--ease-out);
+}
+.anatomy-game-art__open:hover { background:#fff; transform:translate(1px,-1px); }
+.anatomy-game-art--detail {
+  width:100%;
+  min-height:0!important;
+  height:clamp(380px,42vw,560px);
+  aspect-ratio:auto;
+  border:1px solid var(--color-rule);
+  border-radius:3px;
+  box-shadow:var(--shadow-card);
+}
+.anatomy-game-art--detail .anatomy-game-art__label { top:13px; left:13px; }
+.anatomy-game-art--detail .anatomy-game-art__credit { right:13px; bottom:13px; }
+
+@media (max-width:60rem) {
+  .anatomy-game-art--detail { height:clamp(320px,62vw,470px); }
+  .culture-9k-diagram { padding:8px; }
+}
+@media (max-width:40rem) {
+  .culture-9k-diagram .nine-k-card.culture-tier { padding:var(--space-lg) var(--space-sm); gap:var(--space-sm); }
+  .nine-k-words { gap:4px; }
+  .nine-k-words li { min-height:46px; padding:8px 3px; font-size:.64rem; }
+  .nine-k-scope { font-size:.76rem!important; }
+  .anatomy-game-art__label { top:7px; left:7px; font-size:.5rem; }
+  .anatomy-game-art__credit { right:7px; bottom:7px; font-size:.48rem; }
+  .anatomy-game-art--detail { height:340px; }
+}
