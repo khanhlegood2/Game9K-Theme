@@ -99,6 +99,23 @@
   --r-card: 10px; --r-entry: 14px; --r-control: 6px;
   --ease: cubic-bezier(.22,1,.36,1);
   --shadow-card: 0 1px 2px oklch(18% .006 60 / .08), 0 14px 28px -16px oklch(18% .006 60 / .28);
+  --atlas-paper: oklch(96% .011 85);
+  --atlas-land: oklch(98% .008 85);
+  --atlas-ink: oklch(25% .009 60);
+  --atlas-label: oklch(34% .012 60);
+  --atlas-muted: oklch(48% .012 65);
+  --atlas-contour: oklch(83% .015 72);
+  --atlas-contour-major: oklch(75% .026 64);
+  --atlas-boundary: oklch(70% .19 40);
+  --atlas-boundary-soft: oklch(70% .14 40);
+  --atlas-fence: oklch(53% .095 150);
+  --atlas-water: oklch(65% .075 230);
+  --atlas-yard-line: oklch(61% .025 65);
+  --atlas-yard-fill: oklch(91% .012 75);
+  --atlas-route: oklch(25% .009 60);
+  --atlas-pin: oklch(24% .009 60);
+  --atlas-pin-paper: oklch(98% .008 85);
+
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -413,4 +430,104 @@ p { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+
+/* Game9K Play Atlas — the Furrow survey-map language translated into an editorial game world. */
+.atlas-section { padding-block: var(--s10); background: var(--paper); }
+.atlas-heading { margin-bottom: 42px; }
+.atlas-figure { margin: 0; overflow: hidden; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--atlas-paper); }
+.atlas-map-stage { width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; background: var(--atlas-paper); scrollbar-color: var(--rule-strong) var(--paper-3); }
+.atlas-map-stage:focus-visible { outline: 2px solid var(--focus); outline-offset: -3px; }
+.atlas-map { display: block; width: 100%; min-width: 780px; height: auto; }
+.atlas-contour { fill: none; stroke: var(--atlas-contour); stroke-width: 1.15; vector-effect: non-scaling-stroke; }
+.atlas-contour-major { stroke: var(--atlas-contour-major); stroke-width: 1.6; }
+.atlas-contour-cross { stroke: var(--atlas-contour); stroke-width: 1; opacity: .58; }
+.atlas-land-fill { fill: var(--atlas-land); stroke: none; }
+.atlas-land-contours .atlas-contour { stroke: color-mix(in oklab, var(--atlas-contour) 88%, var(--atlas-boundary) 12%); }
+.atlas-land-contours .atlas-contour-major { stroke: var(--atlas-contour-major); }
+.atlas-water-bank { stroke: var(--atlas-water); stroke-width: 2.2; fill: none; }
+.atlas-fences path { fill: none; stroke: var(--atlas-fence); stroke-width: 2.4; stroke-dasharray: 1 8; stroke-linecap: round; }
+.atlas-boundary { fill: none; stroke: var(--atlas-boundary); stroke-width: 2.6; stroke-linejoin: round; }
+.atlas-boundary-inner { fill: none; stroke: var(--atlas-boundary-soft); stroke-width: 1; stroke-dasharray: 2 8; stroke-linejoin: round; }
+.atlas-zone { cursor: pointer; text-decoration: none; }
+.atlas-zone-name { font-family: var(--body); font-size: 20px; font-weight: 600; fill: var(--atlas-label); letter-spacing: -.35px; }
+.atlas-zone-sub { font-family: var(--body); font-size: 14px; font-weight: 400; fill: var(--atlas-muted); }
+.atlas-zone:hover .atlas-zone-name, .atlas-zone:focus-visible .atlas-zone-name { fill: var(--atlas-boundary); text-decoration: underline; text-underline-offset: 4px; }
+.atlas-zone:focus-visible { outline: none; }
+.atlas-zone:focus-visible text { paint-order: stroke; stroke: var(--atlas-paper); stroke-width: 5px; }
+.atlas-route-halo { fill: none; stroke: var(--atlas-paper); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+.atlas-route { fill: none; stroke: var(--atlas-route); stroke-width: 2.4; stroke-dasharray: 7 9; stroke-linecap: round; stroke-linejoin: round; }
+.atlas-route-start { fill: var(--atlas-boundary); stroke: var(--atlas-paper); stroke-width: 4; }
+.atlas-route-end { fill: var(--atlas-route); stroke: var(--atlas-paper); stroke-width: 4; }
+.atlas-pin { cursor: pointer; }
+.atlas-pin circle:first-child { fill: var(--atlas-pin); stroke: var(--atlas-pin-paper); stroke-width: 3; }
+.atlas-pin-featured circle:first-child { fill: var(--atlas-boundary); }
+.atlas-pin-core { fill: var(--atlas-pin-paper); stroke: none; }
+.atlas-pin-triangle path, .atlas-pin-diamond path { fill: var(--atlas-pin-paper); stroke: none; }
+.atlas-pin:hover circle:first-child, .atlas-pin:focus-visible circle:first-child { stroke: var(--focus); stroke-width: 5; }
+.atlas-pin:focus-visible { outline: none; }
+.atlas-pin-small circle:first-child { fill: var(--atlas-fence); }
+.atlas-gate path { fill: none; stroke: var(--atlas-route); stroke-width: 2.4; stroke-linecap: round; }
+.atlas-yard-boundary { fill: var(--atlas-yard-fill); stroke: var(--atlas-boundary); stroke-width: 2; }
+.atlas-yard-buildings { fill: var(--atlas-land); stroke: var(--atlas-yard-line); stroke-width: 1.3; }
+.atlas-yard-pin { fill: var(--atlas-boundary); stroke: var(--atlas-paper); stroke-width: 3; }
+.atlas-yard-cross { stroke: var(--atlas-pin-paper); stroke-width: 2; }
+.atlas-map-label { font-family: var(--body); font-size: 15px; font-weight: 600; fill: var(--atlas-label); letter-spacing: .15px; }
+.atlas-map-small { font-family: var(--body); font-size: 12px; fill: var(--atlas-muted); }
+.atlas-sheet-code { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; }
+.atlas-library-label { font-family: var(--display); font-size: 24px; font-weight: 700; fill: var(--atlas-ink); letter-spacing: -.8px; }
+.atlas-library-sub { font-family: var(--body); font-size: 14px; fill: var(--atlas-muted); }
+.atlas-annotation-rule { stroke: var(--atlas-boundary); stroke-width: 2; }
+.atlas-north-mark { stroke: var(--atlas-ink); stroke-width: 1.3; }
+.atlas-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 13px 18px; border-top: 1px solid var(--rule); color: var(--muted); font-size: .72rem; }
+.atlas-caption span:first-child { font-family: var(--mono); letter-spacing: .025em; }
+.atlas-legend { display: flex; flex-wrap: wrap; gap: 15px 27px; padding-block: 19px 25px; color: var(--muted); font-size: .76rem; }
+.atlas-legend span { display: inline-flex; align-items: center; gap: 9px; }
+.atlas-legend i { display: inline-block; width: 22px; height: 10px; flex: 0 0 auto; }
+.legend-boundary { border-top: 2px solid var(--atlas-boundary); }
+.legend-fence { border-top: 2px dotted var(--atlas-fence); }
+.legend-route { border-top: 2px dashed var(--atlas-route); }
+.legend-pin { width: 10px !important; height: 10px !important; border-radius: 50%; background: var(--atlas-boundary); margin-inline: 6px; }
+.atlas-zone-index { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); }
+.atlas-zone-index-item { display: flex; align-items: start; gap: 11px; min-width: 0; padding: 18px 13px 18px 0; }
+.atlas-zone-index-item + .atlas-zone-index-item { border-left: 1px solid var(--rule); padding-left: 16px; }
+.atlas-index-mark { width: 25px; height: 25px; display: grid; place-items: center; flex: 0 0 auto; color: var(--atlas-ink); border: 1px solid var(--rule-strong); border-radius: 50%; font-family: var(--mono); font-size: .6rem; }
+.atlas-index-mark-triangle { border-radius: 5px; transform: rotate(45deg); }
+.atlas-index-mark-triangle::first-letter { transform: rotate(-45deg); }
+.atlas-index-mark-diamond { border-radius: 3px; transform: rotate(45deg); }
+.atlas-index-copy { display: grid; gap: 4px; min-width: 0; }
+.atlas-index-copy strong { font-family: var(--display); font-size: .88rem; line-height: 1.2; font-weight: 600; }
+.atlas-index-copy small { color: var(--muted); font-size: .7rem; line-height: 1.35; }
+.atlas-index-arrow { margin-left: auto; color: var(--muted); font-size: .85rem; }
+.atlas-zone-index-item:hover .atlas-index-arrow { color: var(--accent); }
+.atlas-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; margin-top: 38px; }
+.atlas-process > div { display: grid; gap: 7px; align-content: start; }
+.atlas-process > div > span { color: var(--muted); font-family: var(--mono); font-size: .68rem; }
+.atlas-process strong { font-family: var(--display); font-size: 1.22rem; font-weight: 600; }
+.atlas-process p { color: var(--muted); font-size: .84rem; line-height: 1.55; }
+.atlas-page-hero { padding-bottom: 72px; }
+.atlas-page-hero .page-lead { max-width: 760px; }
+.atlas-section:has(.atlas-map-stage) { scroll-margin-top: 90px; }
+
+@media (max-width: 1020px) {
+  .atlas-zone-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .atlas-zone-index-item:nth-child(4) { border-left: 0; padding-left: 0; }
+  .atlas-zone-index-item:nth-child(n+4) { border-top: 1px solid var(--rule); }
+}
+@media (max-width: 760px) {
+  .atlas-section { padding-block: 72px; }
+  .atlas-map { min-width: 760px; }
+  .atlas-caption { flex-direction: column; gap: 4px; }
+  .atlas-legend { gap: 12px 17px; }
+  .atlas-zone-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .atlas-zone-index-item { padding: 15px 8px 15px 0; }
+  .atlas-zone-index-item + .atlas-zone-index-item { padding-left: 10px; }
+  .atlas-zone-index-item:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .atlas-zone-index-item:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .atlas-process { grid-template-columns: 1fr; gap: 20px; }
+  .atlas-process > div { border-top: 1px solid var(--rule); padding-top: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .atlas-zone-index-item, .atlas-zone, .atlas-pin { transition: none !important; }
 }
