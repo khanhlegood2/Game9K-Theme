@@ -5,6 +5,9 @@ import { useMemo, useState } from "react";
 import { categories, games } from "@/lib/catalog";
 import { GameCard } from "@/components/GameCard";
 import { GameAtlas } from "@/components/GameAtlas";
+import { GameBook } from "@/components/GameBook";
+import { GameDay } from "@/components/GameDay";
+import { GameInspection } from "@/components/GameInspection";
 
 export function PortalHome() {
   const [active, setActive] = useState<string>("Tất cả");
@@ -52,6 +55,15 @@ export function PortalHome() {
         </div>
       </section>
 
+      <nav className="portal-section-index" aria-label="Khám phá các phần của Game9K">
+        <div className="container portal-section-index__inner">
+          <span className="portal-section-index__label">THE GAME9K FIELD GUIDE</span>
+          <a href="#book"><span className="num">01</span> The Game Book <span aria-hidden="true">↘</span></a>
+          <a href="#day"><span className="num">02</span> A Day at Game9K <span aria-hidden="true">↘</span></a>
+          <a href="#inspection"><span className="num">03</span> Game Inspection <span aria-hidden="true">↘</span></a>
+        </div>
+      </nav>
+
       <section className="section container" id="game-library">
         <div className="section-heading section-heading-row">
           <div><p className="section-kicker">THE GAME LIBRARY</p><h2>Mỗi cuộc chơi<br/>mở ra điều mới.</h2></div>
@@ -72,6 +84,7 @@ export function PortalHome() {
       </section>
 
       <GameAtlas />
+      <GameBook />
 
       <section className="featured-section">
         <div className="container featured-grid">
@@ -92,6 +105,8 @@ export function PortalHome() {
         </div>
       </section>
 
+      <GameDay />
+
       <section className="section container ninek-section">
         <div className="section-heading section-heading-row">
           <div><p className="section-kicker">THE 9K CONNECTION</p><h2>Một vòng tròn<br/>phát triển.</h2></div>
@@ -104,6 +119,8 @@ export function PortalHome() {
         </div>
         <div className="flow-footer"><span>LEARN WITH PURPOSE</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
       </section>
+
+      <GameInspection />
 
       <section className="launchpad-band">
         <div className="container launchpad-band-inner">
