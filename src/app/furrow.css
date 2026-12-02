@@ -1044,3 +1044,140 @@ button,input,select,textarea { font: inherit; }
   .nine-k-words li { min-height:48px; padding:var(--space-xs) 4px; font-size:.65rem; }
   .nine-k-scope { font-size:.78rem; }
 }
+
+
+/* Folio Anatomy plates — museum-style interactive illustrations in the Furrow page grid. */
+.page-hero-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1.04fr) minmax(360px,.96fr);
+  gap:var(--space-3xl);
+  align-items:center;
+}
+.page-hero-copy { min-width:0; }
+.page-hero-copy h1 { max-width:12ch; }
+.page-hero-copy .page-lead { max-width:54ch; }
+.page-hero-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:var(--space-md) var(--space-lg);
+  margin-top:var(--space-xl);
+}
+.folio-exhibit {
+  width:100%;
+  min-width:0;
+  margin:0;
+  padding:var(--space-sm);
+  border:1px solid var(--color-rule);
+  border-radius:var(--radius-card);
+  background:var(--color-paper-2);
+  box-shadow:var(--shadow-card);
+}
+.folio-exhibit__topline {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--space-xs) var(--space-md);
+  padding:2px 3px var(--space-sm);
+  color:var(--color-muted);
+  font-family:var(--font-outlier);
+  font-size:.66rem;
+  line-height:1.3;
+}
+.folio-exhibit__topline>span:first-child { color:var(--color-ink-2); }
+.folio-exhibit__index { white-space:nowrap; }
+.folio-exhibit__frame {
+  width:100%;
+  height:clamp(320px,34vw,440px);
+  overflow:hidden;
+  border:1px solid var(--color-rule);
+  background:#E5E1DA;
+}
+.folio-exhibit__frame iframe {
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#E5E1DA;
+}
+.folio-exhibit__caption {
+  display:flex;
+  align-items:start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:var(--space-xs) var(--space-md);
+  padding:var(--space-sm) 3px 1px;
+  color:var(--color-muted);
+  font-size:.74rem;
+  line-height:1.4;
+}
+.folio-exhibit__caption>span:first-child { max-width:54ch; }
+.folio-exhibit__credit { flex-shrink:0; font-family:var(--font-outlier); font-size:.64rem; }
+.folio-exhibit__credit a { color:var(--color-ink-2); text-decoration-color:var(--color-rule); }
+.folio-exhibit__credit a:hover { color:var(--color-ink); text-decoration-color:var(--color-accent); }
+.folio-exhibit--compact .folio-exhibit__frame { height:clamp(340px,37vw,490px); }
+.folio-game-detail { align-self:start; }
+.folio-game-detail .folio-exhibit__frame { height:clamp(360px,42vw,500px); }
+
+/* Homepage philosophy is grounded in the concept recording, not an invented K-value list. */
+.ninek-section .culture-register {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  border-top:1px solid var(--color-ink);
+  border-bottom:1px solid var(--color-ink);
+  background:var(--color-paper-2);
+}
+.culture-register article {
+  display:grid;
+  align-content:start;
+  gap:var(--space-sm);
+  min-width:0;
+  min-height:245px;
+  padding:var(--space-lg) var(--space-md);
+}
+.culture-register article+article { border-left:1px solid var(--color-rule); }
+.culture-register article>span {
+  color:var(--color-green);
+  font-family:var(--font-outlier);
+  font-size:.68rem;
+  line-height:1.3;
+}
+.culture-register h3 { max-width:18ch; font-size:var(--text-title); line-height:1.15; }
+.culture-register p { color:var(--color-muted); font-size:var(--text-sm); line-height:1.55; }
+.ninek-section .flow-footer { margin-top:var(--space-lg); }
+
+@media (max-width:75rem) {
+  .page-hero-grid { grid-template-columns:minmax(0,1fr) minmax(320px,.92fr); gap:var(--space-xl); }
+  .folio-exhibit__frame { height:clamp(300px,34vw,400px); }
+  .folio-exhibit--compact .folio-exhibit__frame { height:clamp(320px,38vw,440px); }
+  .ninek-section .culture-register { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .culture-register article:nth-child(4) { border-left:0; border-top:1px solid var(--color-rule); }
+  .culture-register article:nth-child(5) { border-top:1px solid var(--color-rule); }
+}
+@media (max-width:60rem) {
+  .page-hero-grid { grid-template-columns:minmax(0,1fr); gap:var(--space-2xl); }
+  .page-hero-copy h1 { max-width:15ch; }
+  .folio-exhibit { max-width:760px; }
+  .folio-exhibit__frame { height:clamp(330px,55vw,460px); }
+  .folio-exhibit--compact .folio-exhibit__frame { height:clamp(340px,58vw,480px); }
+  .ninek-section .culture-register { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .culture-register article { min-height:190px; }
+  .culture-register article:nth-child(odd) { border-left:0; }
+  .culture-register article:nth-child(n+3) { border-top:1px solid var(--color-rule); }
+}
+@media (max-width:40rem) {
+  .page-hero-grid { gap:var(--space-xl); }
+  .page-hero-actions { gap:var(--space-sm); }
+  .folio-exhibit { padding:8px; }
+  .folio-exhibit__topline { font-size:.6rem; }
+  .folio-exhibit__frame { height:300px; }
+  .folio-exhibit--compact .folio-exhibit__frame { height:320px; }
+  .folio-exhibit__caption { font-size:.7rem; }
+  .ninek-section .culture-register { grid-template-columns:minmax(0,1fr); }
+  .culture-register article { min-height:0; padding:var(--space-lg) var(--space-md); }
+  .culture-register article+article { border-left:0; border-top:1px solid var(--color-rule); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .folio-exhibit iframe { scroll-behavior:auto; }
+}
