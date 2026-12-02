@@ -41,7 +41,7 @@ export default function StandardsPage() {
         <div className="container content-two-col">
           <div className="content-heading"><p className="section-kicker">SCRIPTURE & VALUES</p><h2>Một trục giá trị<br/>rõ ràng.</h2></div>
           <div className="content-copy">
-            <p>Theo định hướng trong bản ghi âm, Kinh Thánh là trục nội dung nền tảng cho giai đoạn đầu, đặc biệt là những câu chuyện và dụ ngôn có thể chuyển hoá thành trải nghiệm học tập dễ nhớ. Từ trục đó, Game9K muốn phát triển các trò chơi khuyến khích nhân cách, văn hoá, lòng trắc ẩn và những điều tích cực.</p>
+            <p>Kinh Thánh là trục nội dung nền tảng cho giai đoạn đầu, đặc biệt là những câu chuyện và dụ ngôn có thể chuyển hoá thành trải nghiệm học tập dễ nhớ. Từ trục đó, Game9K muốn phát triển các trò chơi khuyến khích nhân cách, văn hoá, lòng trắc ẩn và những điều tích cực.</p>
             <p>Game9K cần phân biệt rõ trích dẫn Kinh Thánh, diễn giải biên tập và nội dung hư cấu lấy cảm hứng. Không tự tạo câu trích dẫn, không gán lời cho nhân vật Kinh Thánh và không khẳng định mọi diễn giải đều được mọi truyền thống tôn giáo chấp nhận.</p>
             <div className="note-panel"><p>Đây là khung tiêu chí đề xuất dựa trên định hướng sáng lập, chưa phải chính sách được phê duyệt bởi hội đồng thần học, chuyên gia bảo vệ trẻ em hoặc cơ quan quản lý.</p></div>
           </div>
