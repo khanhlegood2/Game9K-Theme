@@ -22,12 +22,16 @@ export function AtlasMagnifier({ children }: { children: ReactNode }) {
     const lens = root.querySelector(".atlas-loupe-frame") as HTMLDivElement | null;
     if (!map || !lens) return;
 
+    const rootElement: HTMLDivElement = root;
+    const mapElement: SVGSVGElement = map;
+    const lensElement: HTMLDivElement = lens;
+
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!finePointer || reducedMotion) return;
 
     // Clone the same vector map into the glass. Changing its viewBox redraws the underlying map at 1.9x.
-    const magnified = map.cloneNode(true) as SVGSVGElement;
+    const magnified = mapElement.cloneNode(true) as SVGSVGElement;
     magnified.classList.add("atlas-loupe-svg");
     magnified.setAttribute("aria-hidden", "true");
     magnified.setAttribute("focusable", "false");
@@ -60,9 +64,9 @@ export function AtlasMagnifier({ children }: { children: ReactNode }) {
     const radius = 76;
     const diameter = radius * 2 + 48;
     const magnification = 1.9;
-    lens.style.width = diameter + "px";
-    lens.style.height = diameter + "px";
-    lens.appendChild(magnified);
+    lensElement.style.width = diameter + "px";
+    lensElement.style.height = diameter + "px";
+    lensElement.appendChild(magnified);
 
     const current: LensState = { x: 700, y: 390, left: 0, top: 0, size: 150, opacity: 0 };
     const target: LensState = { ...current };
@@ -91,8 +95,8 @@ export function AtlasMagnifier({ children }: { children: ReactNode }) {
         "viewBox",
         [current.x - half, current.y - half, current.size, current.size].map((n) => n.toFixed(2)).join(" ")
       );
-      lens.style.transform = "translate3d(" + current.left.toFixed(2) + "px," + current.top.toFixed(2) + "px,0)";
-      lens.style.opacity = current.opacity.toFixed(3);
+      lensElement.style.transform = "translate3d(" + current.left.toFixed(2) + "px," + current.top.toFixed(2) + "px,0)";
+      lensElement.style.opacity = current.opacity.toFixed(3);
 
       const settled =
         Math.abs(target.x - current.x) < 0.05 &&
@@ -113,14 +117,14 @@ export function AtlasMagnifier({ children }: { children: ReactNode }) {
 
     function moveLens(event: PointerEvent) {
       if (event.pointerType !== "mouse") return;
-      const matrix = map.getScreenCTM();
+      const matrix = mapElement.getScreenCTM();
       if (!matrix) return;
-      const point = map.createSVGPoint();
+      const point = mapElement.createSVGPoint();
       point.x = event.clientX;
       point.y = event.clientY;
       const mapPoint = point.matrixTransform(matrix.inverse());
       const pxPerUnit = Math.max(0.0001, Math.hypot(matrix.a, matrix.b));
-      const rect = root.getBoundingClientRect();
+      const rect = rootElement.getBoundingClientRect();
 
       target.x = mapPoint.x;
       target.y = mapPoint.y;
@@ -138,14 +142,14 @@ export function AtlasMagnifier({ children }: { children: ReactNode }) {
       wake();
     }
 
-    map.addEventListener("pointermove", moveLens);
-    map.addEventListener("pointerleave", leaveMap);
+    mapElement.addEventListener("pointermove", moveLens);
+    mapElement.addEventListener("pointerleave", leaveMap);
 
     return () => {
-      map.removeEventListener("pointermove", moveLens);
-      map.removeEventListener("pointerleave", leaveMap);
+      mapElement.removeEventListener("pointermove", moveLens);
+      mapElement.removeEventListener("pointerleave", leaveMap);
       if (raf) window.cancelAnimationFrame(raf);
-      lens.replaceChildren();
+      lensElement.replaceChildren();
     };
   }, []);
 
