@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LanguageProvider } from "@/components/i18n/LanguageProvider";
+import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 import "./furrow.tokens.css";
 import "./furrow.base.css";
 import "./globals.css";
@@ -30,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="vi">
       <body>
+        <LanguageProvider>
         <header className="site-header">
           <div className="container nav-inner">
             <Link className="brand" href="/" aria-label="Game9K trang chủ">
@@ -41,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </nav>
             <div className="nav-actions">
               <Link className="nav-login" href="/loyalty">Hồ sơ người chơi</Link>
+              <LanguageToggle />
               <Link className="button button-dark button-small" href="/launchpad">Đề xuất game <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
@@ -66,6 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <span>Bản thử nghiệm sản phẩm · Nội dung game minh hoạ</span>
           </div>
         </footer>
+        </LanguageProvider>
       </body>
     </html>
   );
