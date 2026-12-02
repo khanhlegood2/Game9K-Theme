@@ -3,9 +3,6 @@
 
 @import url("https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;600;700&family=Red+Hat+Text:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap");
 
-/* Game9K: theme=furrow · genre=playful · posture=committed · concept: a curated field guide to better play */
-/* Critique: refuse the usual arcade neon. Let the game worlds carry colour, while the portal stays a considered editorial surface. */
-
 :root {
   --art-color-01: #d2a26f;
   --art-color-02: #573c2a;
