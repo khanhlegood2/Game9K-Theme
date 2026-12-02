@@ -15,8 +15,8 @@ const tracks: { name: string; kind: TimelineEvent["kind"]; events: TimelineEvent
     kind: "player",
     events: [
       { time: "08:30", position: 0.5, title: "Chọn mục tiêu hôm nay", detail: "Một mục tiêu học tập nhỏ", kind: "player" },
-      { time: "09:00", position: 1, title: "Bắt đầu một màn chơi", detail: "Một game phù hợp độ tuổi", kind: "player" },
-      { time: "09:25", position: 1.42, title: "Phản tư & ghi nhận", detail: "Điều gì mình vừa khám phá?", kind: "player" }
+      { time: "10:15", position: 2.25, title: "Bắt đầu một màn chơi", detail: "Một game phù hợp độ tuổi", kind: "player" },
+      { time: "12:30", position: 4.5, title: "Phản tư & ghi nhận", detail: "Điều gì mình vừa khám phá?", kind: "player" }
     ]
   },
   {
@@ -24,7 +24,7 @@ const tracks: { name: string; kind: TimelineEvent["kind"]; events: TimelineEvent
     kind: "studio",
     events: [
       { time: "10:00", position: 2, title: "Gửi game version", detail: "Concept / build và changelog", kind: "studio" },
-      { time: "14:00", position: 6, title: "Bổ sung bằng chứng", detail: "Milestone và tài liệu đi kèm", kind: "studio", alignEnd: true }
+      { time: "14:30", position: 6.5, title: "Bổ sung bằng chứng", detail: "Milestone và tài liệu đi kèm", kind: "studio", alignEnd: true }
     ]
   },
   {
