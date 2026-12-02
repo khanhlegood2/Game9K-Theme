@@ -598,7 +598,43 @@ finalPairs.push(
   ["FIGURE · DESK COMPUTER", "MÔ HÌNH · MÁY TÍNH BÀN"],
   ["FIGURE · PUSH BUTTON", "MÔ HÌNH · NÚT NHẤN"]
 );
-export const viToEn: Record<string, string> = Object.fromEntries(finalPairs);
+finalPairs.push(
+  ["Biên tập & review", "Editorial & review"],
+  ["01 / Sứ mệnh & học tập", "01 / Mission & learning"],
+  ["02 / Độ tuổi & an toàn", "02 / Age & safety"],
+  ["03 / Build & phát hành", "03 / Build & release"],
+  ["Mục đích", "Purpose"],
+  ["Mục tiêu học tập", "Learning goals"],
+  ["Nguồn / quyền sử dụng", "Sources / rights"],
+  ["Hướng dẫn độ tuổi", "Age guidance"],
+  ["Review an toàn", "Safety review"],
+  ["Quyền riêng tư / thương mại", "Privacy / commerce"],
+  ["Bằng chứng kiểm thử", "Test evidence"],
+  ["Quyết định phát hành", "Release decision"],
+  ["Ý TƯỞNG HỌC TẬP", "THE LEARNING IDEA"],
+  ["THIẾT KẾ TRÒ CHƠI", "PLAY DESIGN"],
+  ["MỘT CÁCH CHƠI TỐT ĐẸP HƠN", "A BETTER KIND OF PLAY"],
+  ["TIÊU CHUẨN GAME9K", "The Game9K Standard"],
+  ["ĐƯỢC TUYỂN CHỌN CẨN TRỌNG", "SELECTED WITH CARE"],
+  ["HỌC HỎI QUA TRÒ CHƠI", "LEARN THROUGH PLAY"],
+  ["SÂN CHƠI ĐƯỢC TUYỂN CHỌN", "THE CURATED PLAYGROUND"],
+  ["CONCEPT LẤY CẢM HỨNG TỪ DỤ NGÔN", "A CONCEPT INSPIRED BY PARABLES"],
+  ["CẨM NANG KHÁM PHÁ GAME9K", "THE GAME9K FIELD GUIDE"],
+  ["CÂU CHUYỆN ĐÁNG ĐỂ CHƠI", "A STORY WORTH PLAYING"],
+  ["THE GAME9K FIELD GUIDE", "CẨM NANG KHÁM PHÁ GAME9K"],
+  ["The game book", "Sổ game"],
+  ["Game9K review record", "Hồ sơ review Game9K"],
+  ["FIGURE · ARCADE CABINET", "MÔ HÌNH · ARCADE CABINET"],
+  ["FIGURE · RIPPLE TANK", "MÔ HÌNH · BỂ SÓNG"],
+  ["FIGURE · DIAL INDICATOR", "MÔ HÌNH · ĐỒNG HỒ ĐO"],
+  ["FIGURE · RAPTOR 2 ENGINE", "MÔ HÌNH · ĐỘNG CƠ RAPTOR 2"],
+  ["FIGURE · DESK COMPUTER", "MÔ HÌNH · MÁY TÍNH BÀN"],
+  ["FIGURE · PUSH BUTTON", "MÔ HÌNH · NÚT NHẤN"]
+);
+const canonicalPairs = finalPairs.filter(
+  ([vi, en]) => !(/^[\x00-\x7F]+$/.test(vi) && /[À-ỹĐđ]/.test(en))
+);
+export const viToEn: Record<string, string> = Object.fromEntries(canonicalPairs);
 export const enToVi: Record<string, string> = Object.fromEntries(
-  finalPairs.filter(([vi, en]) => vi !== en).map(([vi, en]) => [en, vi])
+  canonicalPairs.filter(([vi, en]) => vi !== en).map(([vi, en]) => [en, vi])
 );
