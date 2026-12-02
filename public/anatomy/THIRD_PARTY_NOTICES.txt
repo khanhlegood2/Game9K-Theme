@@ -1,5 +1,11 @@
-Third-party interactive figures in this directory are adapted from wheresryan22/anatomy.
+Arcade Cabinet source reference requested for the homepage hero:
+https://github.com/khanhlegood2/anatomy/tree/main/examples/arcade-cabinet
+
+The arcade-cabinet-light.html source blob in this fork matches the adapted figure byte-for-byte before the local Game9K embed wrapper and this attribution comment are applied.
+
+Third-party interactive figures in this directory are adapted from wheresryan22/anatomy. The homepage Arcade Cabinet figure is also attributed to the identical source file in khanhlegood2/anatomy.
 Source repository: https://github.com/wheresryan22/anatomy
+Homepage Arcade Cabinet fork: https://github.com/khanhlegood2/anatomy
 
 MIT License
 
