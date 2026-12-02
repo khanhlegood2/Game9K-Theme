@@ -9,6 +9,7 @@ import { GameBook } from "@/components/GameBook";
 import { GameDay } from "@/components/GameDay";
 import { GameInspection } from "@/components/GameInspection";
 import { TestRigObject } from "@/components/test-rig/TestRigObject";
+import { CreatorCredit } from "@/components/CreatorCredit";
 
 export function PortalHome() {
   const [active, setActive] = useState<string>("Tất cả");
@@ -48,7 +49,7 @@ export function PortalHome() {
                 <div className="hero-anatomy-float__test-rig">
                   <TestRigObject />
                 </div>
-                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><a href="https://github.com/khanhlegood2/anatomy/tree/main/examples/test-rig" target="_blank" rel="noreferrer">TEST RIG SOURCE ↗</a></div>
+                <div className="hero-anatomy-float__foot"><CreatorCredit /></div>
               </div>
               <div className="hero-art-copy"><span>LEARN THROUGH PLAY</span><strong>Make room<br/>for wonder.</strong></div>
               <div className="hero-coordinate">9K — 01<br/>A BETTER KIND OF PLAY</div>
