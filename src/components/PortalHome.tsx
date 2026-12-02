@@ -1,0 +1,120 @@
+"use client";
+
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { categories, games } from "@/lib/catalog";
+import { GameCard } from "@/components/GameCard";
+
+export function PortalHome() {
+  const [active, setActive] = useState<string>("Tất cả");
+  const visible = useMemo(
+    () => active === "Tất cả" ? games : games.filter((game) => game.category === active),
+    [active]
+  );
+  const featured = games.find((game) => game.featured)!;
+
+  return (
+    <main>
+      <section className="hero-section">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <p className="hero-kicker"><span className="kicker-line" /> Một thế giới game có chủ đích</p>
+            <h1>Chơi để<br/><em>trưởng thành.</em></h1>
+            <p className="hero-lead">Những trò chơi được tuyển chọn để khơi mở trí tò mò, nuôi dưỡng nhân cách và giúp mỗi người khám phá điều tốt đẹp.</p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="#game-library">Khám phá thư viện <span>↘</span></Link>
+              <Link className="text-link" href="/standards">Tìm hiểu chuẩn Game9K <span>↗</span></Link>
+            </div>
+            <div className="hero-note"><span className="seal">9K</span><span>Không phải mọi game đều được đưa lên.<br/><strong>Mỗi game đều cần có lý do để tồn tại.</strong></span></div>
+          </div>
+          <div className="hero-art-wrap">
+            <div className="hero-art-top"><span>THE CURATED PLAYGROUND</span><span>VOL. 01 / 9K</span></div>
+            <div className="hero-art">
+              <div className="hero-sun" />
+              <div className="hero-hill hill-back" />
+              <div className="hero-hill hill-front" />
+              <div className="hero-path" />
+              <div className="hero-gate"><span>KNOW</span><span>CREATE</span><span>DISCOVER</span></div>
+              <div className="hero-art-copy"><span>LEARN THROUGH PLAY</span><strong>Make room<br/>for wonder.</strong></div>
+              <div className="hero-coordinate">9K — 01<br/>A BETTER KIND OF PLAY</div>
+            </div>
+            <div className="hero-art-bottom"><span>Selected with care</span><span>Built to help people grow ↗</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="principle-strip">
+        <div className="container principle-inner">
+          <span className="principle-label">OUR PROMISE</span>
+          <p>Chất lượng được chọn lọc. Sự sáng tạo được tôn trọng. <strong>Con người được đặt ở trung tâm.</strong></p>
+          <Link href="/standards" aria-label="Xem tiêu chuẩn tuyển chọn">↗</Link>
+        </div>
+      </section>
+
+      <section className="section container" id="game-library">
+        <div className="section-heading section-heading-row">
+          <div><p className="section-kicker">THE GAME LIBRARY</p><h2>Mỗi cuộc chơi<br/>mở ra điều mới.</h2></div>
+          <p className="section-intro">Một thư viện được biên tập, không phải một dòng nội dung vô tận. Game9K chọn game dựa trên mục đích học hỏi, độ phù hợp và trải nghiệm lành mạnh.</p>
+        </div>
+        <div className="catalog-toolbar">
+          <div className="category-tabs" role="group" aria-label="Lọc theo chủ đề">
+            {categories.map((category) => (
+              <button key={category} type="button" className={active === category ? "filter-chip is-active" : "filter-chip"} aria-pressed={active === category} onClick={() => setActive(category)}>{category}</button>
+            ))}
+          </div>
+          <span className="catalog-count">{visible.length} concept game</span>
+        </div>
+        <div className="game-grid">
+          {visible.map((game) => <GameCard game={game} key={game.slug}/>)}
+        </div>
+        <p className="prototype-note">Các tựa game hiện là concept minh hoạ cho trải nghiệm và tiêu chuẩn tuyển chọn, chưa phải game đã phát hành.</p>
+      </section>
+
+      <section className="featured-section">
+        <div className="container featured-grid">
+          <div className="featured-art art-parable">
+            <span className="featured-stamp">9K<br/>STORY<br/>LAB</span>
+            <span className="featured-star">✳</span>
+            <div className="featured-art-title">The path<br/>of mercy.</div>
+            <span className="featured-art-bottom">A CONCEPT INSPIRED BY PARABLES</span>
+          </div>
+          <div className="featured-copy">
+            <p className="section-kicker">A STORY WORTH PLAYING</p>
+            <h2>Câu chuyện<br/>ở lại cùng ta.</h2>
+            <p>Những câu chuyện có thể trở thành một hành trình tương tác. Người chơi không chỉ đọc điều gì đã xảy ra, mà còn khám phá lựa chọn, hệ quả và bài học đằng sau câu chuyện.</p>
+            <div className="featured-detail"><span>ĐỊNH DẠNG</span><strong>Phiêu lưu kể chuyện · Giải đố</strong></div>
+            <div className="featured-detail"><span>TRỤC GIÁ TRỊ</span><strong>Lòng trắc ẩn · Tha thứ · Khiêm nhường</strong></div>
+            <Link className="button button-dark" href={"/games/" + featured.slug}>Khám phá concept <span>↗</span></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section container ninek-section">
+        <div className="section-heading section-heading-row">
+          <div><p className="section-kicker">THE 9K CONNECTION</p><h2>Một vòng tròn<br/>phát triển.</h2></div>
+          <p className="section-intro">Không dừng ở việc chơi xong một màn. Game9K kết nối cách ta học, hành động và tạo tác động tích cực.</p>
+        </div>
+        <div className="nine-k-flow">
+          <div className="nine-k-card mindset"><span className="nine-k-number">01</span><div><span className="nine-k-label">MINDSET</span><h3>KNOW <i>→</i> CREATE <i>→</i> DISCOVER</h3><p>Học hỏi → Sáng tạo → Khám phá</p></div><span className="nine-k-symbol">知</span></div>
+          <div className="nine-k-card action"><span className="nine-k-number">02</span><div><span className="nine-k-label">ACTION</span><h3>COMMIT <i>→</i> ACT <i>→</i> IMPROVE</h3><p>Cam kết → Hành động → Cải tiến</p></div><span className="nine-k-symbol">行</span></div>
+          <div className="nine-k-card impact"><span className="nine-k-number">03</span><div><span className="nine-k-label">IMPACT</span><h3>CARE <i>→</i> CONNECT <i>→</i> BUILD</h3><p>Từ tâm → Gắn kết → Kiến tạo</p></div><span className="nine-k-symbol">心</span></div>
+        </div>
+        <div className="flow-footer"><span>LEARN WITH PURPOSE</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
+      </section>
+
+      <section className="launchpad-band">
+        <div className="container launchpad-band-inner">
+          <div><p className="section-kicker">GAME9K LAUNCHPAD</p><h2>Ý tưởng tốt<br/>xứng đáng được<br/><em>trao cơ hội.</em></h2></div>
+          <div className="launchpad-band-copy"><p>Đồng hành cùng studio để biến những ý tưởng game giáo dục thành sản phẩm có ích. Mỗi vòng phát triển gắn với một phiên bản cụ thể, mục tiêu rõ ràng và cột mốc có thể kiểm chứng.</p><Link className="button button-primary" href="/launchpad">Khám phá Launchpad <span>↗</span></Link><span className="launchpad-small">Chưa mở vòng gọi vốn công khai. Đây là mô hình sản phẩm đề xuất.</span></div>
+          <div className="launchpad-mark">9K<span>↗</span></div>
+        </div>
+      </section>
+      <section className="container closing-note">
+        <p className="section-kicker">PLAY WITH PURPOSE</p>
+        <h2>Chọn điều mình<br/>muốn nuôi dưỡng.</h2>
+        <p>Một cuộc chơi tốt không chỉ làm ta quên thời gian. Nó để lại điều gì đó đáng mang theo.</p>
+        <Link href="/standards" className="text-link">Vì sao Game9K tuyển chọn? ↗</Link>
+      </section>
+    </main>
+  );
+}
