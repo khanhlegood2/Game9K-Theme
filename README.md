@@ -48,6 +48,18 @@ The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhleg
 
 The catalogue data is local and static in src/lib/catalog.ts. This keeps the prototype usable before database credentials or production services exist.
 
+## Game9K cultural philosophy
+
+The founder-provided **Sơ đồ triết lý văn hóa GAME9K** defines three connected levels:
+
+| Level | Three K values | Focus |
+|---|---|---|
+| K1 — KNOW | KNOWLEDGE · KREATIVITY · KURIOSITY | INDIVIDUAL · Con người |
+| K2 — KINSHIP | KINDNESS · KEEP PROMISES · KAIZEN | TEAM · Tập thể |
+| K3 — CREATE | KINETIC · KATALYST · KINGDOM | FUTURE · Tương lai |
+
+The K spellings above are preserved as they appear in the supplied diagram. The portal presents the sequence as an individual → team → future progression. It is a cultural philosophy layer, distinct from the player-facing KNOW → CREATE → DISCOVER / COMMIT → ACT → IMPROVE / CARE → CONNECT → BUILD operating loop.
+
 ## Target architecture
 
 ~~~mermaid
