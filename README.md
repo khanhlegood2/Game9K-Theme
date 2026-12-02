@@ -35,6 +35,7 @@ The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhleg
 ## Current prototype routes
 
 - / — curated discovery, editorial rails, catalogue filters, and the 9K loop.
+- /atlas — interactive vector map of editorial zones, the studio route, and the Game9K review boundary.
 - /games/[slug] — concept game profile and proposed review metadata.
 - /loyalty — learning-first loyalty model inspired by Duolingo.
 - /launchpad — game-version funding model and review-to-release workflow.
@@ -107,7 +108,7 @@ The final policy, age-rating scheme, and theology review process need approval f
 
 ### P0 — portal prototype
 - [x] Establish Next.js App Router and the Furrow visual system.
-- [x] Demonstrate curated rails, filters, concept game pages, loyalty, launchpad, and standards.
+- [x] Demonstrate curated rails, filters, concept game pages, loyalty, launchpad, standards, and the Play Atlas.
 - [ ] Replace concept artwork and text with verified game assets and editorial records.
 
 ### P1 — catalogue and screening
