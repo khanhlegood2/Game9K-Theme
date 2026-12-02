@@ -1,4 +1,5 @@
 export type GameCategory = "Kinh Thánh" | "Tư duy" | "Sáng tạo" | "Khoa học" | "Kỹ năng sống";
+export type AnatomyFigure = "arcade-cabinet" | "ripple-tank" | "dial-indicator" | "raptor-engine" | "desk-computer" | "push-button";
 
 export type GameConcept = {
   slug: string;
@@ -13,6 +14,7 @@ export type GameConcept = {
   mechanics: string[];
   values: string[];
   art: string;
+  anatomy: AnatomyFigure;
   featured?: boolean;
 };
 
@@ -30,6 +32,7 @@ export const games: GameConcept[] = [
     mechanics: ["Khám phá khung cảnh theo từng chương", "Giải câu đố dựa trên ngữ cảnh câu chuyện", "Chọn cách ứng xử và xem hệ quả", "Ghi lại điều mình học được sau mỗi màn"],
     values: ["Lòng trắc ẩn", "Tha thứ", "Khiêm nhường"],
     art: "parable",
+    anatomy: "arcade-cabinet",
     featured: true
   },
   {
@@ -44,7 +47,8 @@ export const games: GameConcept[] = [
     story: "Một thế giới mô phỏng nhẹ nhàng về sự kiên nhẫn, trách nhiệm và chăm sóc thiên nhiên.",
     mechanics: ["Lựa chọn hạt giống và điều kiện trồng", "Quan sát thay đổi theo mùa", "Giải quyết tình huống về tài nguyên", "Chia sẻ thành quả cho cộng đồng"],
     values: ["Trách nhiệm", "Kiên nhẫn", "Chăm sóc"],
-    art: "seed"
+    art: "seed",
+    anatomy: "ripple-tank"
   },
   {
     slug: "wisdom-workshop",
@@ -58,7 +62,8 @@ export const games: GameConcept[] = [
     story: "Concept trải nghiệm rèn tư duy phản biện và khả năng giải quyết vấn đề trong những bối cảnh gần gũi.",
     mechanics: ["Thu thập manh mối", "So sánh các góc nhìn", "Thử giả thuyết", "Giải thích lý do lựa chọn"],
     values: ["Khôn ngoan", "Trung thực", "Tôn trọng"],
-    art: "wisdom"
+    art: "wisdom",
+    anatomy: "dial-indicator"
   },
   {
     slug: "river-of-courage",
@@ -72,7 +77,8 @@ export const games: GameConcept[] = [
     story: "Concept lịch sử - Kinh Thánh. Nhân vật, mốc thời gian và nội dung trích dẫn cần được hội đồng biên tập xác minh.",
     mechanics: ["Mở khoá chương truyện", "Khám phá hiện vật và bối cảnh", "Thực hiện thử thách suy luận", "Viết lại bài học bằng lời của mình"],
     values: ["Can đảm", "Đức tin", "Trách nhiệm"],
-    art: "river"
+    art: "river",
+    anatomy: "raptor-engine"
   },
   {
     slug: "word-builders",
@@ -86,7 +92,8 @@ export const games: GameConcept[] = [
     story: "Concept game ngôn ngữ khuyến khích trẻ đọc, viết và thể hiện suy nghĩ theo cách riêng.",
     mechanics: ["Ghép từ thành câu", "Tạo nhân vật và bối cảnh", "Hoàn thiện câu chuyện ngắn", "Đọc và chia sẻ sáng tác"],
     values: ["Sáng tạo", "Diễn đạt", "Hợp tác"],
-    art: "words"
+    art: "words",
+    anatomy: "desk-computer"
   },
   {
     slug: "kindred-quest",
@@ -100,7 +107,8 @@ export const games: GameConcept[] = [
     story: "Concept nhiều người chơi với tương tác giới hạn, không có trò chuyện mở mặc định và không có cơ chế công kích người chơi.",
     mechanics: ["Chia vai theo thế mạnh", "Giải nhiệm vụ theo nhóm", "Thảo luận lựa chọn", "Phản hồi tích cực cho đồng đội"],
     values: ["Đồng cảm", "Hợp tác", "Tôn trọng"],
-    art: "kindred"
+    art: "kindred",
+    anatomy: "push-button"
   }
 ];
 
