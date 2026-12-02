@@ -43,9 +43,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               {nav.map((item) => <Link href={item.href} key={item.href}>{item.label}</Link>)}
             </nav>
             <div className="nav-actions">
-              <Link className="nav-login" href="/loyalty">Hồ sơ người chơi</Link>
               <LanguageToggle />
-              <Link className="button button-dark button-small" href="/launchpad">Đề xuất game <span aria-hidden="true">↗</span></Link>
+              <Link className="button button-dark button-small" href="/launchpad">Đăng nhập <span aria-hidden="true">↗</span></Link>
             </div>
           </div>
         </header>
