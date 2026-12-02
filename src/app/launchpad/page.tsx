@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FolioExhibit } from "@/components/FolioExhibit";
 
 const rounds = [
   { version: "Version 0.1", phase: "Prototype", goal: "Chứng minh gameplay cốt lõi và giá trị giáo dục.", evidence: "Prototype có thể chơi, learning goals, test plan và báo cáo kiểm thử.", status: "Vòng mẫu · Chưa mở" },
@@ -10,10 +11,13 @@ export default function LaunchpadPage() {
   return (
     <main>
       <section className="page-hero">
-        <div className="container">
-          <p className="page-kicker">GAME9K · LAUNCHPAD</p>
+        <div className="container page-hero-grid">
+          <div className="page-hero-copy">
+<p className="page-kicker">GAME9K · LAUNCHPAD</p>
           <h1>Nuôi dưỡng ý tưởng.<br/><em>Phát hành có trách nhiệm.</em></h1>
           <p className="page-lead">Game9K Launchpad kết nối studio, đội ngũ sáng tạo và nguồn lực phát triển. Mỗi vòng gọi vốn — nếu được triển khai — gắn với một game version, một phạm vi công việc và những cột mốc được kiểm chứng.</p>
+          </div>
+          <FolioExhibit plate="grid" label="GAME9K / STUDIO NETWORK" description="Mô hình lưới năng lượng tương tác gợi hình cho hệ sinh thái studio, nguồn lực và các chặng phát triển game version." />
         </div>
       </section>
       <section className="content-section">
