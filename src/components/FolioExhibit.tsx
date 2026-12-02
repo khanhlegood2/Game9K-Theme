@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { CreatorCredit } from "@/components/CreatorCredit";
 import { useEffect, useRef } from "react";
 
 export type FolioPlateName = "heart" | "grid" | "hashmap" | "attention";
@@ -61,7 +61,7 @@ export function FolioExhibit({
       </div>
       <figcaption className="folio-exhibit__caption">
         <span>{description}</span>
-        <span className="folio-exhibit__credit"><Link href="https://github.com/khanhlegood2/folio-anatomy" target="_blank" rel="noreferrer">Folio Anatomy · MIT ↗</Link></span>
+        <CreatorCredit />
       </figcaption>
     </figure>
   );
