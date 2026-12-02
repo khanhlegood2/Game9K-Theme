@@ -940,3 +940,107 @@ button,input,select,textarea { font: inherit; }
 .game-register__number { width:24px; flex:0 0 24px; padding-top:2px; }
 .game-register__name { display:grid; gap:4px; min-width:0; }
 .game-register__learning { max-width:36ch; color:var(--color-muted); line-height:1.4; }
+
+
+/* Game9K cultural philosophy — the source diagram's K1 / K2 / K3 progression. */
+.ninek-section { scroll-margin-top:90px; }
+.ninek-section .section-heading { margin-bottom:var(--space-2xl); }
+.ninek-section .section-heading h2 { max-width:13ch; }
+.nine-k-flow {
+  width:100%;
+  max-width:1080px;
+  margin-inline:auto;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:0;
+  border:1px solid var(--color-rule);
+  border-radius:var(--radius-card);
+  padding:12px;
+  background:var(--color-paper-2);
+  box-shadow:var(--shadow-card);
+}
+.nine-k-card {
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  justify-items:stretch;
+  align-items:center;
+  gap:var(--space-md);
+  padding:var(--space-lg);
+  border:0;
+  border-radius:10px;
+  color:var(--color-paper-2);
+  text-align:center;
+}
+.nine-k-card.mindset,.nine-k-card.action,.nine-k-card.impact { color:var(--color-paper-2); }
+.nine-k-card.culture-k1 { background:oklch(34% .075 245); }
+.nine-k-card.culture-k2 { background:oklch(38% .09 157); }
+.nine-k-card.culture-k3 { background:oklch(37% .085 305); }
+.nine-k-card h3 {
+  max-width:none;
+  margin:0;
+  color:var(--color-paper-2);
+  font:600 clamp(1.15rem,1rem + .5vw,1.5rem)/1.1 var(--font-display);
+  letter-spacing:-.02em;
+  text-align:center;
+}
+.nine-k-words {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:var(--space-2xs);
+  width:100%;
+  padding:0;
+  margin:0;
+  list-style:none;
+}
+.nine-k-words li {
+  display:grid;
+  place-items:center;
+  min-height:42px;
+  padding:var(--space-xs) var(--space-sm);
+  border:1px solid color-mix(in oklab,var(--color-paper-2) 10%,transparent);
+  border-radius:7px;
+  background:color-mix(in oklab,var(--color-paper-2) 12%,transparent);
+  color:var(--color-paper-2);
+  font-size:clamp(.7rem,.65rem + .2vw,.82rem);
+  font-weight:600;
+  line-height:1.25;
+  text-align:center;
+  overflow-wrap:anywhere;
+}
+.nine-k-scope {
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:6px;
+  max-width:none;
+  margin:0;
+  color:color-mix(in oklab,var(--color-paper-2) 76%,transparent);
+  font-size:var(--text-sm);
+}
+.nine-k-scope strong {
+  color:var(--color-paper-2);
+  font-family:var(--font-outlier);
+  font-size:.72rem;
+  font-weight:500;
+  letter-spacing:.02em;
+}
+.nine-k-scope span { color:color-mix(in oklab,var(--color-paper-2) 78%,transparent); }
+.nine-k-flow-arrow {
+  display:grid;
+  place-items:center;
+  height:34px;
+  color:var(--color-muted);
+  font-size:1.2rem;
+  line-height:1;
+}
+.nine-k-flow .nine-k-number,.nine-k-flow .nine-k-label,.nine-k-flow .nine-k-symbol { display:none; }
+.nine-k-card p.nine-k-scope { font-size:var(--text-sm); opacity:1; }
+.ninek-section .flow-footer { margin-top:var(--space-lg); }
+@media (max-width:40rem) {
+  .nine-k-flow { padding:7px; }
+  .nine-k-card { padding:var(--space-md) var(--space-sm); gap:var(--space-sm); }
+  .nine-k-words { gap:4px; }
+  .nine-k-words li { min-height:48px; padding:var(--space-xs) 4px; font-size:.65rem; }
+  .nine-k-scope { font-size:.78rem; }
+}
