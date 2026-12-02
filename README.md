@@ -28,6 +28,7 @@ The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhleg
 
 - Canonical Furrow tokens and base layer: 1440px canvas, 64px desktop gutters, 4px-derived spacing, Red Hat Display/Text/Mono, warm manila paper, near-black ink, tangerine signal, and grass green for reviewed/current states.
 - Furrow-style map loupe on the Play Atlas: pointer-following circular glass, 1.9× magnification, smoothed motion, keyboard-readable source map, and no hover-only lens on touch/reduced-motion devices.
+- Furrow's Book / Day / Inspection patterns are reinterpreted as a game catalogue register, a player–studio–review daily timeline, and a per-version evidence dossier.
 - Red Hat Display and Red Hat Text; Red Hat Mono only for figures and measured values.
 - OKLCH tokens, a centred capped container, keyboard focus, and reduced-motion support.
 - No invented user counts, ratings, testimonials, funding totals, or published-game claims.
@@ -37,6 +38,9 @@ The portal uses the **Furrow** material in [Theme9K](https://github.com/khanhleg
 
 - / — curated discovery, editorial rails, catalogue filters, and the 9K loop.
 - /atlas — interactive vector map of editorial zones, the studio route, and the Game9K review boundary.
+- Homepage `#book` — filterable catalogue register, adapted from Furrow's working log index.
+- Homepage `#day` — illustrative hour-by-hour timeline across player, studio, and editorial review tracks.
+- Homepage `#inspection` — version-based screening dossier, with an animated folded report sheet; all unassessed items remain explicitly unapproved.
 - /games/[slug] — concept game profile and proposed review metadata.
 - /loyalty — learning-first loyalty model inspired by Duolingo.
 - /launchpad — game-version funding model and review-to-release workflow.
