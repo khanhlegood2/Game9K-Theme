@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { categories, games } from "@/lib/catalog";
 import { GameCard } from "@/components/GameCard";
+import { GameAtlas } from "@/components/GameAtlas";
 
 export function PortalHome() {
   const [active, setActive] = useState<string>("Tất cả");
@@ -69,6 +70,8 @@ export function PortalHome() {
         </div>
         <p className="prototype-note">Các tựa game hiện là concept minh hoạ cho trải nghiệm và tiêu chuẩn tuyển chọn, chưa phải game đã phát hành.</p>
       </section>
+
+      <GameAtlas />
 
       <section className="featured-section">
         <div className="container featured-grid">
