@@ -40,7 +40,7 @@ export function PortalHome() {
               <div className="hero-hill hill-front" />
               <div className="hero-path" />
               <div className="hero-gate"><span>KNOW</span><span>CREATE</span><span>DISCOVER</span></div>
-              <div className="hero-anatomy-float" aria-label="Mô hình Arcade Cabinet tương tác từ Anatomy">
+              <div className="hero-anatomy-float" aria-label="Mô hình Test Rig tương tác từ Anatomy">
                 <div className="hero-anatomy-float__head">
                   <span>INTERACTIVE OBJECT / 06</span>
                   <strong>TEST RIG / PRESS & PULL</strong>
@@ -48,7 +48,7 @@ export function PortalHome() {
                 <div className="hero-anatomy-float__test-rig">
                   <TestRigObject />
                 </div>
-                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><a href="https://github.com/khanhlegood2/anatomy/tree/main/examples/arcade-cabinet" target="_blank" rel="noreferrer">TEST RIG SOURCE ↗</a></div>
+                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><a href="https://github.com/khanhlegood2/anatomy/tree/main/examples/test-rig" target="_blank" rel="noreferrer">TEST RIG SOURCE ↗</a></div>
               </div>
               <div className="hero-art-copy"><span>LEARN THROUGH PLAY</span><strong>Make room<br/>for wonder.</strong></div>
               <div className="hero-coordinate">9K — 01<br/>A BETTER KIND OF PLAY</div>
