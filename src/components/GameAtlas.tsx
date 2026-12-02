@@ -138,8 +138,8 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
               <g className="atlas-gate">
                 <path d="M170 444 L202 430 M170 444 L202 458" />
                 <path d="M172 438 L196 450 M172 450 L196 438" />
-                <text x="92" y="413" className="atlas-map-label">REVIEW GATE</text>
-                <text x="92" y="430" className="atlas-map-small">Content · Age · Safety</text>
+                <text x="92" y="413" className="atlas-map-label">Review gate</text>
+                <text x="92" y="430" className="atlas-map-small">Content, age and safety</text>
               </g>
 
               <g className="atlas-yard">
@@ -148,23 +148,23 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
                 <path d="M1200 640 L1260 635 L1267 665 L1207 670 Z M1280 633 L1317 630 L1324 664 L1287 668 Z" className="atlas-yard-buildings"/>
                 <circle cx="1284" cy="650" r="15" className="atlas-yard-pin"/>
                 <path d="M1278 650 L1290 650 M1284 644 L1284 656" className="atlas-yard-cross"/>
-                <text x="1212" y="746" className="atlas-map-label">STUDIO YARD</text>
+                <text x="1212" y="746" className="atlas-map-label">Studio yard</text>
                 <text x="1212" y="763" className="atlas-map-small">Submit a game version</text>
               </g>
 
               <g className="atlas-map-annotations">
-                <text x="660" y="408" className="atlas-library-label">THE CURATED GROUNDS</text>
+                <text x="660" y="408" className="atlas-library-label">The curated grounds</text>
                 <text x="660" y="429" className="atlas-library-sub">A library with a point of view</text>
                 <path d="M620 390 L650 390" className="atlas-annotation-rule"/>
-                <text x="34" y="42" className="atlas-map-small atlas-sheet-code">G9K / FIELD SHEET 001</text>
-                <text x="1366" y="42" textAnchor="end" className="atlas-map-small atlas-sheet-code">PLAY WITH PURPOSE</text>
+                <text x="34" y="42" className="atlas-map-small atlas-sheet-code">Game9K / Field sheet 001</text>
+                <text x="1366" y="42" textAnchor="end" className="atlas-map-small atlas-sheet-code">Play with purpose</text>
                 <path d="M1308 88 L1360 88 M1334 62 L1334 114" className="atlas-north-mark"/>
                 <text x="1334" y="52" textAnchor="middle" className="atlas-map-small">N</text>
               </g>
             </svg>
           </div>
           <figcaption className="atlas-caption">
-            <span>GAME9K PLAY ATLAS / 001</span>
+            <span>Game9K Play Atlas / 001</span>
             <span>Concept map · Editorial taxonomy, not a geographic map</span>
           </figcaption>
         </figure>
@@ -188,7 +188,7 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
 
         <div className="atlas-process">
           <div><span>01 / STUDIO</span><strong>Submit a version</strong><p>Studio gửi concept và build cụ thể.</p></div>
-          <div><span>02 / REVIEW GATE</span><strong>Screen with care</strong><p>Kiểm tra nội dung, tuổi phù hợp và an toàn.</p></div>
+          <div><span>02 / Review gate</span><strong>Screen with care</strong><p>Kiểm tra nội dung, tuổi phù hợp và an toàn.</p></div>
           <div><span>03 / GAME LIBRARY</span><strong>Publish with purpose</strong><p>Chỉ phiên bản đạt chuẩn mới vào thư viện.</p></div>
         </div>
       </div>
