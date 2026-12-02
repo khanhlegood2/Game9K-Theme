@@ -3,6 +3,8 @@ import Link from "next/link";
 import "./furrow.tokens.css";
 import "./furrow.base.css";
 import "./globals.css";
+import "../components/test-rig/kit/iso.css";
+import "../components/test-rig/examples/test-rig/stretch.css";
 import "./furrow.css";
 
 export const metadata: Metadata = {
