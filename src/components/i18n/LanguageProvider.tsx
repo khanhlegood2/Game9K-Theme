@@ -26,7 +26,17 @@ function translated(value: string, language: Language) {
   const key = normalise(value);
   if (!key) return value;
   const result = language === "en" ? viToEn[key] : enToVi[key];
-  if (result === undefined) return value;
+  if (result !== undefined) {
+    const leading = value.match(/^\\s*/)?.[0] ?? "";
+    const trailing = value.match(/\\s*$/)?.[0] ?? "";
+    return leading + result + trailing;
+  }
+
+  const countLabel = key.match(/^(\\d{2} \/ \\d{2}) hồ sơ đang hiển thị$/);
+  if (language === "en" && countLabel) return value.replace(countLabel[0], `${countLabel[1]} dossiers displayed`);
+  const englishCountLabel = key.match(/^(\\d{2} \/ \\d{2}) dossiers displayed$/);
+  if (language === "vi" && englishCountLabel) return value.replace(englishCountLabel[0], `${englishCountLabel[1]} hồ sơ đang hiển thị`);
+  return value;
   const leading = value.match(/^\s*/)?.[0] ?? "";
   const trailing = value.match(/\s*$/)?.[0] ?? "";
   return leading + result + trailing;
