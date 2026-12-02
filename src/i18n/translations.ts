@@ -691,7 +691,8 @@ finalPairs.push(
   ["Khám phá hành trình 9K ↗", "Explore the 9K journey ↗"],
   ["Vì sao Game9K tuyển chọn? ↗", "Why does Game9K curate games? ↗"],
   ["Phiêu lưu · Giải đố", "Adventure · Puzzle"],
-  ["Tiếng Việt", "Vietnamese"]
+  ["Tiếng Việt", "Vietnamese"],
+  ["Đăng nhập", "Log in"]
 );
 const canonicalPairs = finalPairs.filter(
   ([vi, en]) => !(/^[\x00-\x7F]+$/.test(vi) && /[À-ỹĐđ]/.test(en))
