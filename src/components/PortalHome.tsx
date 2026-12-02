@@ -51,7 +51,7 @@ export function PortalHome() {
                   sandbox="allow-scripts"
                   referrerPolicy="no-referrer"
                 />
-                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><span>ANATOMY ↗</span></div>
+                <div className="hero-anatomy-float__foot"><span>MECHANISM / INTERACTIVE</span><a href="https://github.com/khanhlegood2/anatomy/tree/main/examples/arcade-cabinet" target="_blank" rel="noreferrer">ANATOMY ↗</a></div>
               </div>
               <div className="hero-art-copy"><span>LEARN THROUGH PLAY</span><strong>Make room<br/>for wonder.</strong></div>
               <div className="hero-coordinate">9K — 01<br/>A BETTER KIND OF PLAY</div>
