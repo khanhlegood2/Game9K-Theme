@@ -906,7 +906,8 @@ function write() {
   textEl.textContent = "> " + line;
   cursor.setAttribute("x", String(TEXT_X + textEl.getComputedTextLength() + 0.4));
   const text = power ? "on · " + line.length + " chars" + (lastKey ? " · key " + lastKey : "") : "off";
-  if (readout.textContent !== text) readout.textContent = text;
+  if (window.game9kIllustration) window.game9kIllustration.setText(readout, text);
+  else if (readout.textContent !== text) readout.textContent = text;
 }
 function setPower(next) {
   if (next === power) return;
@@ -1006,4 +1007,4 @@ svg.addEventListener("click", (event) => {
 });
 write();
 crtFrame();
-</script></body></html>
+</script><script src="/i18n/illustrations.js"></script></body></html>

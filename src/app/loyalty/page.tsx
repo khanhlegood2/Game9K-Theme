@@ -2,9 +2,9 @@ import Link from "next/link";
 import { FolioExhibit } from "@/components/FolioExhibit";
 
 const stages = [
-  { label: "MINDSET", title: "Know · Create · Discover", copy: "Học một điều mới, thử sáng tạo và khám phá một góc nhìn khác." },
-  { label: "ACTION", title: "Commit · Act · Improve", copy: "Chọn một mục tiêu nhỏ, thực hành và nhìn lại điều đã tiến bộ." },
-  { label: "IMPACT", title: "Care · Connect · Build", copy: "Chia sẻ điều tốt, cộng tác và tạo ra tác động có ích." }
+  { label: "TƯ DUY", title: "Hiểu biết · Sáng tạo · Khám phá", copy: "Học một điều mới, thử sáng tạo và khám phá một góc nhìn khác." },
+  { label: "HÀNH ĐỘNG", title: "Cam kết · Hành động · Cải tiến", copy: "Chọn một mục tiêu nhỏ, thực hành và nhìn lại điều đã tiến bộ." },
+  { label: "TÁC ĐỘNG", title: "Quan tâm · Kết nối · Kiến tạo", copy: "Chia sẻ điều tốt, cộng tác và tạo ra tác động có ích." }
 ];
 
 export default function LoyaltyPage() {
@@ -13,16 +13,16 @@ export default function LoyaltyPage() {
       <section className="page-hero">
         <div className="container page-hero-grid">
           <div className="page-hero-copy">
-<p className="page-kicker">GAME9K · PLAYER JOURNEY</p>
+<p className="page-kicker">Hành trình người chơi</p>
           <h1>Tiến bộ là<br/><em>phần thưởng.</em></h1>
           <p className="page-lead">Một hệ thống loyalty lấy cảm hứng từ động lực học tập của Duolingo — nhưng đặt chất lượng trải nghiệm, sự cân bằng và giá trị người chơi tạo ra lên trước thời gian online.</p>
           </div>
-          <FolioExhibit plate="heart" label="GAME9K / HEALTHY PLAYER RHYTHM" description="Mô hình trái tim vận hành như một ẩn dụ về nhịp điệu cân bằng và sự quan tâm đến con người; không phải dữ liệu sức khỏe người chơi." />
+          <FolioExhibit plate="heart" label="GAME9K / NHỊP CHƠI LÀNH MẠNH" description="Mô hình trái tim vận hành như một ẩn dụ về nhịp điệu cân bằng và sự quan tâm đến con người; không phải dữ liệu sức khỏe người chơi." />
         </div>
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">THE 9K LOOP</p><h2>Mỗi bước nhỏ<br/>đều có ý nghĩa.</h2></div>
+          <div className="content-heading"><p className="section-kicker">VÒNG LẶP 9K</p><h2>Mỗi bước nhỏ<br/>đều có ý nghĩa.</h2></div>
           <div className="content-copy">
             <div className="loyalty-map">
               {stages.map((stage, index) => <article className="loyalty-card" key={stage.label}><span>0{index+1} / {stage.label}</span><strong>{stage.title}</strong><p>{stage.copy}</p></article>)}
@@ -33,7 +33,7 @@ export default function LoyaltyPage() {
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">A HEALTHY REWARD LOOP</p><h2>Động lực,<br/>không áp lực.</h2></div>
+          <div className="content-heading"><p className="section-kicker">Vòng lặp phần thưởng lành mạnh</p><h2>Động lực,<br/>không áp lực.</h2></div>
           <div className="content-copy">
             <div className="editorial-list">
               <div className="editorial-row"><span>01</span><div><h3>Ghi nhận tiến bộ thực chất</h3><p>Hoàn thành mục tiêu học, giải thích cách suy nghĩ, sáng tạo một sản phẩm hoặc hỗ trợ bạn chơi.</p></div></div>
@@ -46,7 +46,7 @@ export default function LoyaltyPage() {
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">WHAT WE WON'T OPTIMIZE</p><h2>Không đánh đổi<br/>trẻ em để tăng<br/>engagement.</h2></div>
+          <div className="content-heading"><p className="section-kicker">Điều chúng tôi không tối ưu</p><h2>Không đánh đổi<br/>trẻ em để tăng<br/>tương tác.</h2></div>
           <div className="content-copy">
             <p>Game9K không thiết kế loyalty để tối đa hoá số giờ chơi, lượt xem quảng cáo hay hành vi mua lặp lại. Không loot box, pay-to-win, quảng cáo nhắm mục tiêu theo hành vi trẻ em hoặc mua hàng không có chấp thuận phù hợp.</p>
             <div className="note-panel"><p>Đây là nguyên tắc sản phẩm đề xuất. Chính sách bảo vệ trẻ em, quyền riêng tư, thanh toán và quảng cáo cần được rà soát pháp lý trước khi triển khai thật.</p></div>
@@ -54,7 +54,7 @@ export default function LoyaltyPage() {
         </div>
       </section>
       <section className="closing-note container">
-        <p className="section-kicker">GROW BEYOND THE GAME</p>
+        <p className="section-kicker">Trưởng thành vượt ra ngoài trò chơi</p>
         <h2>Chơi một chút.<br/>Lớn lên một chút.</h2>
         <p>Hành trình 9K kết nối trò chơi với những thói quen tốt ngoài đời thực.</p>
         <Link href="/standards" className="text-link">Xem chuẩn Game9K ↗</Link>

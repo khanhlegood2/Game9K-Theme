@@ -1,6 +1,8 @@
 "use client";
 
 import * as React from "react";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
+import type { Language } from "@/i18n/translations";
 import { IsoFigure } from "../../kit/react/draw";
 import { asksForStillness, useReadout } from "../../kit/react/live";
 import { frameOf, type Frame } from "./pose";
@@ -104,14 +106,18 @@ function restShown(pose: Pose) {
   return `${Math.round(clamp((off - 0.4) / 1.6, 0, 1) * 100) / 100}`;
 }
 
-function spokenOf(member: Member, pull: number, held: boolean) {
+function spokenOf(member: Member, pull: number, held: boolean, language: Language) {
   const pose = poseOf(member);
+  const resting = member.swell.at === 0 && member.lean.at === 0;
+  if (language === "vi") {
+    const state = held ? "Đang nhấn" : resting ? "Ở trạng thái nghỉ" : "Đang đàn hồi trở lại";
+    const size = sizeText(pose).replace(" × ", " nhân ");
+    return `${state}: ${size} pixel, kéo ${one(Math.abs(pull))} px, nghiêng ${one(Math.abs(pose.lean))} px`;
+  }
+  const state = held ? "Pressed" : resting ? "At rest" : "Springing back";
   const size = sizeText(pose).replace(" × ", " by ");
-  const state = held ? "Pressed" : member.swell.at === 0 && member.lean.at === 0 ? "At rest" : "Springing back";
   return `${state}: ${size} pixels, pulled ${one(Math.abs(pull))} px, leaning ${one(Math.abs(pose.lean))} px`;
 }
-
-const RESTING_TEXT = spokenOf(memberAt(), 0, false);
 
 interface Props {
   label: string;
@@ -131,6 +137,9 @@ interface Props {
 }
 
 export function StretchLive(props: Props) {
+  const { language } = useLanguage();
+  const languageRef = React.useRef(language);
+  languageRef.current = language;
   const { anchor, say } = useReadout<HTMLDivElement>();
   const root = React.useRef<HTMLDivElement | null>(null);
   const nodes = React.useRef<Nodes>({
@@ -191,7 +200,8 @@ export function StretchLive(props: Props) {
     const pose = poseOf(member.current);
     const now = hand.current;
     apply(nodes.current, frameOf(pose, member.current.lean.at, local.current, finger.current, HOVER * lift.current, PROBE_HOME, now.held), now.held);
-    say(readoutOf(pose));
+    const readout = readoutOf(pose);
+    say(languageRef.current === "vi" ? readout.replace(" · lean ", " · nghiêng ") : readout);
     const restNode = nodes.current.rest;
     const shownRest = restShown(pose);
     if (restNode && restNode.style.opacity !== shownRest) restNode.style.opacity = shownRest;
@@ -200,10 +210,13 @@ export function StretchLive(props: Props) {
     if (node) {
       const value = `${Math.round(pulled)}`;
       if (node.getAttribute("aria-valuenow") !== value) node.setAttribute("aria-valuenow", value);
-      const spoken = spokenOf(member.current, pulled, now.held);
+      const spoken = spokenOf(member.current, pulled, now.held, languageRef.current);
       if (node.getAttribute("aria-valuetext") !== spoken) node.setAttribute("aria-valuetext", spoken);
     }
   }, [say]);
+
+  // Update even when the rig is resting and its animation loop is stopped.
+  React.useEffect(() => { draw(); }, [draw, language]);
 
   const stop = React.useCallback(() => {
     cancelAnimationFrame(frame.current);
@@ -348,11 +361,11 @@ export function StretchLive(props: Props) {
       className="ms"
       role="slider"
       tabIndex={0}
-      aria-label="Glass button on a test rig: Space presses or lets go, arrow keys move the finger and pull"
+      aria-label="Nút kính trên giàn thử: nhấn Space để nhấn hoặc thả, dùng phím mũi tên để di chuyển ngón tay và kéo"
       aria-valuemin={-FINGER_MOST - GRAB_MOST}
       aria-valuemax={FINGER_MOST + GRAB_MOST}
       aria-valuenow={0}
-      aria-valuetext={RESTING_TEXT}
+      aria-valuetext={spokenOf(memberAt(), 0, false, language)}
       data-held={pressing ? "" : undefined}
       onPointerEnter={(event) => {
         if (event.pointerType === "mouse") setHovering(true);

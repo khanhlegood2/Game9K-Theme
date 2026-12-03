@@ -29,7 +29,7 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
         {!standalone && (
           <div className="section-heading section-heading-row atlas-heading">
             <div>
-              <p className="section-kicker">THE GAME9K PLAY ATLAS</p>
+              <p className="section-kicker">BẢN ĐỒ TRÒ CHƠI GAME9K</p>
               <h2>Một bản đồ.<br/>Nhiều con đường tốt.</h2>
             </div>
             <p className="section-intro">Khám phá những vùng trải nghiệm của Game9K. Mỗi khu vực đại diện cho một hướng học hỏi; mọi trò chơi đều đi qua cổng tuyển chọn trước khi vào thư viện.</p>
@@ -140,8 +140,8 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
               <g className="atlas-gate">
                 <path d="M170 444 L202 430 M170 444 L202 458" />
                 <path d="M172 438 L196 450 M172 450 L196 438" />
-                <text x="92" y="413" className="atlas-map-label">Review gate</text>
-                <text x="92" y="430" className="atlas-map-small">Content, age and safety</text>
+                <text x="92" y="413" className="atlas-map-label">Cổng review</text>
+                <text x="92" y="430" className="atlas-map-small">Nội dung, độ tuổi và an toàn</text>
               </g>
 
               <g className="atlas-yard">
@@ -150,16 +150,16 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
                 <path d="M1200 640 L1260 635 L1267 665 L1207 670 Z M1280 633 L1317 630 L1324 664 L1287 668 Z" className="atlas-yard-buildings"/>
                 <circle cx="1284" cy="650" r="15" className="atlas-yard-pin"/>
                 <path d="M1278 650 L1290 650 M1284 644 L1284 656" className="atlas-yard-cross"/>
-                <text x="1212" y="746" className="atlas-map-label">Studio yard</text>
-                <text x="1212" y="763" className="atlas-map-small">Submit a game version</text>
+                <text x="1212" y="746" className="atlas-map-label">Khu studio</text>
+                <text x="1212" y="763" className="atlas-map-small">Gửi một game version</text>
               </g>
 
               <g className="atlas-map-annotations">
-                <text x="660" y="408" className="atlas-library-label">The curated grounds</text>
-                <text x="660" y="429" className="atlas-library-sub">A library with a point of view</text>
+                <text x="660" y="408" className="atlas-library-label">Vùng game được tuyển chọn</text>
+                <text x="660" y="429" className="atlas-library-sub">Thư viện có định hướng biên tập</text>
                 <path d="M620 390 L650 390" className="atlas-annotation-rule"/>
-                <text x="34" y="42" className="atlas-map-small atlas-sheet-code">Game9K / Field sheet 001</text>
-                <text x="1366" y="42" textAnchor="end" className="atlas-map-small atlas-sheet-code">Play with purpose</text>
+                <text x="34" y="42" className="atlas-map-small atlas-sheet-code">Game9K / Tờ bản đồ 001</text>
+                <text x="1366" y="42" textAnchor="end" className="atlas-map-small atlas-sheet-code">Chơi có mục đích</text>
                 <path d="M1308 88 L1360 88 M1334 62 L1334 114" className="atlas-north-mark"/>
                 <text x="1334" y="52" textAnchor="middle" className="atlas-map-small">N</text>
               </g>
@@ -168,7 +168,7 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
           </AtlasMagnifier>
           <figcaption className="atlas-caption">
             <span>Game9K Play Atlas / 001</span>
-            <span>Concept map · Editorial taxonomy, not a geographic map</span>
+            <span>Bản đồ concept · Phân loại biên tập, không phải bản đồ địa lý</span>
           </figcaption>
         </figure>
 
@@ -190,9 +190,9 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
         </div>
 
         <div className="atlas-process">
-          <div><span>01 / STUDIO</span><strong>Submit a version</strong><p>Studio gửi concept và build cụ thể.</p></div>
-          <div><span>02 / Review gate</span><strong>Screen with care</strong><p>Kiểm tra nội dung, tuổi phù hợp và an toàn.</p></div>
-          <div><span>03 / GAME LIBRARY</span><strong>Publish with purpose</strong><p>Chỉ phiên bản đạt chuẩn mới vào thư viện.</p></div>
+          <div><span>01 / STUDIO</span><strong>Gửi phiên bản</strong><p>Studio gửi concept và build cụ thể.</p></div>
+          <div><span>02 / Cổng review</span><strong>Sàng lọc cẩn trọng</strong><p>Kiểm tra nội dung, tuổi phù hợp và an toàn.</p></div>
+          <div><span>03 / THƯ VIỆN GAME</span><strong>Phát hành có mục đích</strong><p>Chỉ phiên bản đạt chuẩn mới vào thư viện.</p></div>
         </div>
       </div>
     </section>

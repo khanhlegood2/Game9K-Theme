@@ -28,6 +28,7 @@ SOFTWARE.
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="game9k-folio" content="attention">
 <title>Plate I</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1796,15 +1797,15 @@ void main() {
   const live = (n) => {
     const r = tgt.r, h = M.HEADS[st.head];
     switch (n) {
-      case 1: return `query <b>${tok(st.q)}</b> · q = [${r.q.slice(0, 4).map((v) => v.toFixed(1)).join(", ")}, …]`;
-      case 2: return "scaled score · " + top3(r.scaled, (v, j) => `${tok(j)} <b>${v.toFixed(2)}</b>`);
-      case 3: return "weight · " + top3(r.a, (v, j) => `${tok(j)} <b>${v.toFixed(2)}</b>`);
+      case 1: return `query <b translate="no">${tok(st.q)}</b> · q = [${r.q.slice(0, 4).map((v) => v.toFixed(1)).join(", ")}, …]`;
+      case 2: return "scaled score · " + top3(r.scaled, (v, j) => `<span translate="no">${tok(j)}</span> <b>${v.toFixed(2)}</b>`);
+      case 3: return "weight · " + top3(r.a, (v, j) => `<span translate="no">${tok(j)}</span> <b>${v.toFixed(2)}</b>`);
       case 4: return `Σ a = <b>${r.a.reduce((x, y) => x + y, 0).toFixed(3)}</b> · shared by ${r.masked.filter((m) => !m).length} open columns`;
       case 5: return `${r.masked.filter((m) => !m).length} open · <b>${r.masked.filter(Boolean).length}</b> shut · mask ${st.causal ? "causal" : "open"}`;
-      case 6: return "output = " + top3(r.a, (v, j) => `<b>${v.toFixed(2)}</b>·v(${tok(j)})`);
+      case 6: return "output = " + top3(r.a, (v, j) => `<b>${v.toFixed(2)}</b>·v(<span translate="no">${tok(j)}</span>)`);
       case 7: return `head <b>${h.id}</b> · ${h.name}`;
       case 8: return `T = <b>${st.T.toFixed(2)}</b> · entropy ${r.H.toFixed(2)} bits`;
-      case 9: return `<b>${st.causal ? "causal" : "open"}</b> · ${tok(st.q)} can see ${r.masked.filter((m) => !m).length} of ${N} words`;
+      case 9: return `<b>${st.causal ? "causal" : "open"}</b> · <span translate="no">${tok(st.q)}</span> can see ${r.masked.filter((m) => !m).length} of ${N} words`;
     }
     return "";
   };
@@ -1828,8 +1829,13 @@ void main() {
 
 </script>
 <script>
-Plate.on((st, r) => { const T = AttnModel.TOKENS; document.getElementById("readout").innerHTML = T[st.q].w + " → <b>" + T[r.top].w + " " + r.a[r.top].toFixed(2) + "</b> · head " + AttnModel.HEADS[st.head].id; });
+Plate.on((st, r) => { const T = AttnModel.TOKENS; document.getElementById("readout").innerHTML = "<span translate=\"no\">" + T[st.q].w + "</span> → <b translate=\"no\">" + T[r.top].w + " " + r.a[r.top].toFixed(2) + "</b> · head " + AttnModel.HEADS[st.head].id; });
 // Tell the page around us how tall we are.
-const post = () => parent !== window && parent.postMessage({ folio: "attention", h: document.documentElement.scrollHeight }, "*");
-new ResizeObserver(post).observe(document.body); addEventListener("load", post); post();
+const plateForResize = document.querySelector(".plate");
+const post = () => parent !== window && parent.postMessage({ folio: "attention", h: plateForResize.getBoundingClientRect().height }, "*");
+addEventListener("message", (event) => {
+  if (event.source === parent && event.data?.type === "game9k:folio:measure") post();
+});
+new ResizeObserver(post).observe(plateForResize); addEventListener("load", post); post();
 </script>
+<script src="/i18n/illustrations.js"></script>

@@ -10,8 +10,10 @@ import { GameDay } from "@/components/GameDay";
 import { GameInspection } from "@/components/GameInspection";
 import { TestRigObject } from "@/components/test-rig/TestRigObject";
 import { CreatorCredit } from "@/components/CreatorCredit";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function PortalHome() {
+  const { language } = useLanguage();
   const [active, setActive] = useState<string>("Tất cả");
   const visible = useMemo(
     () => active === "Tất cả" ? games : games.filter((game) => game.category === active),
@@ -34,34 +36,38 @@ export function PortalHome() {
             <div className="hero-note"><span className="seal">9K</span><span>Không phải mọi game đều được đưa lên.<br/><strong>Mỗi game đều cần có lý do để tồn tại.</strong></span></div>
           </div>
           <div className="hero-art-wrap">
-            <div className="hero-art-top"><span>THE CURATED PLAYGROUND</span><span>VOL. 01 / 9K</span></div>
+            <div className="hero-art-top"><span>SÂN CHƠI ĐƯỢC TUYỂN CHỌN</span><span>TẬP 01 / 9K</span></div>
             <div className="hero-art">
               <div className="hero-sun" />
               <div className="hero-hill hill-back" />
               <div className="hero-hill hill-front" />
               <div className="hero-path" />
-              <div className="hero-gate"><span>KNOW</span><span>CREATE</span><span>DISCOVER</span></div>
+              <div className="hero-gate" data-i18n-ignore>
+                <span>{language === "vi" ? "HIỂU BIẾT" : "KNOW"}</span>
+                <span>{language === "vi" ? "SÁNG TẠO" : "CREATE"}</span>
+                <span>{language === "vi" ? "KHÁM PHÁ" : "DISCOVER"}</span>
+              </div>
               <div className="hero-anatomy-float" aria-label="Mô hình Test Rig tương tác từ Anatomy">
                 <div className="hero-anatomy-float__head">
-                  <span>INTERACTIVE OBJECT / 06</span>
-                  <strong>TEST RIG / PRESS & PULL</strong>
+                  <span>VẬT THỂ TƯƠNG TÁC / 06</span>
+                  <strong>GIÀN THỬ / NHẤN &amp; KÉO</strong>
                 </div>
                 <div className="hero-anatomy-float__test-rig">
                   <TestRigObject />
                 </div>
                 <div className="hero-anatomy-float__foot"><CreatorCredit /></div>
               </div>
-              <div className="hero-art-copy"><span>LEARN THROUGH PLAY</span><strong>Make room<br/>for wonder.</strong></div>
-              <div className="hero-coordinate">9K — 01<br/>A BETTER KIND OF PLAY</div>
+              <div className="hero-art-copy"><span>HỌC HỎI QUA TRÒ CHƠI</span><strong>Mở lối<br/>diệu kỳ.</strong></div>
+              <div className="hero-coordinate">9K — 01<br/>MỘT CÁCH CHƠI TỐT ĐẸP HƠN</div>
             </div>
-            <div className="hero-art-bottom"><span>Selected with care</span><span>Built to help people grow ↗</span></div>
+            <div className="hero-art-bottom"><span>Tuyển chọn cẩn trọng</span><span>Được tạo nên để giúp mọi người trưởng thành ↗</span></div>
           </div>
         </div>
       </section>
 
       <section className="principle-strip">
         <div className="container principle-inner">
-          <span className="principle-label">OUR PROMISE</span>
+          <span className="principle-label">LỜI HỨA CỦA CHÚNG TÔI</span>
           <p>Chất lượng được chọn lọc. Sự sáng tạo được tôn trọng. <strong>Con người được đặt ở trung tâm.</strong></p>
           <Link href="/standards" aria-label="Xem tiêu chuẩn tuyển chọn">↗</Link>
         </div>
@@ -69,16 +75,16 @@ export function PortalHome() {
 
       <nav className="portal-section-index" aria-label="Khám phá các phần của Game9K">
         <div className="container portal-section-index__inner">
-          <span className="portal-section-index__label">THE GAME9K FIELD GUIDE</span>
-          <a href="#book"><span className="num">01</span> The Game Book <span aria-hidden="true">↘</span></a>
-          <a href="#day"><span className="num">02</span> A Day at Game9K <span aria-hidden="true">↘</span></a>
-          <a href="#inspection"><span className="num">03</span> Game Inspection <span aria-hidden="true">↘</span></a>
+          <span className="portal-section-index__label">CẨM NANG KHÁM PHÁ GAME9K</span>
+          <a href="#book"><span className="num">01</span> Sổ game Game9K <span aria-hidden="true">↘</span></a>
+          <a href="#day"><span className="num">02</span> Một ngày tại Game9K <span aria-hidden="true">↘</span></a>
+          <a href="#inspection"><span className="num">03</span> Kiểm định game <span aria-hidden="true">↘</span></a>
         </div>
       </nav>
 
       <section className="section container" id="game-library">
         <div className="section-heading section-heading-row">
-          <div><p className="section-kicker">THE GAME LIBRARY</p><h2>Mỗi cuộc chơi<br/>mở ra điều mới.</h2></div>
+          <div><p className="section-kicker">THƯ VIỆN GAME</p><h2>Mỗi cuộc chơi<br/>mở ra điều mới.</h2></div>
           <p className="section-intro">Một thư viện được biên tập, không phải một dòng nội dung vô tận. Game9K chọn game dựa trên mục đích học hỏi, độ phù hợp và trải nghiệm lành mạnh.</p>
         </div>
         <div className="catalog-toolbar">
@@ -87,7 +93,9 @@ export function PortalHome() {
               <button key={category} type="button" className={active === category ? "filter-chip is-active" : "filter-chip"} aria-pressed={active === category} onClick={() => setActive(category)}>{category}</button>
             ))}
           </div>
-          <span className="catalog-count">{visible.length} concept game</span>
+          <span className="catalog-count" data-i18n-ignore aria-live="polite">
+            {visible.length} {language === "vi" ? "ý tưởng game" : visible.length === 1 ? "game concept" : "game concepts"}
+          </span>
         </div>
         <div className="game-grid">
           {visible.map((game) => <GameCard game={game} key={game.slug}/>)}
@@ -101,13 +109,13 @@ export function PortalHome() {
       <section className="featured-section">
         <div className="container featured-grid">
           <div className="featured-art art-parable">
-            <span className="featured-stamp">9K<br/>STORY<br/>LAB</span>
+            <span className="featured-stamp" data-i18n-ignore>9K<br/>{language === "vi" ? "XƯỞNG" : "STORY"}<br/>{language === "vi" ? "CHUYỆN" : "LAB"}</span>
             <span className="featured-star">✳</span>
-            <div className="featured-art-title">The path<br/>of mercy.</div>
-            <span className="featured-art-bottom">A CONCEPT INSPIRED BY PARABLES</span>
+            <div className="featured-art-title">Con đường<br/>nhân ái.</div>
+            <span className="featured-art-bottom">CONCEPT LẤY CẢM HỨNG TỪ DỤ NGÔN</span>
           </div>
           <div className="featured-copy">
-            <p className="section-kicker">A STORY WORTH PLAYING</p>
+            <p className="section-kicker">CÂU CHUYỆN ĐÁNG ĐỂ CHƠI</p>
             <h2>Câu chuyện<br/>ở lại cùng ta.</h2>
             <p>Những câu chuyện có thể trở thành một hành trình tương tác. Người chơi không chỉ đọc điều gì đã xảy ra, mà còn khám phá lựa chọn, hệ quả và bài học đằng sau câu chuyện.</p>
             <div className="featured-detail"><span>ĐỊNH DẠNG</span><strong>Phiêu lưu kể chuyện · Giải đố</strong></div>
@@ -122,43 +130,43 @@ export function PortalHome() {
       <section className="section container ninek-section" id="culture" aria-labelledby="culture-title">
         <div className="section-heading section-heading-row">
           <div>
-            <p className="section-kicker">GAME9K CULTURAL PHILOSOPHY</p>
+            <p className="section-kicker">TRIẾT LÝ VĂN HÓA GAME9K</p>
             <h2 id="culture-title">Sơ đồ triết lý<br/>văn hóa GAME9K.</h2>
           </div>
           <p className="section-intro">Ba tầng phát triển kết nối thành một triết lý chung: bắt đầu từ con người, lớn lên trong tập thể và cùng kiến tạo tương lai.</p>
         </div>
         <div className="nine-k-flow culture-9k-diagram" aria-label="Ba tầng triết lý văn hóa Game9K">
           <article className="nine-k-card culture-tier culture-k1" aria-labelledby="culture-k1">
-            <h3 id="culture-k1">K1 · KNOW</h3>
+            <h3 id="culture-k1">K1 · KNOW / HIỂU BIẾT</h3>
             <ul className="nine-k-words">
-              <li>KNOWLEDGE</li>
-              <li>KREATIVITY</li>
-              <li>KURIOSITY</li>
+              <li>KNOWLEDGE · TRI THỨC</li>
+              <li>KREATIVITY · SÁNG TẠO</li>
+              <li>KURIOSITY · TÒ MÒ</li>
             </ul>
-            <p className="nine-k-scope"><strong>INDIVIDUAL</strong><span>· Con người</span></p>
+            <p className="nine-k-scope"><strong data-i18n-ignore>{language === "vi" ? "CON NGƯỜI" : "INDIVIDUAL"}</strong></p>
           </article>
           <div className="nine-k-flow-arrow" aria-hidden="true">↓</div>
           <article className="nine-k-card culture-tier culture-k2" aria-labelledby="culture-k2">
-            <h3 id="culture-k2">K2 · KINSHIP</h3>
+            <h3 id="culture-k2">K2 · KINSHIP / GẮN KẾT</h3>
             <ul className="nine-k-words">
-              <li>KINDNESS</li>
-              <li>KEEP PROMISES</li>
-              <li>KAIZEN</li>
+              <li>KINDNESS · TỬ TẾ</li>
+              <li>KEEP PROMISES · GIỮ LỜI HỨA</li>
+              <li>KAIZEN · CẢI TIẾN</li>
             </ul>
-            <p className="nine-k-scope"><strong>TEAM</strong><span>· Tập thể</span></p>
+            <p className="nine-k-scope"><strong data-i18n-ignore>{language === "vi" ? "TẬP THỂ" : "TEAM"}</strong></p>
           </article>
           <div className="nine-k-flow-arrow" aria-hidden="true">↓</div>
           <article className="nine-k-card culture-tier culture-k3" aria-labelledby="culture-k3">
-            <h3 id="culture-k3">K3 · CREATE</h3>
+            <h3 id="culture-k3">K3 · CREATE / KIẾN TẠO</h3>
             <ul className="nine-k-words">
-              <li>KINETIC</li>
-              <li>KATALYST</li>
-              <li>KINGDOM</li>
+              <li>KINETIC · HÀNH ĐỘNG</li>
+              <li>KATALYST · XÚC TÁC</li>
+              <li>KINGDOM · VƯƠNG QUỐC</li>
             </ul>
-            <p className="nine-k-scope"><strong>FUTURE</strong><span>· Tương lai</span></p>
+            <p className="nine-k-scope"><strong data-i18n-ignore>{language === "vi" ? "TƯƠNG LAI" : "FUTURE"}</strong></p>
           </article>
         </div>
-        <div className="flow-footer"><span>INDIVIDUAL → TEAM → FUTURE</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
+        <div className="flow-footer"><span>CÁ NHÂN → TẬP THỂ → TƯƠNG LAI</span><Link className="text-link" href="/loyalty">Khám phá hành trình 9K ↗</Link></div>
       </section>
 
       <GameInspection />
@@ -171,7 +179,7 @@ export function PortalHome() {
         </div>
       </section>
       <section className="container closing-note">
-        <p className="section-kicker">PLAY WITH PURPOSE</p>
+        <p className="section-kicker">CHƠI CÓ MỤC ĐÍCH</p>
         <h2>Chọn điều mình<br/>muốn nuôi dưỡng.</h2>
         <p>Một cuộc chơi tốt không chỉ làm ta quên thời gian. Nó để lại điều gì đó đáng mang theo.</p>
         <Link href="/standards" className="text-link">Vì sao Game9K tuyển chọn? ↗</Link>

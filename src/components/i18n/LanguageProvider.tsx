@@ -1,9 +1,9 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import type { Language } from "@/i18n/translations";
-import { enToVi, viToEn } from "@/i18n/translations";
+import { translateText } from "@/i18n/translate";
 import { getStoredValue, setStoredValue } from "@/lib/indexedDb";
 
 type LanguageContextValue = {
@@ -16,57 +16,82 @@ const LanguageContext = createContext<LanguageContextValue>({
   setLanguage: () => undefined
 });
 
-const ATTRIBUTE_KEYS = ["aria-label", "aria-description", "title", "alt", "placeholder", "data-tooltip", "content"];
+const ATTRIBUTE_KEYS = ["aria-label", "aria-description", "aria-roledescription", "title", "alt", "placeholder", "data-tooltip", "content"];
+const EXCLUDED = 'script, style, noscript, [translate="no"], [data-i18n-ignore], [contenteditable="true"]';
 
-function normalise(value: string) {
-  return value.replace(/\s+/g, " ").trim();
-}
+type OriginalText = { source: string; rendered: string };
+type TranslationCache = {
+  text: WeakMap<Text, OriginalText>;
+  attributes: WeakMap<Element, Map<string, OriginalText>>;
+};
 
-function translated(value: string, language: Language) {
-  const key = normalise(value);
-  if (!key) return value;
-  const result = language === "en" ? viToEn[key] : enToVi[key];
-  if (result !== undefined) {
-    const leading = value.match(/^\\s*/)?.[0] ?? "";
-    const trailing = value.match(/\\s*$/)?.[0] ?? "";
-    return leading + result + trailing;
+function translateNode(node: Text, language: Language, cache: TranslationCache) {
+  if (!node.parentElement || node.parentElement.closest(EXCLUDED) || node.parentElement.closest("textarea")) return;
+  let original = cache.text.get(node);
+  // React and interactive figures can replace a node's content after it was translated.
+  if (!original || node.data !== original.rendered) {
+    original = { source: node.data, rendered: node.data };
+    cache.text.set(node, original);
   }
-
-  const countLabel = key.match(/^(\\d{2} \/ \\d{2}) hồ sơ đang hiển thị$/);
-  if (language === "en" && countLabel) return value.replace(countLabel[0], `${countLabel[1]} dossiers displayed`);
-  const englishCountLabel = key.match(/^(\\d{2} \/ \\d{2}) dossiers displayed$/);
-  if (language === "vi" && englishCountLabel) return value.replace(englishCountLabel[0], `${englishCountLabel[1]} hồ sơ đang hiển thị`);
-  return value;
-  const leading = value.match(/^\s*/)?.[0] ?? "";
-  const trailing = value.match(/\s*$/)?.[0] ?? "";
-  return leading + result + trailing;
+  const next = translateText(original.source, language);
+  original.rendered = next;
+  if (node.data !== next) node.data = next;
 }
 
-function applyLanguage(root: Node, language: Language) {
+function translateAttribute(element: Element, name: string, language: Language, cache: TranslationCache) {
+  if (!element.hasAttribute(name) || element.closest(EXCLUDED)) return;
+  // Only human-readable metadata belongs to the translation layer.
+  if (name === "content" && (element.tagName !== "META" || !/^(description|og:title|og:description|twitter:title|twitter:description)$/.test(element.getAttribute("name") ?? element.getAttribute("property") ?? ""))) return;
+
+  const current = element.getAttribute(name) ?? "";
+  let attributes = cache.attributes.get(element);
+  if (!attributes) {
+    attributes = new Map();
+    cache.attributes.set(element, attributes);
+  }
+  let original = attributes.get(name);
+  if (!original || current !== original.rendered) {
+    original = { source: current, rendered: current };
+    attributes.set(name, original);
+  }
+  const next = translateText(original.source, language);
+  original.rendered = next;
+  if (current !== next) element.setAttribute(name, next);
+}
+
+function applyLanguage(root: Node, language: Language, cache: TranslationCache) {
+  if (root.nodeType === Node.TEXT_NODE) {
+    translateNode(root as Text, language, cache);
+    return;
+  }
+  if (root instanceof Element && root.closest(EXCLUDED)) return;
+
+  const processElement = (element: Element) => {
+    for (const name of ATTRIBUTE_KEYS) translateAttribute(element, name, language, cache);
+  };
+  if (root instanceof Element) processElement(root);
+
   const documentRef = root.ownerDocument ?? document;
-  const walker = documentRef.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  let current: Node | null;
-  while ((current = walker.nextNode())) {
-    const node = current as Text;
-    const next = translated(node.data, language);
-    if (next !== node.data) node.data = next;
-  }
-
-  const elements = root instanceof Element ? [root, ...Array.from(root.querySelectorAll("*"))] : Array.from((root as ParentNode).querySelectorAll?.("*") ?? []);
-  for (const element of elements) {
-    for (const attribute of ATTRIBUTE_KEYS) {
-      if (!element.hasAttribute(attribute)) continue;
-      const currentValue = element.getAttribute(attribute) ?? "";
-      const nextValue = translated(currentValue, language);
-      if (nextValue !== currentValue) element.setAttribute(attribute, nextValue);
+  const walker = documentRef.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (node instanceof Element && node.matches(EXCLUDED)) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
     }
+  });
+  let node: Node | null;
+  while ((node = walker.nextNode())) {
+    if (node.nodeType === Node.TEXT_NODE) translateNode(node as Text, language, cache);
+    else if (node instanceof Element) processElement(node);
   }
 }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("vi");
+  const selectedByUser = useRef(false);
+  const cache = useRef<TranslationCache>({ text: new WeakMap(), attributes: new WeakMap() });
 
   const setLanguage = useCallback((next: Language) => {
+    selectedByUser.current = true;
     setLanguageState(next);
     void setStoredValue("game9k-language", next).catch(() => {
       // The selected language remains active for this session if IndexedDB is unavailable.
@@ -76,7 +101,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let active = true;
     void getStoredValue<Language>("game9k-language").then((saved) => {
-      if (active && (saved === "vi" || saved === "en")) setLanguageState(saved);
+      // A slow storage read must not undo a choice made immediately after page load.
+      if (active && !selectedByUser.current && (saved === "vi" || saved === "en")) setLanguageState(saved);
     }).catch(() => {
       // Keep Vietnamese as the default if IndexedDB is unavailable.
     });
@@ -85,46 +111,31 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    if (!document.body) return;
-
-    applyLanguage(document.head, language);
-    applyLanguage(document.body, language);
+    const translations = cache.current;
+    applyLanguage(document.head, language, translations);
+    applyLanguage(document.body, language, translations);
 
     const observer = new MutationObserver((records) => {
       for (const record of records) {
-        if (record.type === "characterData" && record.target.nodeType === Node.TEXT_NODE) {
-          const text = record.target as Text;
-          const next = translated(text.data, language);
-          if (next !== text.data) text.data = next;
-        }
-        for (const node of Array.from(record.addedNodes)) {
-          if (node.nodeType === Node.TEXT_NODE) {
-            const text = node as Text;
-            const next = translated(text.data, language);
-            if (next !== text.data) text.data = next;
-          } else {
-            applyLanguage(node, language);
-          }
-        }
-        if (record.type === "attributes" && record.target instanceof Element) {
-          const name = record.attributeName;
-          if (name && ATTRIBUTE_KEYS.includes(name)) {
-            const value = record.target.getAttribute(name) ?? "";
-            const next = translated(value, language);
-            if (next !== value) record.target.setAttribute(name, next);
-          }
+        if (record.type === "characterData") {
+          translateNode(record.target as Text, language, translations);
+        } else if (record.type === "attributes" && record.target instanceof Element && record.attributeName) {
+          translateAttribute(record.target, record.attributeName, language, translations);
+        } else {
+          for (const node of Array.from(record.addedNodes)) applyLanguage(node, language, translations);
         }
       }
     });
 
-    observer.observe(document.body, {
+    const options: MutationObserverInit = {
       subtree: true,
       childList: true,
       characterData: true,
       attributes: true,
       attributeFilter: ATTRIBUTE_KEYS
-    });
-
+    };
+    observer.observe(document.head, options);
+    observer.observe(document.body, options);
     return () => observer.disconnect();
   }, [language]);
 

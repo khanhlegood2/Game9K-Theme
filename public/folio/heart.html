@@ -28,6 +28,7 @@ SOFTWARE.
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="game9k-folio" content="heart">
 <title>Plate II</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1938,6 +1939,11 @@ void main() {
 <script>
 Plate.on((ui, cur, b) => { document.getElementById("readout").innerHTML = ui.HR + " bpm · <b>" + cur.phase + "</b>" + (b ? " · " + Math.round(b.SA[1]) + "/" + Math.round(b.SA[0]) + " mmHg" : ""); });
 // Tell the page around us how tall we are.
-const post = () => parent !== window && parent.postMessage({ folio: "heart", h: document.documentElement.scrollHeight }, "*");
-new ResizeObserver(post).observe(document.body); addEventListener("load", post); post();
+const plateForResize = document.querySelector(".plate");
+const post = () => parent !== window && parent.postMessage({ folio: "heart", h: plateForResize.getBoundingClientRect().height }, "*");
+addEventListener("message", (event) => {
+  if (event.source === parent && event.data?.type === "game9k:folio:measure") post();
+});
+new ResizeObserver(post).observe(plateForResize); addEventListener("load", post); post();
 </script>
+<script src="/i18n/illustrations.js"></script>

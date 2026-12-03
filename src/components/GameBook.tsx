@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { games, categories } from "@/lib/catalog";
+import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function GameBook() {
+  const { language } = useLanguage();
   const [active, setActive] = useState<string>("Tất cả");
   const visible = useMemo(
     () => active === "Tất cả" ? games : games.filter((game) => game.category === active),
@@ -17,8 +19,8 @@ export function GameBook() {
         <div className="sheet index game-index">
           <div className="index__top game-index__top">
             <div className="index__title">
-              <p className="section-kicker">GAME9K / CATALOGUE REGISTER</p>
-              <h2 id="book-head">The game book</h2>
+              <p className="section-kicker">Sổ đăng ký danh mục</p>
+              <h2 id="book-head">Sổ trò chơi</h2>
               <p className="index__farm">Sổ đăng ký các concept game · <span className="num">{games.length.toString().padStart(2,"0")}</span> hồ sơ minh hoạ</p>
             </div>
             <div className="seg game-book__filters" role="group" aria-label="Lọc game theo vùng nội dung">
@@ -41,7 +43,7 @@ export function GameBook() {
               <caption className="visually-hidden">Danh mục concept game Game9K, có thể lọc theo vùng nội dung.</caption>
               <thead>
                 <tr>
-                  <th scope="col">Game / concept</th>
+                  <th scope="col">Trò chơi / ý tưởng</th>
                   <th scope="col">Vùng nội dung</th>
                   <th scope="col">Trải nghiệm</th>
                   <th scope="col">Định hướng học hỏi</th>
@@ -62,7 +64,7 @@ export function GameBook() {
                     <td className="game-register__format">{game.format}</td>
                     <td className="game-register__learning">{game.learning}</td>
                     <td className="game-register__stage">
-                      <span className="chip chip--held">Concept demo</span>
+                      <span className="chip chip--held">Ý tưởng minh họa</span>
                       <span className="game-register__age">{game.age}</span>
                     </td>
                   </tr>
@@ -72,7 +74,9 @@ export function GameBook() {
           </div>
 
           <div className="game-book__foot">
-            <span className="num">{String(visible.length).padStart(2,"0")} / {String(games.length).padStart(2,"0")} hồ sơ đang hiển thị</span>
+            <span className="num" data-i18n-ignore aria-live="polite">
+              {String(visible.length).padStart(2,"0")} / {String(games.length).padStart(2,"0")} {language === "vi" ? "hồ sơ đang hiển thị" : "dossiers displayed"}
+            </span>
             <span>Chọn một hồ sơ để xem concept và định hướng thiết kế ↗</span>
           </div>
         </div>
