@@ -4,12 +4,14 @@ import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 import { RetainedHome } from "@/components/RetainedHome";
 import { RetainedGameDetails } from "@/components/RetainedGameDetails";
+import { MobileNavigation } from "@/components/MobileNavigation";
 import "./furrow.tokens.css";
 import "./furrow.base.css";
 import "./globals.css";
 import "../components/test-rig/kit/iso.css";
 import "../components/test-rig/examples/test-rig/stretch.css";
 import "./furrow.css";
+import "./mobile.css";
 
 export const metadata: Metadata = {
   title: "Game9K — Chơi để trưởng thành",
@@ -48,6 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <LanguageToggle />
               <Link className="button button-dark button-small" href="/launchpad">Đăng nhập <span aria-hidden="true">↗</span></Link>
             </div>
+            <MobileNavigation items={nav} />
           </div>
         </header>
         <RetainedHome><RetainedGameDetails>{children}</RetainedGameDetails></RetainedHome>

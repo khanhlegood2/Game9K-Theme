@@ -180,6 +180,10 @@ The header language control switches the portal between Vietnamese (the default)
 
 Portal text pairs live in `src/i18n/translations.ts` and `src/i18n/additionalTranslations.ts`. Embedded illustrations use `public/i18n/illustrations.js`; example data such as the hash-map keys and typed computer text is intentionally left unchanged. The parent sends the selected language to each frame and may request a content-height measurement from Folio frames; the Anatomy figures keep their `allow-scripts` sandbox without `allow-same-origin`. Run `npm test` for language-switching, persistence-race, dynamic-content and embedded-frame regression tests.
 
+## Mobile navigation
+
+On screens up to 960px, the header keeps the language control and a compact menu in one row, including phones in landscape. The menu is a native `details` disclosure with real links, so it also works before hydration and without JavaScript. It closes on navigation, Escape, outside interaction or a desktop-sized resize; the active route is indicated in the menu. Its layout can wrap if the visitor increases text size, rather than letting controls overlap.
+
 ## Deployment
 
 The app is prepared for a standard Vercel Next.js deployment. Configure Game9K-Theme as a new Vercel project and use the defaults (Next.js, root directory ./). No environment variables are required for this prototype. Add Supabase and payment secrets only when those backend features are implemented.
