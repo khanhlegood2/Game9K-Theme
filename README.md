@@ -202,6 +202,8 @@ These are animated editorial illustrations, not playable Game9K games or evidenc
 
 The catalogue hides non-matching cards instead of remounting their interactive frames. After the homepage has been visited, the root layout also retains it hidden during client-side navigation, avoiding expensive synchronous frame teardown. The figures pause when out of view and resume on return; their state is kept until the browser reloads or closes the page. A fresh visit to another route does not mount the homepage. The two Atlas maps use separate SVG and accessibility IDs when both are mounted.
 
+The Raptor and ripple tank detail pages use the same retention strategy because their WebGL frames can also block navigation while being destroyed, especially with software rendering. Only these two costly details are retained, and only after a visit; the other four details still unmount normally. At most two additional detail frames stay in memory until reload, pause while hidden, and resume when revisited. Atlas map links use client-side navigation so they can preserve these frames as well.
+
 ## Interactive Folio illustrations
 
 Game9K embeds four interactive educational plates adapted from [Folio Anatomy](https://github.com/khanhlegood2/folio-anatomy) and its [live documentation](https://ramakm.github.io/folio-anatomy/docs/):

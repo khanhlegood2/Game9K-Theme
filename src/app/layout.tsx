@@ -3,6 +3,7 @@ import Link from "next/link";
 import { LanguageProvider } from "@/components/i18n/LanguageProvider";
 import { LanguageToggle } from "@/components/i18n/LanguageToggle";
 import { RetainedHome } from "@/components/RetainedHome";
+import { RetainedGameDetails } from "@/components/RetainedGameDetails";
 import "./furrow.tokens.css";
 import "./furrow.base.css";
 import "./globals.css";
@@ -49,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             </div>
           </div>
         </header>
-        <RetainedHome>{children}</RetainedHome>
+        <RetainedHome><RetainedGameDetails>{children}</RetainedGameDetails></RetainedHome>
         <footer className="site-footer">
           <div className="container footer-main">
             <div>

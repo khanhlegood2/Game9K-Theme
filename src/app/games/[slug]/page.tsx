@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GameDetail } from "@/components/GameDetail";
 import { getGame, games } from "@/lib/catalog";
-import { AnatomyThumbnail } from "@/components/AnatomyThumbnail";
+import { shouldRetainGameDetail } from "@/lib/retainedDetails";
 
 export function generateStaticParams() {
   return games.map((game) => ({ slug: game.slug }));
@@ -12,53 +12,10 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
   const game = getGame(slug);
   if (!game) notFound();
 
-  return (
-    <main>
-      <section className="container game-detail-top">
-        <AnatomyThumbnail figure={game.anatomy} slug={game.slug} title={game.title} detail />
-                <div className="game-detail-copy">
-          <div className="game-meta"><span>{game.category}</span><span>{game.age}</span><span>{game.format}</span></div>
-          <h1>{game.title}</h1>
-          <p className="game-subtitle">{game.subtitle}</p>
-          <p className="game-desc">{game.description}</p>
-          <div className="detail-tags">{game.values.map((value) => <span key={value}>{value}</span>)}</div>
-          <div className="game-facts">
-            <div><span>ĐỊNH DẠNG</span><strong>{game.format}</strong></div>
-            <div><span>ĐỘ TUỔI</span><strong>{game.age}</strong></div>
-            <div><span>TRẠNG THÁI</span><strong>Ý tưởng minh họa</strong></div>
-          </div>
-          <div className="concept-warning">Đây là concept minh hoạ để thảo luận sản phẩm, chưa phải game playable hoặc đã qua sàng lọc chính thức. Không có dữ liệu trẻ em hay tài khoản người chơi trong bản demo.</div>
-          <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:24}}>
-            <Link className="button button-dark" href="/standards">Xem tiêu chuẩn review <span>↗</span></Link>
-            <Link className="text-link" href="/">Quay lại thư viện</Link>
-          </div>
-        </div>
-      </section>
-      <section className="content-section">
-        <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">Ý TƯỞNG HỌC TẬP</p><h2>Điều gì<br/>đọng lại?</h2></div>
-          <div className="content-copy">
-            <p>{game.learning}</p>
-            <div className="note-panel"><p>{game.story}</p></div>
-          </div>
-        </div>
-      </section>
-      <section className="content-section">
-        <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">THIẾT KẾ TRÒ CHƠI</p><h2>Cách cuộc<br/>chơi vận hành.</h2></div>
-          <div className="content-copy">
-            <div className="editorial-list">
-              {game.mechanics.map((mechanic, index) => <div className="editorial-row" key={mechanic}><span>0{index+1}</span><div><h3>{mechanic}</h3><p>Thiết kế trải nghiệm đề xuất — sẽ được thử nghiệm và đánh giá trước khi phát hành.</p></div></div>)}
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="container closing-note">
-        <p className="section-kicker">MỘT CÁCH CHƠI TỐT ĐẸP HƠN</p>
-        <h2>Game tốt bắt đầu<br/>từ mục đích tốt.</h2>
-        <p>Một concept chỉ đi tiếp khi nội dung, trải nghiệm và phiên bản thực tế vượt qua quy trình sàng lọc Game9K.</p>
-        <Link className="button button-primary" href="/launchpad">Tìm hiểu Launchpad <span>↗</span></Link>
-      </section>
-    </main>
-  );
+  // The two GPU-heavy details are rendered by the persistent root layout.
+  // Keep a measurable route-level node so Next.js can reset scroll normally.
+  if (shouldRetainGameDetail(game)) {
+    return <div aria-hidden="true" data-detail-scroll-anchor style={{ height: 1, marginBottom: -1 }} />;
+  }
+  return <GameDetail game={game} />;
 }

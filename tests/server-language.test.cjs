@@ -59,6 +59,22 @@ test("homepage and standalone Atlas maps have separate SVG and accessibility IDs
   }
 });
 
+test("Atlas map links have accessible labels and generous transparent hit areas", () => {
+  const doc = render(React.createElement(GameAtlas, { standalone: true }));
+  const links = [...doc.querySelectorAll(".atlas-map-stage .atlas-zone")];
+  assert.equal(links.length, 5);
+  for (const link of links) {
+    assert.equal(link.namespaceURI, "http://www.w3.org/2000/svg");
+    assert.match(link.getAttribute("href"), /^\/games\//);
+    assert.ok(link.querySelector(".atlas-zone-name").textContent.trim());
+    const hit = link.querySelector("rect");
+    assert.equal(hit.getAttribute("fill"), "transparent");
+    assert.equal(hit.getAttribute("aria-hidden"), "true");
+    assert.ok(Number(hit.getAttribute("width")) >= 250);
+    assert.ok(Number(hit.getAttribute("height")) >= 50);
+  }
+});
+
 test("compact language labels keep full accessible names", () => {
   const doc = render(React.createElement(LanguageToggle));
   const buttons = [...doc.querySelectorAll(".language-toggle button")];

@@ -85,27 +85,33 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
                 <path d="M590 512 L930 592 L770 706" />
               </g>
 
+              {/* Transparent hit areas make each two-line map label easier to select. */}
               <g className="atlas-zone-labels">
-                <a href="/games/parable-path" className="atlas-zone atlas-zone-parable">
+                <Link href="/games/parable-path" className="atlas-zone atlas-zone-parable">
+                  <rect x="336" y="230" width="260" height="56" fill="transparent" aria-hidden="true"/>
                   <text x="342" y="254" className="atlas-zone-name">{zones[0].name}</text>
                   <text x="342" y="278" className="atlas-zone-sub">Kinh Thánh &amp; dụ ngôn</text>
-                </a>
-                <a href="/games/wisdom-workshop" className="atlas-zone atlas-zone-wisdom">
+                </Link>
+                <Link href="/games/wisdom-workshop" className="atlas-zone atlas-zone-wisdom">
+                  <rect x="705" y="198" width="260" height="56" fill="transparent" aria-hidden="true"/>
                   <text x="711" y="222" className="atlas-zone-name">{zones[1].name}</text>
                   <text x="711" y="246" className="atlas-zone-sub">Tư duy &amp; giải đố</text>
-                </a>
-                <a href="/games/seed-and-seasons" className="atlas-zone atlas-zone-discovery">
+                </Link>
+                <Link href="/games/seed-and-seasons" className="atlas-zone atlas-zone-discovery">
+                  <rect x="914" y="267" width="260" height="56" fill="transparent" aria-hidden="true"/>
                   <text x="920" y="291" className="atlas-zone-name">{zones[2].name}</text>
                   <text x="920" y="315" className="atlas-zone-sub">Khoa học &amp; khám phá</text>
-                </a>
-                <a href="/games/word-builders" className="atlas-zone atlas-zone-maker">
+                </Link>
+                <Link href="/games/word-builders" className="atlas-zone atlas-zone-maker">
+                  <rect x="784" y="475" width="260" height="56" fill="transparent" aria-hidden="true"/>
                   <text x="790" y="499" className="atlas-zone-name">{zones[3].name}</text>
                   <text x="790" y="523" className="atlas-zone-sub">Sáng tạo &amp; ngôn ngữ</text>
-                </a>
-                <a href="/games/kindred-quest" className="atlas-zone atlas-zone-kindred">
+                </Link>
+                <Link href="/games/kindred-quest" className="atlas-zone atlas-zone-kindred">
+                  <rect x="336" y="532" width="260" height="56" fill="transparent" aria-hidden="true"/>
                   <text x="342" y="556" className="atlas-zone-name">{zones[4].name}</text>
                   <text x="342" y="580" className="atlas-zone-sub">Kỹ năng sống &amp; hợp tác</text>
-                </a>
+                </Link>
               </g>
 
               <path className="atlas-boundary" d="M220 198 L575 112 L1038 151 L1246 344 L1160 599 L770 706 L337 660 L170 444 Z"/>
@@ -119,26 +125,26 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
               </g>
 
               <g className="atlas-pins">
-                <a href="/games/parable-path" className="atlas-pin atlas-pin-featured" aria-label="Mở game concept Parable Path">
+                <Link href="/games/parable-path" className="atlas-pin atlas-pin-featured" aria-label="Mở game concept Parable Path">
                   <circle cx="360" cy="354" r="17"/>
                   <circle cx="360" cy="354" r="5" className="atlas-pin-core"/>
-                </a>
-                <a href="/games/wisdom-workshop" className="atlas-pin atlas-pin-triangle" aria-label="Mở game concept Wisdom Workshop">
+                </Link>
+                <Link href="/games/wisdom-workshop" className="atlas-pin atlas-pin-triangle" aria-label="Mở game concept Wisdom Workshop">
                   <circle cx="748" cy="322" r="17"/>
                   <path d="M748 312 L758 330 L738 330 Z"/>
-                </a>
-                <a href="/games/seed-and-seasons" className="atlas-pin atlas-pin-diamond" aria-label="Mở game concept Seed and Seasons">
+                </Link>
+                <Link href="/games/seed-and-seasons" className="atlas-pin atlas-pin-diamond" aria-label="Mở game concept Seed and Seasons">
                   <circle cx="1091" cy="398" r="17"/>
                   <path d="M1091 388 L1101 398 L1091 408 L1081 398 Z"/>
-                </a>
-                <a href="/games/word-builders" className="atlas-pin atlas-pin-small" aria-label="Mở game concept Wordbuilders">
+                </Link>
+                <Link href="/games/word-builders" className="atlas-pin atlas-pin-small" aria-label="Mở game concept Wordbuilders">
                   <circle cx="858" cy="591" r="15"/>
                   <circle cx="858" cy="591" r="4" className="atlas-pin-core"/>
-                </a>
-                <a href="/games/kindred-quest" className="atlas-pin atlas-pin-diamond" aria-label="Mở game concept Kindred Quest">
+                </Link>
+                <Link href="/games/kindred-quest" className="atlas-pin atlas-pin-diamond" aria-label="Mở game concept Kindred Quest">
                   <circle cx="407" cy="615" r="15"/>
                   <path d="M407 606 L416 615 L407 624 L398 615 Z"/>
-                </a>
+                </Link>
               </g>
 
               <g className="atlas-gate">
