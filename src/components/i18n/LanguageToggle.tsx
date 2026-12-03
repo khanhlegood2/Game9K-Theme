@@ -9,6 +9,8 @@ export function LanguageToggle() {
     <div className="language-toggle" role="group" aria-label="Language">
       <button
         type="button"
+        translate="no"
+        lang="vi"
         className={language === "vi" ? "is-active" : ""}
         aria-pressed={language === "vi"}
         aria-label="Tiếng Việt"
@@ -19,6 +21,8 @@ export function LanguageToggle() {
       <span aria-hidden="true">/</span>
       <button
         type="button"
+        translate="no"
+        lang="en"
         className={language === "en" ? "is-active" : ""}
         aria-pressed={language === "en"}
         aria-label="English"

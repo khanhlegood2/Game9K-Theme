@@ -30,8 +30,8 @@ export function GameInspection() {
     <section className="inspect game-inspection" id="inspection" aria-labelledby="inspection-head">
       <div className="container inspect__grid game-inspection__grid">
         <div className="inspect__text game-inspection__text">
-          <p className="section-kicker">GAME9K / VERSION REVIEW</p>
-          <h2 id="inspection-head">Ready for a closer look</h2>
+          <p className="section-kicker">GAME9K / REVIEW PHIÊN BẢN</p>
+          <h2 id="inspection-head">Sẵn sàng xem kỹ hơn</h2>
           <p className="lead">Mỗi game version cần một hồ sơ đủ rõ để người chơi, phụ huynh, studio và nhóm biên tập hiểu điều gì đã được kiểm tra — và điều gì chưa.</p>
           <dl className="logs game-review-logs">
             <div>
@@ -54,7 +54,7 @@ export function GameInspection() {
           <article className="entry entry--still inspect__entry game-review-card" aria-label="Hồ sơ concept minh hoạ Parable Path">
             <div className="entry__page">
               <header className="entry__head">
-                <span className="entry__kind"><i className="mark game-review-mark--purpose" aria-hidden="true"/>Game concept</span>
+                <span className="entry__kind"><i className="mark game-review-mark--purpose" aria-hidden="true"/>Ý tưởng game</span>
                 <span className="entry__date num">G9K / 001</span>
                 <span className="entry__time">Parable Path</span>
               </header>
@@ -62,14 +62,14 @@ export function GameInspection() {
                 <div><dt>Vùng nội dung</dt><dd>Kinh Thánh</dd></div>
                 <div><dt>Trải nghiệm</dt><dd>Phiêu lưu · Giải đố</dd></div>
                 <div><dt>Độ tuổi</dt><dd>7+ · Đề xuất</dd></div>
-                <div><dt>Build</dt><dd>Chưa đính kèm</dd></div>
+                <div><dt>Bản dựng</dt><dd>Chưa đính kèm</dd></div>
                 <div><dt>Học hỏi</dt><dd>Lòng trắc ẩn</dd></div>
                 <div><dt>Quyết định</dt><dd>Chưa review</dd></div>
               </dl>
-              <p className="entry__state"><i className="chip chip--held">Concept only · No release approval</i></p>
+              <p className="entry__state"><i className="chip chip--held">Chỉ là concept · Chưa phê duyệt phát hành</i></p>
             </div>
             <div className="entry__foot entry__foot--save">
-              <span className="entry__save game-review-save">Version review card · Sample</span>
+              <span className="entry__save game-review-save">Thẻ review phiên bản · Mẫu</span>
             </div>
           </article>
 
@@ -78,41 +78,41 @@ export function GameInspection() {
               <span className="doc__crease" style={{top:"33.33%"}} aria-hidden="true"/>
               <span className="doc__crease" style={{top:"66.67%"}} aria-hidden="true"/>
               <div className="doc__top">
-                <p className="doc__title">Game9K review record</p>
-                <p className="doc__farm">Parable Path · Concept draft</p>
+                <p className="doc__title">Hồ sơ review Game9K</p>
+                <p className="doc__farm">Parable Path · Bản nháp concept</p>
               </div>
-              <p className="doc__sub">01 / Mission & learning</p>
+              <p className="doc__sub">01 / Sứ mệnh &amp; học tập</p>
               <table className="doc__tbl">
                 <tbody>
-                  <tr><td>Purpose</td><td>Stories & reflection</td></tr>
-                  <tr><td>Learning goals</td><td>Empathy · choices</td></tr>
-                  <tr><td>Sources / rights</td><td>To be verified</td></tr>
+                  <tr><td>Mục đích</td><td>Câu chuyện &amp; suy ngẫm</td></tr>
+                  <tr><td>Mục tiêu học tập</td><td>Đồng cảm · lựa chọn</td></tr>
+                  <tr><td>Nguồn / quyền sử dụng</td><td>Cần xác minh</td></tr>
                 </tbody>
               </table>
-              <p className="doc__sub">02 / Age & safety</p>
+              <p className="doc__sub">02 / Độ tuổi &amp; an toàn</p>
               <table className="doc__tbl">
                 <tbody>
-                  <tr><td>Age guidance</td><td>7+ · Proposed</td></tr>
-                  <tr><td>Safety review</td><td>Not assessed</td></tr>
-                  <tr><td>Privacy / commerce</td><td>Not assessed</td></tr>
+                  <tr><td>Hướng dẫn độ tuổi</td><td>7+ · Đề xuất</td></tr>
+                  <tr><td>Review an toàn</td><td>Chưa đánh giá</td></tr>
+                  <tr><td>Quyền riêng tư / thương mại</td><td>Chưa đánh giá</td></tr>
                 </tbody>
               </table>
-              <p className="doc__sub">03 / Build & release</p>
+              <p className="doc__sub">03 / Build &amp; phát hành</p>
               <table className="doc__tbl">
                 <tbody>
-                  <tr><td>Version / build</td><td>Concept · No build</td></tr>
-                  <tr><td>Test evidence</td><td>Not attached</td></tr>
-                  <tr><td>Release decision</td><td>No approval</td></tr>
+                  <tr><td>Phiên bản / bản dựng</td><td>Concept · Chưa có build</td></tr>
+                  <tr><td>Bằng chứng kiểm thử</td><td>Chưa đính kèm</td></tr>
+                  <tr><td>Quyết định phát hành</td><td>Không có phê duyệt</td></tr>
                 </tbody>
               </table>
-              <p className="doc__foot"><i className="chip chip--held">Draft · Not reviewed</i><span className="num">G9K / TEMPLATE</span></p>
+              <p className="doc__foot"><i className="chip chip--held">Bản nháp · Chưa review</i><span className="num">G9K / MẪU</span></p>
             </div>
             <figcaption className="visually-hidden">Mẫu hồ sơ review, chưa phải kết quả kiểm duyệt một game thật.</figcaption>
           </figure>
         </div>
       </div>
       <div className="container">
-        <p className="game-inspection__disclaimer">Hồ sơ bên phải chỉ là mẫu giao diện trên concept Parable Path. Các mục chưa được đánh giá đều ghi rõ “Not assessed”, “To be verified” hoặc “No approval”.</p>
+        <p className="game-inspection__disclaimer">Hồ sơ bên phải chỉ là mẫu giao diện trên concept Parable Path. Các mục chưa được đánh giá đều ghi rõ “Chưa đánh giá”, “Cần xác minh” hoặc “Không có phê duyệt”.</p>
       </div>
     </section>
   );

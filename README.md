@@ -170,8 +170,15 @@ Open http://localhost:3000.
 
 ~~~bash
 npm run typecheck
+npm test
 npm run build
 ~~~
+
+## Vietnamese and English
+
+The header language control switches the portal between Vietnamese (the default) and English. The choice is saved in IndexedDB when available, and stays active for the current session if storage is blocked. It also updates accessible labels, document metadata, dynamically rendered catalogue content, and the local Anatomy and Folio illustrations without reloading their interactive state.
+
+Portal text pairs live in `src/i18n/translations.ts` and `src/i18n/additionalTranslations.ts`. Embedded illustrations use `public/i18n/illustrations.js`; example data such as the hash-map keys and typed computer text is intentionally left unchanged. The parent sends the selected language to each frame and may request a content-height measurement from Folio frames; the Anatomy figures keep their `allow-scripts` sandbox without `allow-same-origin`. Run `npm test` for language-switching, persistence-race, dynamic-content and embedded-frame regression tests.
 
 ## Deployment
 

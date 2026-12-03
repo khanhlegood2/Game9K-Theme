@@ -28,7 +28,7 @@ const tracks: { name: string; kind: TimelineEvent["kind"]; events: TimelineEvent
     ]
   },
   {
-    name: "Editorial & review",
+    name: "Biên tập & review",
     kind: "review",
     events: [
       { time: "11:00", position: 3, title: "Sàng lọc nội dung", detail: "Mục đích, độ tuổi, an toàn", kind: "review" },
@@ -52,8 +52,8 @@ export function GameDay() {
       <div className="container">
         <div className="day__head game-day__head">
           <div>
-            <p className="section-kicker">GAME9K / DAILY RHYTHM</p>
-            <h2 id="day-head">One day, across the game world</h2>
+            <p className="section-kicker">Nhịp điệu hàng ngày</p>
+            <h2 id="day-head">Một ngày trong thế giới game</h2>
           </div>
           <p className="day__date">Một ngày minh hoạ<br/><span>Người chơi · Studio · Hội đồng review</span></p>
         </div>

@@ -172,7 +172,7 @@ const ARM = (
 );
 
 const LABEL =
-  "A test rig for a glass button. A 120 × 32 capsule of glass sits on a carriage that slides on two guide rods inside a frame, held at rest by four coil springs, two at each end. A finger probe hangs from a carriage on a rail behind it: it comes down to press the glass, which swells, then slides along the rail to pull, and the glass leans after it, giving less the further it goes. A dial gauge at the end of the frame reads the lean. Let go and the springs bring it back, once past rest.";
+  "Giàn thử nút kính. Một miếng kính 120 × 32 nằm trên xe trượt dọc theo hai thanh dẫn trong khung, được giữ ở vị trí nghỉ bởi bốn lò xo, mỗi đầu hai lò xo. Một đầu dò treo trên thanh ray phía sau đi xuống nhấn kính, làm kính phồng lên, rồi trượt để kéo kính nghiêng theo; lực đáp ứng giảm dần khi kéo xa hơn. Đồng hồ ở cuối khung đo độ nghiêng. Khi thả ra, lò xo đưa kính trở về sau một lần vượt qua vị trí nghỉ.";
 
 export function StretchArt() {
   return (

@@ -1,3 +1,5 @@
+import { additionalTranslations } from "./additionalTranslations";
+
 export type Language = "vi" | "en";
 
 const pairs: Array<[string, string]> = [
@@ -90,8 +92,8 @@ const pairs: Array<[string, string]> = [
   ["Không loot box, dark pattern, pay-to-win hoặc phần thưởng gây nghiện. Có giới hạn và quyền kiểm soát phù hợp với phụ huynh.", "No loot boxes, dark patterns, pay-to-win, or addictive reward loops. Provide appropriate limits and parental controls."],
   ["Minh bạch thương mại", "Commercial transparency"],
   ["Công khai quảng cáo, tài trợ, mua hàng, subscription và dữ liệu thu thập. Không nhắm mục tiêu quảng cáo theo hành vi trẻ em.", "Disclose advertising, sponsorships, purchases, subscriptions, and collected data. Do not behaviourally target advertising at children."],
-  ["Review theo version", "Version-based review"],
-  ["Quyết định duyệt gắn với build cụ thể. Cập nhật nội dung, gameplay hoặc mô hình thương mại có thể yêu cầu review lại.", "Approval is tied to a specific build. Changes to content, gameplay, or the business model may require another review."],
+  ["Duyệt theo phiên bản", "Version-based review"],
+  ["Quyết định duyệt gắn với bản dựng cụ thể. Cập nhật nội dung, lối chơi hoặc mô hình thương mại có thể yêu cầu duyệt lại.", "Approval is tied to a specific build. Changes to content, gameplay, or the business model may require another review."],
   ["Studio có trách nhiệm", "Responsible studios"],
   ["Xác minh quyền sở hữu trí tuệ, giấy phép tài sản, nguồn âm thanh/hình ảnh, quy trình xử lý báo cáo và đầu mối hỗ trợ.", "Verify intellectual property ownership, asset licences, audio and image sources, reporting procedures, and support contacts."],
   ["Duyệt một build, không đóng dấu vĩnh viễn.", "Approve a build, not a name forever."],
@@ -386,7 +388,6 @@ pairs.push(
   ["Mở game concept Kindred Quest", "Open the Kindred Quest game concept"],
   ["Review gate", "Cổng review"],
   ["Content, age and safety", "Nội dung, độ tuổi và an toàn"],
-  ["Studio yard", "Khu studio"],
   ["Submit a game version", "Gửi một game version"],
   ["The curated grounds", "Vùng game được tuyển chọn"],
   ["A library with a point of view", "Thư viện có định hướng biên tập"],
@@ -439,9 +440,11 @@ pairs.push(
 );
 
 
-const finalPairs = pairs.filter(
-  ([vi, en]) => !(/^[\x00-\x7F]+$/.test(vi) && /[À-ỹĐđ]/.test(en))
-);
+// Some older entries were written in reverse order. Symbols such as · and ←
+// are not language indicators, so only Vietnamese letters identify those pairs.
+const vietnameseLetters = /[ăâêôơưđáàảãạấầẩẫậắằẳẵặéèẻẽẹếềểễệíìỉĩịóòỏõọốồổỗộớờởỡợúùủũụứừửữựýỳỷỹỵ]/i;
+const isReversedPair = ([vi, en]: [string, string]) => !vietnameseLetters.test(vi) && vietnameseLetters.test(en);
+const finalPairs = pairs.filter((pair) => !isReversedPair(pair));
 finalPairs.push(
   ["Lập bản đồ thế giới", "Map a world of"],
   ["trò chơi tốt đẹp hơn.", "better play."],
@@ -694,9 +697,10 @@ finalPairs.push(
   ["Tiếng Việt", "Vietnamese"],
   ["Đăng nhập", "Log in"]
 );
-const canonicalPairs = finalPairs.filter(
-  ([vi, en]) => !(/^[\x00-\x7F]+$/.test(vi) && /[À-ỹĐđ]/.test(en))
-);
+const canonicalPairs = [
+  ...finalPairs.filter((pair) => !isReversedPair(pair)),
+  ...additionalTranslations
+];
 export const viToEn: Record<string, string> = Object.fromEntries(canonicalPairs);
 export const enToVi: Record<string, string> = Object.fromEntries(
   canonicalPairs.filter(([vi, en]) => vi !== en).map(([vi, en]) => [en, vi])

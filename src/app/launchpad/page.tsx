@@ -2,9 +2,9 @@ import Link from "next/link";
 import { FolioExhibit } from "@/components/FolioExhibit";
 
 const rounds = [
-  { version: "Version 0.1", phase: "Prototype", goal: "Chứng minh gameplay cốt lõi và giá trị giáo dục.", evidence: "Prototype có thể chơi, learning goals, test plan và báo cáo kiểm thử.", status: "Vòng mẫu · Chưa mở" },
-  { version: "Version 0.2", phase: "Beta", goal: "Kiểm chứng trải nghiệm với nhóm người dùng phù hợp.", evidence: "Bản beta, kết quả usability, review an toàn và kế hoạch sửa lỗi.", status: "Vòng mẫu · Chưa mở" },
-  { version: "Version 1.0", phase: "Release candidate", goal: "Hoàn thiện build đủ điều kiện phát hành.", evidence: "Build candidate, hồ sơ nội dung, quyền sở hữu và phê duyệt phát hành.", status: "Vòng mẫu · Chưa mở" }
+  { version: "Phiên bản 0.1", phase: "Bản thử nghiệm", goal: "Chứng minh gameplay cốt lõi và giá trị giáo dục.", evidence: "Prototype có thể chơi, learning goals, test plan và báo cáo kiểm thử.", status: "Vòng mẫu · Chưa mở" },
+  { version: "Phiên bản 0.2", phase: "Beta", goal: "Kiểm chứng trải nghiệm với nhóm người dùng phù hợp.", evidence: "Bản beta, kết quả usability, review an toàn và kế hoạch sửa lỗi.", status: "Vòng mẫu · Chưa mở" },
+  { version: "Phiên bản 1.0", phase: "Bản ứng viên phát hành", goal: "Hoàn thiện build đủ điều kiện phát hành.", evidence: "Build candidate, hồ sơ nội dung, quyền sở hữu và phê duyệt phát hành.", status: "Vòng mẫu · Chưa mở" }
 ];
 
 export default function LaunchpadPage() {
@@ -17,12 +17,12 @@ export default function LaunchpadPage() {
           <h1>Nuôi dưỡng ý tưởng.<br/><em>Phát hành có trách nhiệm.</em></h1>
           <p className="page-lead">Game9K Launchpad kết nối studio, đội ngũ sáng tạo và nguồn lực phát triển. Mỗi vòng gọi vốn — nếu được triển khai — gắn với một game version, một phạm vi công việc và những cột mốc được kiểm chứng.</p>
           </div>
-          <FolioExhibit plate="grid" label="GAME9K / STUDIO NETWORK" description="Mô hình lưới năng lượng tương tác gợi hình cho hệ sinh thái studio, nguồn lực và các chặng phát triển game version." />
+          <FolioExhibit plate="grid" label="GAME9K / MẠNG LƯỚI STUDIO" description="Mô hình lưới năng lượng tương tác gợi hình cho hệ sinh thái studio, nguồn lực và các chặng phát triển game version." />
         </div>
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">VERSION-BASED ROUNDS</p><h2>Một phiên bản.<br/>Một cam kết.</h2></div>
+          <div className="content-heading"><p className="section-kicker">CÁC VÒNG THEO PHIÊN BẢN</p><h2>Một phiên bản.<br/>Một cam kết.</h2></div>
           <div className="content-copy">
             <p>Game không gọi vốn bằng một lời hứa chung chung. Studio đề xuất phiên bản tiếp theo, nói rõ phiên bản đó sẽ tạo ra điều gì, cần nguồn lực nào, rủi ro ra sao và Game9K sẽ đánh giá kết quả bằng bằng chứng gì.</p>
             <div className="version-list">
@@ -38,7 +38,7 @@ export default function LaunchpadPage() {
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">HOW IT WORKS</p><h2>Từ ý tưởng<br/>đến thư viện.</h2></div>
+          <div className="content-heading"><p className="section-kicker">Cách thức hoạt động</p><h2>Từ ý tưởng<br/>đến thư viện.</h2></div>
           <div className="content-copy">
             <div className="launch-steps">
               <div className="launch-step"><div><h3>Studio gửi đề xuất</h3><p>Giới thiệu đội ngũ, concept, đối tượng, mục tiêu học tập, quyền sở hữu và version đang hướng tới.</p></div></div>
@@ -52,7 +52,7 @@ export default function LaunchpadPage() {
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">FUNDING INTEGRITY</p><h2>Minh bạch<br/>trước khi<br/>kêu gọi.</h2></div>
+          <div className="content-heading"><p className="section-kicker">MINH BẠCH GỌI VỐN</p><h2>Minh bạch<br/>trước khi<br/>kêu gọi.</h2></div>
           <div className="content-copy">
             <p>Grant, sponsorship, reward-based backing, revenue share, debt và equity là các cấu trúc khác nhau. Không được trình bày lẫn lộn, không được hứa lợi nhuận và không được nhận tiền công chúng trước khi cấu trúc pháp lý, thanh toán, thuế, KYC/AML, bảo vệ người tiêu dùng và quy định gọi vốn tại các thị trường liên quan được thẩm định.</p>
             <div className="note-panel"><p>Launchpad trong repository hiện là prototype mô tả sản phẩm, không phải chào bán chứng khoán, lời mời đầu tư hay nền tảng nhận tiền. Cần luật sư và chuyên gia tài chính rà soát trước khi vận hành tại Việt Nam hoặc thị trường khác.</p></div>
@@ -61,7 +61,7 @@ export default function LaunchpadPage() {
         </div>
       </section>
       <section className="closing-note container">
-        <p className="section-kicker">FOR GAME STUDIOS</p>
+        <p className="section-kicker">Dành cho studio game</p>
         <h2>Giữ bản sắc sáng tạo.<br/>Chia sẻ chuẩn mực.</h2>
         <p>Game9K không áp một công thức gameplay cho mọi studio. Game9K đặt ra chuẩn về mục đích, an toàn, minh bạch và chất lượng phát hành.</p>
         <Link href="/standards" className="button button-dark">Xem bộ tiêu chí <span>↗</span></Link>

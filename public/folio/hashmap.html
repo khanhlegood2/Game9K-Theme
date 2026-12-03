@@ -28,6 +28,7 @@ SOFTWARE.
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="game9k-folio" content="hashmap">
 <title>Plate IV</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2094,10 +2095,10 @@ void main() {
   /* ---------- looking closer ---------- */
   const lay = () => sc.layout;
   const PARTS = [
-    [1, "Card file", "The keys waiting to be filed, the next one at the front. Press it to file the next key.", () => { const ks = drawerKeys(); return ks.length ? `next <b>${ks[0]}</b> · ${ks.length} waiting` : "<b>empty</b> · every key is filed"; }],
-    [2, "Hash press", "Reads the key's hashCode, h = s[0]·31ⁿ⁻¹ + … + s[n−1], mixes the high half into the low (h ^ h>>>16), and shows the last four bits in its windows.", () => sc.press ? `${sc.press.key} → <b>${HM.hex(sc.press.h)}</b> · low bits ${HM.bits(HM.spread(sc.press.h), 4)}` : "waiting for a card"],
-    [3, "Fold dial", "Keeps only the low bits the table can use: slot = h & (m − 1), the same as h mod m when m is a power of two.", () => sc.press ? `${sc.press.key} → home slot <b>${HM.index(sc.press.key, sc.press.m)}</b> of ${sc.press.m}` : `${lay().m} slots`],
-    [4, "Carriage", "Carries the card along the rail to its home bin, and on to other bins when open addressing has to look further.", () => sc.mover ? `carrying <b>${sc.mover.key}</b>` : "parked over the press"],
+    [1, "Card file", "The keys waiting to be filed, the next one at the front. Press it to file the next key.", () => { const ks = drawerKeys(); return ks.length ? `next <b translate="no">${ks[0]}</b> · ${ks.length} waiting` : "<b>empty</b> · every key is filed"; }],
+    [2, "Hash press", "Reads the key's hashCode, h = s[0]·31ⁿ⁻¹ + … + s[n−1], mixes the high half into the low (h ^ h>>>16), and shows the last four bits in its windows.", () => sc.press ? `<span translate="no">${sc.press.key}</span> → <b>${HM.hex(sc.press.h)}</b> · low bits ${HM.bits(HM.spread(sc.press.h), 4)}` : "waiting for a card"],
+    [3, "Fold dial", "Keeps only the low bits the table can use: slot = h & (m − 1), the same as h mod m when m is a power of two.", () => sc.press ? `<span translate="no">${sc.press.key}</span> → home slot <b>${HM.index(sc.press.key, sc.press.m)}</b> of ${sc.press.m}` : `${lay().m} slots`],
+    [4, "Carriage", "Carries the card along the rail to its home bin, and on to other bins when open addressing has to look further.", () => sc.mover ? `carrying <b translate="no">${sc.mover.key}</b>` : "parked over the press"],
     [5, "Bins", "The table: one bin per slot. Each card shows its key and, below, its home slot. A red edge means it did not get its first choice.", () => `${lay().n} keys in ${lay().m} bins · <b>${HM.measure(lay()).collided}</b> collided`],
     [6, "Chains", "Separate chaining: a bin holds a list, and a new key is hung at the end of its bin's chain. Finding a key means walking the chain.", () => { const L = lay(); if (L.mode !== "chain") return "unused while probing"; const lens = L.chains.map((c) => c.length); return `longest chain <b>${Math.max(...lens)}</b> · ${lens.filter((v) => v > 1).length} bins share`; }],
     [7, "Probe trails", "Open addressing: when a bin is taken, the carriage tries the next in the probe sequence. Each arc is one extra probe; the red one is the card in hand.", () => { const L = lay(); if (L.mode === "chain") return "unused while chaining"; const ms = HM.measure(L); return `longest search <b>${ms.longest}</b> probes · ${L.mode === "linear" ? "i, i+1, i+2 …" : "i, i+1, i+3, i+6 …"}`; }],
@@ -2134,8 +2135,13 @@ void main() {
 
 </script>
 <script>
-Plate.on((st, I) => { const L = I.layout, x = I.last; document.getElementById("readout").innerHTML = HashModel.MODES.find((m) => m.id === L.mode).short + " · " + L.n + "/" + L.m + " · α " + (L.n / L.m).toFixed(2) + (x && x.key ? " · <b>" + x.key + "</b> " + (x.type === "look" ? (x.found ? "found" : "absent") + " in " + x.probes : "→ bin " + x.slot + " · " + x.probes + " probe" + (x.probes === 1 ? "" : "s")) : ""); });
+Plate.on((st, I) => { const L = I.layout, x = I.last; document.getElementById("readout").innerHTML = HashModel.MODES.find((m) => m.id === L.mode).short + " · " + L.n + "/" + L.m + " · α " + (L.n / L.m).toFixed(2) + (x && x.key ? " · <b translate=\"no\">" + x.key + "</b> " + (x.type === "look" ? (x.found ? "found" : "absent") + " in " + x.probes : "→ bin " + x.slot + " · " + x.probes + " probe" + (x.probes === 1 ? "" : "s")) : ""); });
 // Tell the page around us how tall we are.
-const post = () => parent !== window && parent.postMessage({ folio: "hashmap", h: document.documentElement.scrollHeight }, "*");
-new ResizeObserver(post).observe(document.body); addEventListener("load", post); post();
+const plateForResize = document.querySelector(".plate");
+const post = () => parent !== window && parent.postMessage({ folio: "hashmap", h: plateForResize.getBoundingClientRect().height }, "*");
+addEventListener("message", (event) => {
+  if (event.source === parent && event.data?.type === "game9k:folio:measure") post();
+});
+new ResizeObserver(post).observe(plateForResize); addEventListener("load", post); post();
 </script>
+<script src="/i18n/illustrations.js"></script>

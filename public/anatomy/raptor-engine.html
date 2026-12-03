@@ -783,12 +783,14 @@ const burn = {
 
 
 function say(text) {
-  if (readout.textContent !== text) readout.textContent = text;
+  if (window.game9kIllustration) window.game9kIllustration.setText(readout, text);
+  else if (readout.textContent !== text) readout.textContent = text;
 }
 
 function describe() {
   const text = selected ? D.pieces[selected].say : burn.on ? "firing" : apart ? "apart · 11 assemblies" : "Assembled, cold";
-  if (stage.getAttribute("aria-valuetext") !== text) stage.setAttribute("aria-valuetext", text);
+  if (window.game9kIllustration) window.game9kIllustration.setAttribute(stage, "aria-valuetext", text);
+  else if (stage.getAttribute("aria-valuetext") !== text) stage.setAttribute("aria-valuetext", text);
 }
 
 function setApart(on) {
@@ -1606,4 +1608,4 @@ window.addEventListener("resize", () => {
 });
 place();
 say(idleText());
-</script></body></html>
+</script><script src="/i18n/illustrations.js"></script></body></html>

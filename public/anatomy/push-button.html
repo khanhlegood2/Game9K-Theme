@@ -871,7 +871,8 @@ function draw() {
   if (on) stage.setAttribute("data-on", ""); else stage.removeAttribute("data-on");
   for (const line of flows) { if (on) line.setAttribute("data-flow", ""); else line.removeAttribute("data-flow"); }
   const text = on ? "closed · " + VOLTS + " V · " + AMPS.toFixed(2) + " A" : pos > 0.02 ? "pressing · " + (TRAVEL * (1 - pos)).toFixed(1) + " px to contact" : "open · 0 A";
-  if (readout.textContent !== text) readout.textContent = text;
+  if (window.game9kIllustration) window.game9kIllustration.setText(readout, text);
+  else if (readout.textContent !== text) readout.textContent = text;
   stage.setAttribute("aria-pressed", on ? "true" : "false");
 }
 function tick(now) {
@@ -903,4 +904,4 @@ stage.addEventListener("pointercancel", () => { held = false; press(false); });
 stage.addEventListener("keydown", (event) => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); if (!event.repeat) press(true); } });
 stage.addEventListener("keyup", (event) => { if (event.key === " " || event.key === "Enter") press(false); });
 draw();
-</script></body></html>
+</script><script src="/i18n/illustrations.js"></script></body></html>

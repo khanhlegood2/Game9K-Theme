@@ -2681,7 +2681,8 @@ function say(mode, t) {
     const dir = state.stick.target < 0 ? " · stick ←" : state.stick.target > 0 ? " · stick →" : state.fireHeld > 0 ? " · fire" : "";
     text = `credit ${state.credits} · ${HKHZ} kHz${dir}`;
   }
-  if (readout.textContent !== text) readout.textContent = text;
+  if (window.game9kIllustration) window.game9kIllustration.setText(readout, text);
+  else if (readout.textContent !== text) readout.textContent = text;
   const now = !state.power ? "off" : mode;
   if (now !== phase) {
     phase = now;
@@ -2860,4 +2861,4 @@ wireStep(0, 0);
 picture();
 say("none", 0);
 if (still.matches) touring = false;
-</script></body></html>
+</script><script src="/i18n/illustrations.js"></script></body></html>

@@ -1720,7 +1720,8 @@ function tick(now) {
   if (changed || !calm) {
     drawSvg();
     drawGl();
-    if (readout.textContent !== readoutOf(model)) readout.textContent = readoutOf(model);
+    if (window.game9kIllustration) window.game9kIllustration.setText(readout, readoutOf(model));
+    else if (readout.textContent !== readoutOf(model)) readout.textContent = readoutOf(model);
   }
   dirty = false;
   const settled = calm && freq.x === state.tf && gap.x === state.td && (!lit || state.lamp === 1);
@@ -1824,5 +1825,6 @@ stage.addEventListener("focus", () => {
 for (let slot = 0; slot < HIST; slot++) record(slot);
 drawSvg();
 drawGl();
-readout.textContent = readoutOf(model);
-</script></body></html>
+if (window.game9kIllustration) window.game9kIllustration.setText(readout, readoutOf(model));
+else readout.textContent = readoutOf(model);
+</script><script src="/i18n/illustrations.js"></script></body></html>

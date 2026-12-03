@@ -1438,6 +1438,11 @@ button,input,select,textarea { font: inherit; }
     height:clamp(245px,31vw,330px);
   }
 }
+@media (min-width:60.001rem) and (max-width:80rem) {
+  .hero-anatomy-float { height:clamp(230px,25vw,320px); }
+  .hero-anatomy-float__head { gap:4px; font-size:.44rem; letter-spacing:0; }
+  .hero-anatomy-float__head strong { font-size:.44rem; letter-spacing:0; }
+}
 @media (max-width:60rem) {
   .hero-anatomy-float {
     top:18px;
@@ -1448,6 +1453,10 @@ button,input,select,textarea { font: inherit; }
 }
 @media (max-width:40rem) {
   .hero-art { min-height:340px; }
+  /* Leave separate space for the illustration, translated headline and coordinate. */
+  .hero-art-copy { bottom:16%; }
+  .hero-art-copy strong { font-size:clamp(1.75rem,7.5vw,2rem); }
+  .hero-coordinate { bottom:2%; }
   .hero-anatomy-float {
     top:12px;
     right:12px;
@@ -1457,8 +1466,8 @@ button,input,select,textarea { font: inherit; }
     transform:rotate(.8deg);
   }
   .hero-anatomy-float:hover { transform:translateY(-2px) rotate(0deg); }
-  .hero-anatomy-float__head { min-height:20px; padding-bottom:5px; font-size:.48rem; }
-  .hero-anatomy-float__head strong { font-size:.5rem; }
+  .hero-anatomy-float__head { min-height:20px; padding-bottom:5px; gap:4px; font-size:.4rem; letter-spacing:0; }
+  .hero-anatomy-float__head strong { font-size:.4rem; letter-spacing:0; }
   .hero-anatomy-float__foot { min-height:17px; padding-top:4px; font-size:.44rem; }
 }
 @media (prefers-reduced-motion:reduce) {

@@ -25,7 +25,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
           <div className="game-facts">
             <div><span>ĐỊNH DẠNG</span><strong>{game.format}</strong></div>
             <div><span>ĐỘ TUỔI</span><strong>{game.age}</strong></div>
-            <div><span>TRẠNG THÁI</span><strong>Concept demo</strong></div>
+            <div><span>TRẠNG THÁI</span><strong>Ý tưởng minh họa</strong></div>
           </div>
           <div className="concept-warning">Đây là concept minh hoạ để thảo luận sản phẩm, chưa phải game playable hoặc đã qua sàng lọc chính thức. Không có dữ liệu trẻ em hay tài khoản người chơi trong bản demo.</div>
           <div style={{display:"flex",gap:14,flexWrap:"wrap",marginTop:24}}>
@@ -36,7 +36,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">THE LEARNING IDEA</p><h2>Điều gì<br/>đọng lại?</h2></div>
+          <div className="content-heading"><p className="section-kicker">Ý TƯỞNG HỌC TẬP</p><h2>Điều gì<br/>đọng lại?</h2></div>
           <div className="content-copy">
             <p>{game.learning}</p>
             <div className="note-panel"><p>{game.story}</p></div>
@@ -45,7 +45,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
       </section>
       <section className="content-section">
         <div className="container content-two-col">
-          <div className="content-heading"><p className="section-kicker">PLAY DESIGN</p><h2>Cách cuộc<br/>chơi vận hành.</h2></div>
+          <div className="content-heading"><p className="section-kicker">THIẾT KẾ TRÒ CHƠI</p><h2>Cách cuộc<br/>chơi vận hành.</h2></div>
           <div className="content-copy">
             <div className="editorial-list">
               {game.mechanics.map((mechanic, index) => <div className="editorial-row" key={mechanic}><span>0{index+1}</span><div><h3>{mechanic}</h3><p>Thiết kế trải nghiệm đề xuất — sẽ được thử nghiệm và đánh giá trước khi phát hành.</p></div></div>)}
@@ -54,7 +54,7 @@ export default async function GameDetailPage({ params }: { params: Promise<{ slu
         </div>
       </section>
       <section className="container closing-note">
-        <p className="section-kicker">A BETTER KIND OF PLAY</p>
+        <p className="section-kicker">MỘT CÁCH CHƠI TỐT ĐẸP HƠN</p>
         <h2>Game tốt bắt đầu<br/>từ mục đích tốt.</h2>
         <p>Một concept chỉ đi tiếp khi nội dung, trải nghiệm và phiên bản thực tế vượt qua quy trình sàng lọc Game9K.</p>
         <Link className="button button-primary" href="/launchpad">Tìm hiểu Launchpad <span>↗</span></Link>
