@@ -21,7 +21,12 @@ test("context-specific labels have distinct round trips", () => {
     ["Quyết định phát hành", "Release decision"],
     ["KINETIC · HÀNH ĐỘNG", "KINETIC"],
     ["HÀNH ĐỘNG", "ACTION"],
-    ["Duyệt theo phiên bản", "Version-based review"]
+    ["Duyệt theo phiên bản", "Version-based review"],
+    ["Rừng Dụ ngôn", "Parable Grove"],
+    ["Đồi Trí tuệ", "Wisdom Ridge"],
+    ["Cánh đồng Khám phá", "Discovery Fields"],
+    ["Đồng cỏ Sáng tạo", "Maker Meadow"],
+    ["Bến Gắn kết", "Kindred Crossing"]
   ]) {
     assert.equal(translateText(vi, "en"), en);
     assert.equal(translateText(en, "vi"), vi);

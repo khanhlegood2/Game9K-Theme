@@ -105,6 +105,7 @@
     ["FOLIO · PLATE II · THE HUMAN HEART", "FOLIO · TẤM II · TRÁI TIM NGƯỜI"],
     ["A DOUBLE PUMP · FOUR CHAMBERS · FOUR VALVES · TWO CIRCUITS", "BƠM KÉP · BỐN BUỒNG · BỐN VAN · HAI VÒNG TUẦN HOÀN"],
     ["FOLIO · PLATE III · A POWER GRID IN MINIATURE", "FOLIO · TẤM III · LƯỚI ĐIỆN THU NHỎ"],
+    ["FOLIO · PLATE III · THE GRID SEEN FROM BEHIND", "FOLIO · TẤM III · LƯỚI ĐIỆN NHÌN TỪ PHÍA SAU"],
     ["ONE GENERATOR · TWO TRANSFORMERS · ONE LINE · ONE TOWN · 50 Hz", "MỘT MÁY PHÁT · HAI MÁY BIẾN ÁP · MỘT ĐƯỜNG DÂY · MỘT THỊ TRẤN · 50 Hz"],
     ["FOLIO · PLATE IV · HOW A HASH MAP RESOLVES COLLISIONS", "FOLIO · TẤM IV · CÁCH BẢNG BĂM XỬ LÝ VA CHẠM"],
     ["BEATS / MIN", "NHỊP / PHÚT"], ["CONTRACTILITY", "SỨC CO BÓP"], ["VALVES", "VAN"],
@@ -115,6 +116,9 @@
     ["KEYS", "KHÓA"], ["PROBES", "LẦN DÒ"], ["KEYS n · SLOTS m", "KHÓA n · Ô m"], ["LOAD α = n/m", "TẢI α = n/m"],
     ["CHAIN", "CHUỖI"], ["LINEAR", "TUYẾN TÍNH"], ["QUAD", "BẬC HAI"],
     ["AUTO", "TỰ ĐỘNG"], ["FIXED", "CỐ ĐỊNH"], ["RESIZE AT .75", "ĐỔI CỠ Ở 0,75"], ["PARK", "DỪNG"],
+    ["reading…", "đang đọc…"], ["File the next key", "Xếp khóa tiếp theo"],
+    ["SLOT = h & (m − 1)", "Ô = h & (m − 1)"],
+    ["JAVA String.hashCode · SPREAD h ^ h>>>16 · SLOT = h & (m − 1)", "JAVA String.hashCode · TRỘN h ^ h>>>16 · Ô = h & (m − 1)"],
     ["HEAD", "ĐẦU"], ["MASK", "MẶT NẠ"], ["OPEN", "MỞ"],
 
     // Text shown by Folio's numbered-part inspector.
@@ -239,6 +243,10 @@
     if (result === undefined) {
       const patterns = [
         [/^Part (\d+) of (\d+)$/, (_, a, b) => `Bộ phận ${a} / ${b}`],
+        [/^SLOT (\d+)$/, (_, n) => `Ô ${n}`],
+        [/^& (\d+) → slot (\d+)$/, (_, mask, slot) => `& ${mask} → ô ${slot}`],
+        [/^Look up the key in slot (\d+)$/, (_, n) => `Tra khóa trong ô ${n}`],
+        [/^Make “([^”]+)” the query$/, (_, token) => `Đặt “${token}” làm truy vấn`],
         [/^Attract mode, (\d+) credits?\.$/, (_, n) => `Màn hình giới thiệu, ${n} lượt chơi.`],
         [/^f (.+) · (\d+) nodal lines$/, (_, values, n) => `f ${values} · ${n} đường nút`],
         [/^block (\d+) · reads ([\d.]+) px$/, (_, n, value) => `khối ${n} · đo ${value} px`],
@@ -272,6 +280,14 @@
   function applyText(node) {
     const parent = node.parentElement;
     if (!parent || parent.closest(excluded)) return;
+    // Some SVG labels are recreated by an animation. Their renderer supplies
+    // the English source explicitly, even when its current text is Vietnamese.
+    const svgSource = parent.getAttribute("data-i18n-source");
+    if (svgSource !== null) {
+      const next = format(svgSource);
+      if (node.data !== next) node.data = next;
+      return;
+    }
     let state = sourceText.get(node);
     if (!state || state.rendered !== node.data) {
       state = { source: node.data, rendered: node.data };
@@ -334,7 +350,7 @@
     const next = format(source);
     if (element.getAttribute(name) !== next) element.setAttribute(name, next);
   }
-  window.game9kIllustration = { setText: setDynamicText, setAttribute: setDynamicAttribute };
+  window.game9kIllustration = { translate: format, setText: setDynamicText, setAttribute: setDynamicAttribute };
 
   const observer = new MutationObserver((records) => {
     for (const record of records) {

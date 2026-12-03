@@ -138,3 +138,74 @@ test("standalone illustrations retain their original English", () => {
     assert.equal(dom.window.document.querySelector("span").textContent, "Press and hold");
   } finally { dom.window.close(); }
 });
+
+test("hash map SVG labels translate on redraw and switch back without changing example keys", () => {
+  const dom = new JSDOM('<!doctype html><iframe></iframe>', { url: "https://game9k.example/", runScripts: "outside-only", pretendToBeVisual: true });
+  const child = dom.window.document.querySelector("iframe").contentWindow;
+  const doc = child.document;
+  try {
+    doc.open();
+    doc.write('<!doctype html><html><head><meta name="game9k-folio" content="hashmap"></head><body><svg id="scene"></svg></body></html>');
+    doc.close();
+    const html = fs.readFileSync(path.join(__dirname, "../public/folio/hashmap.html"), "utf8");
+    const kit = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]).find((source) => source.includes("/* Folio kit:"));
+    assert.ok(kit);
+    child.eval(kit);
+    child.eval(script);
+    const send = (language) => child.dispatchEvent(new child.MessageEvent("message", {
+      data: { type: "game9k:language", language }, source: dom.window
+    }));
+    const scene = doc.getElementById("scene");
+    const cam = { view: [0, 0, 1], p: (v) => [v[0], v[1]] };
+    const render = (source, i18n = true) => child.Folio.faceText(cam, [0, 0, 0], [1, 0, 0], [0, 1, 0], source, 5, { cull: false, i18n });
+
+    scene.innerHTML = render("SLOT 2") + render("reading…") + render("& 3 → slot 2") + render("pear", false);
+    assert.deepEqual([...scene.querySelectorAll("text")].map((element) => element.textContent), ["Ô 2", "đang đọc…", "& 3 → ô 2", "pear"]);
+    assert.equal(scene.querySelectorAll("text")[2].getAttribute("data-i18n-source"), "& 3 → slot 2");
+    assert.equal(child.game9kIllustration.translate("Look up the key in slot 2"), "Tra khóa trong ô 2");
+    send("en");
+    assert.deepEqual([...scene.querySelectorAll("text")].map((element) => element.textContent), ["SLOT 2", "reading…", "& 3 → slot 2", "pear"]);
+
+    // An English redraw must still be switchable, as must a Vietnamese redraw.
+    scene.innerHTML = render("PARK") + render("SLOT = h & (m − 1)") + render("fig", false);
+    assert.deepEqual([...scene.querySelectorAll("text")].map((element) => element.textContent), ["PARK", "SLOT = h & (m − 1)", "fig"]);
+    send("vi");
+    assert.deepEqual([...scene.querySelectorAll("text")].map((element) => element.textContent), ["DỪNG", "Ô = h & (m − 1)", "fig"]);
+    scene.innerHTML = render("SLOT 7") + render("date", false);
+    assert.deepEqual([...scene.querySelectorAll("text")].map((element) => element.textContent), ["Ô 7", "date"]);
+    send("en");
+    assert.deepEqual([...scene.querySelectorAll("text")].map((element) => element.textContent), ["SLOT 7", "date"]);
+  } finally { dom.window.close(); }
+});
+
+test("Folio labels recreated by 3D views retain their original language source", () => {
+  const fixtures = [
+    ["heart", "CONTRACTILITY", "SỨC CO BÓP", "MR"],
+    ["grid", "FOLIO · PLATE III · THE GRID SEEN FROM BEHIND", "FOLIO · TẤM III · LƯỚI ĐIỆN NHÌN TỪ PHÍA SAU", "50 Hz"],
+    ["attention", "MASK", "MẶT NẠ", "open"]
+  ];
+  for (const [name, source, vietnamese, sample] of fixtures) {
+    const dom = new JSDOM('<!doctype html><iframe></iframe>', { url: "https://game9k.example/", runScripts: "outside-only", pretendToBeVisual: true });
+    const child = dom.window.document.querySelector("iframe").contentWindow;
+    const doc = child.document;
+    try {
+      doc.open();
+      doc.write(`<!doctype html><html><head><meta name="game9k-folio" content="${name}"></head><body><svg id="scene"></svg></body></html>`);
+      doc.close();
+      const html = fs.readFileSync(path.join(__dirname, `../public/folio/${name}.html`), "utf8");
+      const kit = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]).find((item) => item.includes("/* Folio kit:"));
+      assert.ok(kit, name);
+      child.eval(kit); child.eval(script);
+      const cam = { view: [0, 0, 1], p: (v) => [v[0], v[1]] };
+      const render = (text, i18n) => child.Folio.faceText(cam, [0, 0, 0], [1, 0, 0], [0, 1, 0], text, 5, { cull: false, i18n });
+      const scene = doc.getElementById("scene");
+      scene.innerHTML = render(source, true) + render(sample, false);
+      assert.deepEqual([...scene.querySelectorAll("text")].map((node) => node.textContent), [vietnamese, sample], name);
+      child.dispatchEvent(new child.MessageEvent("message", { data: { type: "game9k:language", language: "en" }, source: dom.window }));
+      assert.deepEqual([...scene.querySelectorAll("text")].map((node) => node.textContent), [source, sample], name);
+      child.dispatchEvent(new child.MessageEvent("message", { data: { type: "game9k:language", language: "vi" }, source: dom.window }));
+      assert.deepEqual([...scene.querySelectorAll("text")].map((node) => node.textContent), [vietnamese, sample], name);
+      if (name === "attention") assert.equal(child.game9kIllustration.translate("Make “open” the query"), "Đặt “open” làm truy vấn");
+    } finally { dom.window.close(); }
+  }
+});

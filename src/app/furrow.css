@@ -1583,6 +1583,7 @@ button,input,select,textarea { font: inherit; }
   font:600 .66rem/1 var(--font-body);
   cursor:pointer;
 }
+.language-toggle__short { display:none; }
 .language-toggle button.is-active {
   background:var(--color-ink);
   color:var(--color-paper);
@@ -1666,4 +1667,9 @@ button,input,select,textarea { font: inherit; }
   .nav-actions { gap:7px; }
   .nav-actions .button { min-height:36px; padding-inline:10px; font-size:.72rem; }
   .main-nav a { font-size:.75rem; }
+}
+@media (max-width:26rem) {
+  /* Keep the full accessible names while the compact labels fit beside the logo. */
+  .language-toggle__wide { display:none; }
+  .language-toggle__short { display:inline; }
 }

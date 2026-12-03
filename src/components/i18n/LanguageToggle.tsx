@@ -16,7 +16,8 @@ export function LanguageToggle() {
         aria-label="Tiếng Việt"
         onClick={() => setLanguage("vi")}
       >
-        🇻🇳 Tiếng Việt
+        <span className="language-toggle__wide">🇻🇳 Tiếng Việt</span>
+        <span className="language-toggle__short" aria-hidden="true">VI</span>
       </button>
       <span aria-hidden="true">/</span>
       <button
@@ -28,7 +29,8 @@ export function LanguageToggle() {
         aria-label="English"
         onClick={() => setLanguage("en")}
       >
-        🇬🇧 English
+        <span className="language-toggle__wide">🇬🇧 English</span>
+        <span className="language-toggle__short" aria-hidden="true">EN</span>
       </button>
     </div>
   );

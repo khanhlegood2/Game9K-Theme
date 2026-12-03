@@ -5,6 +5,7 @@ require("./helpers/load-typescript.cjs");
 const React = require("react");
 const { renderToStaticMarkup } = require("react-dom/server");
 const { LanguageProvider } = require("../src/components/i18n/LanguageProvider.tsx");
+const { LanguageToggle } = require("../src/components/i18n/LanguageToggle.tsx");
 const { PortalHome } = require("../src/components/PortalHome.tsx");
 const AtlasPage = require("../src/app/atlas/page.tsx").default;
 const LoyaltyPage = require("../src/app/loyalty/page.tsx").default;
@@ -28,8 +29,19 @@ test("initial server markup uses Vietnamese before the language control hydrates
 
   const atlas = render(React.createElement(AtlasPage));
   assert.match(atlas.querySelector("h1").textContent, /^Bản đồ thế giới/);
+  const zones = ["Rừng Dụ ngôn", "Đồi Trí tuệ", "Cánh đồng Khám phá", "Đồng cỏ Sáng tạo", "Bến Gắn kết"];
+  assert.deepEqual([...atlas.querySelectorAll(".atlas-zone-name")].map((node) => node.textContent), zones);
+  assert.deepEqual([...atlas.querySelectorAll(".atlas-index-copy strong")].map((node) => node.textContent), zones);
   const loyalty = render(React.createElement(LoyaltyPage));
   assert.match(loyalty.querySelector(".loyalty-card:nth-child(2)").textContent, /HÀNH ĐỘNG/);
   const standards = render(React.createElement(StandardsPage));
   assert.equal(standards.querySelector(".standard-item:nth-child(7) h3").textContent, "Duyệt theo phiên bản");
+});
+
+test("compact language labels keep full accessible names", () => {
+  const doc = render(React.createElement(LanguageToggle));
+  const buttons = [...doc.querySelectorAll(".language-toggle button")];
+  assert.deepEqual(buttons.map((button) => button.getAttribute("aria-label")), ["Tiếng Việt", "English"]);
+  assert.deepEqual(buttons.map((button) => button.querySelector(".language-toggle__short").textContent), ["VI", "EN"]);
+  assert.deepEqual(buttons.map((button) => button.getAttribute("aria-pressed")), ["true", "false"]);
 });

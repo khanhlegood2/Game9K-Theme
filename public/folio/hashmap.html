@@ -715,6 +715,9 @@ body { padding:0!important; }
     return `M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}`;
   }
 
+  const svgEscape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const localize = (value) => typeof root.game9kIllustration?.translate === "function" ? root.game9kIllustration.translate(value) : value;
+
   /* Text engraved in a plane: ax is the world direction of the baseline, ay the world
      direction of "down" on the glyphs. Size is in world units. */
   function faceText(cam, origin, ax, ay, str, size, o = {}) {
@@ -723,8 +726,11 @@ body { padding:0!important; }
     const p0 = cam.p(origin);
     const px = cam.p(add(origin, ax)), py = cam.p(add(origin, ay));
     const a = (px[0] - p0[0]), b = (px[1] - p0[1]), c = (py[0] - p0[0]), d = (py[1] - p0[1]);
-    const esc = String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    return `<text class="${o.cls || "engr"}" text-anchor="${o.anchor || "middle"}" font-size="${size}" transform="matrix(${f(a)} ${f(b)} ${f(c)} ${f(d)} ${f(p0[0])} ${f(p0[1])})">${esc}</text>`;
+    // Keep the source on translated labels so a language switch can restore it,
+    // including when this piece was last redrawn while Vietnamese was selected.
+    const source = o.i18n ? ` data-i18n-source="${svgEscape(str)}"` : "";
+    const text = o.i18n ? localize(str) : str;
+    return `<text class="${o.cls || "engr"}" text-anchor="${o.anchor || "middle"}" font-size="${size}" transform="matrix(${f(a)} ${f(b)} ${f(c)} ${f(d)} ${f(p0[0])} ${f(p0[1])})"${source}>${svgEscape(text)}</text>`;
   }
 
   /* A specimen pin: a small numbered disc set on a part, never a leader line. */
@@ -781,7 +787,7 @@ body { padding:0!important; }
   /* A point on a ring around an axis, at angle t: for parts that orbit a shaft. */
   function orbitPt(c, axis, r, t) { const [, u, v] = basis(axis); return ringPt(c, u, v, r, t); }
 
-  root.Folio = { camera, fit, path, box, rod, drum, ball, ringPath, arcPath, radialTicks, line, faceText, pin, screw, toneOf, f, add, sub, mul, dot, norm, cross, LIGHT, prism, ringArc, orbitPt };
+  root.Folio = { camera, fit, path, box, rod, drum, ball, ringPath, arcPath, radialTicks, line, faceText, pin, screw, toneOf, f, add, sub, mul, dot, norm, cross, LIGHT, prism, ringArc, orbitPt, svgEscape, localize };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Folio live kit: the three views of a plate.
@@ -1043,9 +1049,13 @@ float caustic(vec2 q, float t) {
     const animateTo = (to) => {
       cancelAnimationFrame(anim);
       const from = vb.slice(), t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 650;
+      let lastDraw = 0;
       const step = (now) => {
         const k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
-        setVB(from.map((f, i) => f + (to[i] - f) * e));
+        if (k === 1 || now - lastDraw >= 1000 / 30 - 1) {
+          setVB(from.map((f, i) => f + (to[i] - f) * e));
+          lastDraw = now;
+        }
         if (k < 1) anim = requestAnimationFrame(step);
       };
       anim = requestAnimationFrame(step);
@@ -1101,7 +1111,7 @@ float caustic(vec2 q, float t) {
     const layer = document.createElementNS(NS, "svg");
     layer.setAttribute("class", "loupe-layer"); layer.setAttribute("viewBox", `0 0 ${o.W} ${o.H}`); layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = `<defs><clipPath id="${id}"><circle r="${o.r || 92}"/></clipPath></defs>
-      <g clip-path="url(#${id})"><rect class="loupe-bg" x="-5000" y="-5000" width="10000" height="10000"/><use href="#${o.sceneId}"/></g>
+      <g clip-path="url(#${id})"><rect class="loupe-bg" x="-5000" y="-5000" width="10000" height="10000"/><use/></g>
       <circle class="loupe-ring" r="${o.r || 92}"/><circle class="loupe-ring2" r="${(o.r || 92) + 5}"/>
       <line class="loupe-handle" x1="0" y1="0" x2="0" y2="0"/>`;
     o.fig.appendChild(layer);
@@ -1126,7 +1136,14 @@ float caustic(vec2 q, float t) {
     place();
     return {
       get on() { return on; },
-      toggle(v = !on) { on = v; o.fig.classList.toggle("loupe-on", on); layer.style.display = on ? "block" : "none"; if (on) place(); },
+      toggle(v = !on) {
+        on = v;
+        // A hidden <use> still maintains a full SVG shadow tree in some browsers.
+        // Refer to the animated scene only while the magnifier is actually open.
+        if (on) use.setAttribute("href", "#" + o.sceneId); else use.removeAttribute("href");
+        o.fig.classList.toggle("loupe-on", on); layer.style.display = on ? "block" : "none";
+        if (on) place();
+      },
       sync() { const vb = (o.svg.getAttribute("viewBox") || "").trim(); if (vb) layer.setAttribute("viewBox", vb); },
     };
   }
@@ -1265,7 +1282,7 @@ float caustic(vec2 q, float t) {
 (function () {
   "use strict";
   const K = window.Folio, HM = window.HashModel;
-  const { box, rod, drum, ball, arcPath, radialTicks, line, faceText, pin, screw, path, f } = K;
+  const { box, rod, drum, ball, arcPath, radialTicks, line, faceText, pin, screw, path, f, svgEscape, localize } = K;
   const W = 1000, H = 600;
   const KEYS = HM.KEYS;
 
@@ -1320,8 +1337,8 @@ float caustic(vec2 q, float t) {
     for (const [x, y] of [[16, 16], [PL.x1 - 16, 16], [16, PL.y1 - 16], [PL.x1 - 16, PL.y1 - 16]]) S(screw(cam, x, y, 0, 3));
     const frontSeen = cam.view[1] > 0;
     if (frontSeen) S(box(cam, 245, PL.y1, -20, 230, 1.4, 15, { cls: "brass" }));
-    S(faceText(cam, [360, PL.y1 + 1.5, -10.4], [1, 0, 0], [0, 0, -1], "FOLIO · PLATE IV · HOW A HASH MAP RESOLVES COLLISIONS", 5));
-    S(faceText(cam, [360, PL.y1 + 1.5, -16.6], [1, 0, 0], [0, 0, -1], "JAVA String.hashCode · SPREAD h ^ h>>>16 · SLOT = h & (m − 1)", 3.4, { cls: "engr lo" }));
+    S(faceText(cam, [360, PL.y1 + 1.5, -10.4], [1, 0, 0], [0, 0, -1], "FOLIO · PLATE IV · HOW A HASH MAP RESOLVES COLLISIONS", 5, { i18n: true }));
+    S(faceText(cam, [360, PL.y1 + 1.5, -16.6], [1, 0, 0], [0, 0, -1], "JAVA String.hashCode · SPREAD h ^ h>>>16 · SLOT = h & (m − 1)", 3.4, { cls: "engr lo", i18n: true }));
     // Flat bases go down first: the bin rack and the front-row plates.
     S(box(cam, BX(0) - 36, 50, 0, BX(NB - 1) - BX(0) + 72, 60, 3, { groove: 3, cls: "pad" }));
     {
@@ -1363,7 +1380,7 @@ float caustic(vec2 q, float t) {
       // bit windows: five recessed frames, b4 … b0
       for (const sgn of [1, -1]) {
         const yy = sgn > 0 ? y1 + 0.05 : y0 - 0.05, ax = [sgn, 0, 0];
-        S(faceText(cam, [PRESS.x, yy, 10], ax, [0, 0, -1], "HASH PRESS", 5, { cls: "engr lo" }));
+        S(faceText(cam, [PRESS.x, yy, 10], ax, [0, 0, -1], "HASH PRESS", 5, { cls: "engr lo", i18n: true }));
       }
       if (cam.view[1] > 0) {
         let d = "";
@@ -1381,7 +1398,7 @@ float caustic(vec2 q, float t) {
       S(drum(cam, DIAL.x, DIAL.y, 2, DIAL.r + 2, 3, { cls: "base" }));
       S(drum(cam, DIAL.x, DIAL.y, 5, DIAL.r, 1.2, { capCls: "t-face" }));
       slot("dialFace");
-      S(faceText(cam, [DIAL.x, DIAL.y + DIAL.r + 2.6, 2], [1, 0, 0], [0, 1, 0], "SLOT = h & (m − 1)", 4, { cls: "engr lo" }));
+      S(faceText(cam, [DIAL.x, DIAL.y + DIAL.r + 2.6, 2], [1, 0, 0], [0, 1, 0], "SLOT = h & (m − 1)", 4, { cls: "engr lo", i18n: true }));
       slot("dial");
     } });
     // The card file: the keys waiting to be filed, the next one at the front.
@@ -1392,7 +1409,7 @@ float caustic(vec2 q, float t) {
       const wf = () => {
         S(box(cam, x0 - 1, y1 - w, 0, x1 - x0 + 2, w + 1, h, { cls: "drawer", hatch: 2.4 }));
         if (cam.view[1] > 0) S(box(cam, (x0 + x1) / 2 - 12, y1 + 1, 11, 24, 0.8, 8, { cls: "brass" }));
-        S(faceText(cam, [(x0 + x1) / 2, y1 + 1.9, 14.2], [1, 0, 0], [0, 0, -1], "KEYS", 4.6, { cls: "engr" }));
+        S(faceText(cam, [(x0 + x1) / 2, y1 + 1.9, 14.2], [1, 0, 0], [0, 0, -1], "KEYS", 4.6, { cls: "engr", i18n: true }));
         S(rod(cam, [(x0 + x1) / 2 - 8, y1 + 4, 6], [(x0 + x1) / 2 + 8, y1 + 4, 6], 1.3, { seg: 12 }));
       };
       const wl = () => S(box(cam, x0, y0 + w, 2, w, y1 - y0 - w * 2, h - 2, { cls: "drawer" }));
@@ -1416,19 +1433,19 @@ float caustic(vec2 q, float t) {
         const t = (aAng(a) * Math.PI) / 180;
         S(faceText(cam, [GA.x + (GA.r - 9) * Math.cos(t), FR + (GA.r - 9) * Math.sin(t) + 1.2, z], [1, 0, 0], [0, 1, 0], lab, 3.2, { cls: "engr lo" }));
       }
-      S(faceText(cam, [GA.x, FR + 8, z], [1, 0, 0], [0, 1, 0], "LOAD α = n/m", 3, { cls: "engr lo" }));
+      S(faceText(cam, [GA.x, FR + 8, z], [1, 0, 0], [0, 1, 0], "LOAD α = n/m", 3, { cls: "engr lo", i18n: true }));
       slot("gA");
     } });
     U.push({ at: [CNT.x, FR, 8], draw() {
       S(box(cam, CNT.x - 26, FR - 12, 0, 52, 24, 16, { hatch: 2.4, groove: 2, cls: "housing" }));
-      S(faceText(cam, [CNT.x, FR + 12.05, 4.2], [1, 0, 0], [0, 0, -1], "PROBES", 3.4, { cls: "engr lo" }));
-      S(faceText(cam, [CNT.x, FR - 12.05, 4.2], [-1, 0, 0], [0, 0, -1], "PROBES", 3.4, { cls: "engr lo" }));
+      S(faceText(cam, [CNT.x, FR + 12.05, 4.2], [1, 0, 0], [0, 0, -1], "PROBES", 3.4, { cls: "engr lo", i18n: true }));
+      S(faceText(cam, [CNT.x, FR - 12.05, 4.2], [-1, 0, 0], [0, 0, -1], "PROBES", 3.4, { cls: "engr lo", i18n: true }));
       slot("cnt");
     } });
     U.push({ at: [NM.x, FR, 8], draw() {
       S(box(cam, NM.x - 30, FR - 12, 0, 60, 24, 16, { hatch: 2.4, groove: 2, cls: "housing" }));
-      S(faceText(cam, [NM.x, FR + 12.05, 4.2], [1, 0, 0], [0, 0, -1], "KEYS n · SLOTS m", 3.2, { cls: "engr lo" }));
-      S(faceText(cam, [NM.x, FR - 12.05, 4.2], [-1, 0, 0], [0, 0, -1], "KEYS n · SLOTS m", 3.2, { cls: "engr lo" }));
+      S(faceText(cam, [NM.x, FR + 12.05, 4.2], [1, 0, 0], [0, 0, -1], "KEYS n · SLOTS m", 3.2, { cls: "engr lo", i18n: true }));
+      S(faceText(cam, [NM.x, FR - 12.05, 4.2], [-1, 0, 0], [0, 0, -1], "KEYS n · SLOTS m", 3.2, { cls: "engr lo", i18n: true }));
       slot("nm");
     } });
     U.push({ at: [KNOB.x, FR, 4], draw() {
@@ -1436,16 +1453,16 @@ float caustic(vec2 q, float t) {
       S(`<path class="ln mid" d="${radialTicks(cam, KNOB.x, FR, 3, KNOB.r - 1, KNOB.r + 2, Object.values(MODE_ANG))}"/>`);
       for (const [id, a] of Object.entries(MODE_ANG)) {
         const t = (a * Math.PI) / 180, lab = { chain: "CHAIN", linear: "LINEAR", quad: "QUAD" }[id];
-        S(faceText(cam, [KNOB.x + (KNOB.r + 3.4) * Math.cos(t), FR + (KNOB.r + 3.4) * Math.sin(t) - 0.6, 3], [1, 0, 0], [0, 1, 0], lab, 3, { cls: "engr" }));
+        S(faceText(cam, [KNOB.x + (KNOB.r + 3.4) * Math.cos(t), FR + (KNOB.r + 3.4) * Math.sin(t) - 0.6, 3], [1, 0, 0], [0, 1, 0], lab, 3, { cls: "engr", i18n: true }));
       }
       slot("knob");
     } });
     U.push({ at: [LEV.x, FR, 4], draw() {
       S(box(cam, LEV.x - 26, FR - 14, 0, 52, 28, 3, { groove: 2.5 }));
       S(box(cam, LEV.x - 13, FR - 2, 3, 26, 4, 1.4, { cls: "slotlip" }));
-      S(faceText(cam, [LEV.x - 15, FR + 10, 3], [1, 0, 0], [0, 1, 0], "AUTO", 3.2, { cls: "engr lo" }));
-      S(faceText(cam, [LEV.x + 15, FR + 10, 3], [1, 0, 0], [0, 1, 0], "FIXED", 3.2, { cls: "engr lo" }));
-      S(faceText(cam, [LEV.x, FR - 7, 3], [1, 0, 0], [0, 1, 0], "RESIZE AT .75", 2.8, { cls: "engr lo" }));
+      S(faceText(cam, [LEV.x - 15, FR + 10, 3], [1, 0, 0], [0, 1, 0], "AUTO", 3.2, { cls: "engr lo", i18n: true }));
+      S(faceText(cam, [LEV.x + 15, FR + 10, 3], [1, 0, 0], [0, 1, 0], "FIXED", 3.2, { cls: "engr lo", i18n: true }));
+      S(faceText(cam, [LEV.x, FR - 7, 3], [1, 0, 0], [0, 1, 0], "RESIZE AT .75", 2.8, { cls: "engr lo", i18n: true }));
       slot("lever");
     } });
     // The rail's posts stand among the other units; the rail, the trails and the carriage ride
@@ -1557,7 +1574,7 @@ float caustic(vec2 q, float t) {
       for (const dx of [-14, 14]) o += screw(cam, x + dx, RAIL.y, z + 12, 1.8);
       o += box(cam, x - 14, RAIL.y + 13, z - 6, 28, 0.8, 12, { cls: "brass" });
       const s = Math.round((x - BX(0)) / 58);
-      o += faceText(cam, [x, RAIL.y + 14, z + 2], [1, 0, 0], [0, 0, -1], x < BX(0) - 29 ? "PARK" : "SLOT " + Math.max(0, Math.min(NB - 1, s)), 5, { cls: "engr" });
+      o += faceText(cam, [x, RAIL.y + 14, z + 2], [1, 0, 0], [0, 0, -1], x < BX(0) - 29 ? "PARK" : "SLOT " + Math.max(0, Math.min(NB - 1, s)), 5, { cls: "engr", i18n: true });
       return o;
     },
     air() {
@@ -1570,18 +1587,18 @@ float caustic(vec2 q, float t) {
     bits() {
       const p = sc.press;
       if (!p) return faceText(cam, [PRESS.x, PRESS.y1 + 0.05, 48], [1, 0, 0], [0, 0, -1], "—", 5, { cls: "engr lo" });
-      const spin = performance.now() < sc.spinUntil;
+      const spin = !reduce.matches && performance.now() < sc.spinUntil;
       const v = HM.spread(p.h), b = HM.bits(v, 4), lowN = Math.log2(p.m);
       let o = "";
       for (let j = 0; j < 4; j++) {
         const cx = PRESS.x + (j - 1.5) * 19, ch = spin ? String((Math.random() * 2) | 0) : b[j], inMask = 3 - j < lowN;
         o += faceText(cam, [cx, PRESS.y1 + 0.05, 29.6], [1, 0, 0], [0, 0, -1], ch, 12, { cls: inMask && !spin ? "engr bit on" : "engr bit" });
       }
-      o += faceText(cam, [PRESS.x, PRESS.y1 + 0.05, 49], [1, 0, 0], [0, 0, -1], spin ? "reading…" : `${p.key} · ${HM.hex(p.h)}`, 5.2, { cls: "engr" });
+      o += faceText(cam, [PRESS.x, PRESS.y1 + 0.05, 49], [1, 0, 0], [0, 0, -1], spin ? "reading…" : `${p.key} · ${HM.hex(p.h)}`, 5.2, { cls: "engr", i18n: spin });
       if (!spin) {
         const xs = PRESS.x + (4 - lowN - 1.5) * 19 - 8, xe = PRESS.x + 1.5 * 19 + 8;
         o += `<path class="maskline" d="${line(cam, [xs, PRESS.y1 + 0.1, 22.6], [xe, PRESS.y1 + 0.1, 22.6])}"/>`;
-        o += faceText(cam, [PRESS.x, PRESS.y1 + 0.05, 16.4], [1, 0, 0], [0, 0, -1], `& ${p.m - 1} → slot ${v & (p.m - 1)}`, 4.6, { cls: "engr acc" });
+        o += faceText(cam, [PRESS.x, PRESS.y1 + 0.05, 16.4], [1, 0, 0], [0, 0, -1], `& ${p.m - 1} → slot ${v & (p.m - 1)}`, 4.6, { cls: "engr acc", i18n: true });
       }
       return o;
     },
@@ -1641,7 +1658,7 @@ float caustic(vec2 q, float t) {
     },
     hits() {
       let o = "";
-      const quad = (pts3, attrs, title) => `<path class="hit" ${attrs} d="${path(hull(pts3.map((p) => cam.p(p))))}"><title>${title}</title></path>`;
+      const quad = (pts3, attrs, title) => `<path class="hit" ${attrs} d="${path(hull(pts3.map((p) => cam.p(p))))}"><title data-i18n-source="${svgEscape(title)}">${svgEscape(localize(title))}</title></path>`;
       const D = DRAWER, dp = [];
       for (const x of [D.x0, D.x1]) for (const y of [D.y0, D.y1]) for (const z of [0, 50]) dp.push([x, y, z]);
       o += quad(dp, `data-act="insert"`, "File the next key");
@@ -1694,7 +1711,7 @@ float caustic(vec2 q, float t) {
       case "trails": return lay.mode + lay.keys.join(",") + (sc.trail ? sc.trail.key + sc.trail.upTo : "");
       case "carriage": return [sc.carX.toFixed(2), sc.mover && sc.mover.attached ? sc.mover.pos.map((v) => v.toFixed(1)).join() + sc.mover.alpha : ""].join("|");
       case "air": return sc.fliers.length || (sc.mover && !sc.mover.attached) ? Math.random() + "" : "none";
-      case "bits": return performance.now() < sc.spinUntil ? Math.random() + "" : (sc.press ? sc.press.key + sc.press.m : "-");
+      case "bits": return !reduce.matches && performance.now() < sc.spinUntil ? Math.random() + "" : (sc.press ? sc.press.key + sc.press.m : "-");
       case "dialFace": return sc.lidM + "";
       case "dial": return sc.dialA.toFixed(2);
       case "gA": return sc.gA.toFixed(2);
@@ -1882,7 +1899,10 @@ float caustic(vec2 q, float t) {
 
   /* ---------- frame loop ---------- */
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let last = 0, visible = true;
+  // The SVG scene is detailed; rebuilding its moving pieces at display refresh
+  // rate can monopolize the browser and make the surrounding navigation lag.
+  const PAINT_INTERVAL = 1000 / 20 - 1;
+  let last = 0, lastPaint = 0, visible = true;
   function tick(dt) {
     const hurry = ops.some((o) => o.user) ? 3 : 1;
     let left = dt * hurry;
@@ -1903,6 +1923,13 @@ float caustic(vec2 q, float t) {
     }
   }
   function frame(now) {
+    // Keep the current operation paused while the plate or tab is out of view;
+    // resume without jumping forward when it becomes visible again.
+    if (!visible || document.hidden) {
+      last = 0;
+      requestAnimationFrame(frame);
+      return;
+    }
     const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
     tick(reduce.matches ? 10 : dt);
     const k = reduce.matches ? 1 : 1 - Math.exp(-dt * 6);
@@ -1914,7 +1941,10 @@ float caustic(vec2 q, float t) {
     sc.knob += (MODE_ANG[st.mode] - sc.knob) * k;
     sc.lever += ((st.auto ? 0 : 1) - sc.lever) * k;
     if (!(sc.mover && sc.mover.attached)) sc.carX += (PRESS.x - sc.carX) * (reduce.matches ? 1 : 1 - Math.exp(-dt * 2.2));
-    if (visible) paint();
+    if (reduce.matches || now - lastPaint >= PAINT_INTERVAL) {
+      paint();
+      lastPaint = now;
+    }
     if (now - lastEmit > 150) { lastEmit = now; emit(); }
     requestAnimationFrame(frame);
   }
@@ -2059,8 +2089,13 @@ void main() {
     lightLayer.draw(cam, reduce.matches ? 2 : now / 1000, K.live.isDark());
     if (!reduce.matches) lightRaf = requestAnimationFrame(lightFrame);
   }
+  let turnPending = null, turnRaf = 0, lastTurnPaint = 0;
   function setMode(m) {
     mode = m;
+    if (m !== "3d") {
+      if (turnRaf) cancelAnimationFrame(turnRaf);
+      turnRaf = 0; turnPending = null;
+    }
     if (m === "3d") insp.close();
     fig.classList.toggle("mode-webgl", m === "webgl");
     fig.classList.toggle("mode-3d", m === "3d");
@@ -2076,13 +2111,28 @@ void main() {
     modes: [{ id: "svg", label: "SVG" }, { id: "webgl", label: "WebGL", ok: K.live.webglOK() }, { id: "3d", label: "3D" }],
     current: "svg", onSelect: setMode,
   });
-  let turnPending = null;
+  // Turning reprojects the entire drawing, so coalesce pointer updates and cap
+  // full scene rebuilds. Always keep the latest position and render the last one.
+  function paintTurn(now) {
+    if (!turnPending || mode !== "3d") { turnRaf = 0; return; }
+    if (!visible || document.hidden) {
+      turnRaf = requestAnimationFrame(paintTurn);
+      return;
+    }
+    if (now - lastTurnPaint < 1000 / 20 - 1) {
+      turnRaf = requestAnimationFrame(paintTurn);
+      return;
+    }
+    const [az, el] = turnPending;
+    turnPending = null; turnRaf = 0; lastTurnPaint = lastPaint = now;
+    mount(az, el); paint(true);
+  }
   const orb = K.live.orbit(fig, {
     az0: -24, el0: 30, wrap: true, azRange: [-180, 180], elRange: [8, 76], enabled: () => mode === "3d",
     onTurn(az, el) {
-      if (turnPending) { turnPending = [az, el]; return; }
+      if (mode !== "3d") return;
       turnPending = [az, el];
-      requestAnimationFrame(() => { const [a, e] = turnPending; turnPending = null; mount(a, e); paint(true); });
+      if (!turnRaf) turnRaf = requestAnimationFrame(paintTurn);
     },
   });
   fig.addEventListener("keydown", (e) => {
