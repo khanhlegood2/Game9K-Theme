@@ -24,8 +24,8 @@ export function PortalHome() {
             <h1>Chơi để<br/><em>trưởng thành.</em></h1>
             <p className="hero-lead">Những trò chơi được tuyển chọn để khơi mở trí tò mò, nuôi dưỡng nhân cách và giúp mỗi người khám phá điều tốt đẹp.</p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="#game-library">Khám phá thư viện <span>↘</span></Link>
-              <Link className="text-link" href="/standards">Tìm hiểu chuẩn Game9K <span>↗</span></Link>
+              <Link className="button button-primary" href="#game-library">Khám phá thư viện <span aria-hidden="true">↘</span></Link>
+              <Link className="text-link" href="/standards">Tìm hiểu chuẩn Game9K <span aria-hidden="true">↗</span></Link>
             </div>
             <div className="hero-note"><span className="seal">9K</span><span>Không phải mọi game đều được đưa lên.<br/><strong>Mỗi game đều cần có lý do để tồn tại.</strong></span></div>
           </div>
