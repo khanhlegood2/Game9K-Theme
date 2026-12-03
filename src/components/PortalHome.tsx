@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { categories, games } from "@/lib/catalog";
-import { GameCard } from "@/components/GameCard";
+import { games } from "@/lib/catalog";
+import { GameCatalog } from "@/components/GameCatalog";
 import { GameAtlas } from "@/components/GameAtlas";
 import { GameBook } from "@/components/GameBook";
 import { GameDay } from "@/components/GameDay";
@@ -14,11 +13,6 @@ import { useLanguage } from "@/components/i18n/LanguageProvider";
 
 export function PortalHome() {
   const { language } = useLanguage();
-  const [active, setActive] = useState<string>("Tất cả");
-  const visible = useMemo(
-    () => active === "Tất cả" ? games : games.filter((game) => game.category === active),
-    [active]
-  );
   const featured = games.find((game) => game.featured)!;
 
   return (
@@ -87,19 +81,7 @@ export function PortalHome() {
           <div><p className="section-kicker">THƯ VIỆN GAME</p><h2>Mỗi cuộc chơi<br/>mở ra điều mới.</h2></div>
           <p className="section-intro">Một thư viện được biên tập, không phải một dòng nội dung vô tận. Game9K chọn game dựa trên mục đích học hỏi, độ phù hợp và trải nghiệm lành mạnh.</p>
         </div>
-        <div className="catalog-toolbar">
-          <div className="category-tabs" role="group" aria-label="Lọc theo chủ đề">
-            {categories.map((category) => (
-              <button key={category} type="button" className={active === category ? "filter-chip is-active" : "filter-chip"} aria-pressed={active === category} onClick={() => setActive(category)}>{category}</button>
-            ))}
-          </div>
-          <span className="catalog-count" data-i18n-ignore aria-live="polite">
-            {visible.length} {language === "vi" ? "ý tưởng game" : visible.length === 1 ? "game concept" : "game concepts"}
-          </span>
-        </div>
-        <div className="game-grid">
-          {visible.map((game) => <GameCard game={game} key={game.slug}/>)}
-        </div>
+        <GameCatalog />
         <p className="prototype-note">Các tựa game hiện là concept minh hoạ cho trải nghiệm và tiêu chuẩn tuyển chọn, chưa phải game đã phát hành.</p>
       </section>
 

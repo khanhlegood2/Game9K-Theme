@@ -55,6 +55,29 @@ test("embedded illustrations follow their parent without changing user or exampl
   dom.window.close();
 });
 
+test("the ripple tank touch hint translates even when its simulation changes it after load", async () => {
+  const dom = new JSDOM('<!doctype html><iframe></iframe>', { url: "https://game9k.example/", runScripts: "outside-only", pretendToBeVisual: true });
+  const child = dom.window.document.querySelector("iframe").contentWindow;
+  const doc = child.document;
+  try {
+    doc.open();
+    doc.write('<!doctype html><html lang="en"><body><span data-corner="hint">Move across for f · up and down for spacing</span></body></html>');
+    doc.close();
+    child.eval(script);
+    const hint = doc.querySelector('[data-corner="hint"]');
+    hint.textContent = "Tap to set f and spacing · drag across for f";
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(hint.textContent, "Chạm để chỉnh tần số và khoảng cách · kéo ngang để chỉnh tần số");
+    const send = (language) => child.dispatchEvent(new child.MessageEvent("message", {
+      data: { type: "game9k:language", language }, source: dom.window
+    }));
+    send("en");
+    assert.equal(hint.textContent, "Tap to set f and spacing · drag across for f");
+    send("vi");
+    assert.equal(hint.textContent, "Chạm để chỉnh tần số và khoảng cách · kéo ngang để chỉnh tần số");
+  } finally { dom.window.close(); }
+});
+
 test("Folio live readouts translate and preserve example values in both languages", async () => {
   const fixtures = [
     {

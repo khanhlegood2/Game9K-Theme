@@ -7,6 +7,7 @@ const { renderToStaticMarkup } = require("react-dom/server");
 const { LanguageProvider } = require("../src/components/i18n/LanguageProvider.tsx");
 const { LanguageToggle } = require("../src/components/i18n/LanguageToggle.tsx");
 const { PortalHome } = require("../src/components/PortalHome.tsx");
+const { GameAtlas } = require("../src/components/GameAtlas.tsx");
 const AtlasPage = require("../src/app/atlas/page.tsx").default;
 const LoyaltyPage = require("../src/app/loyalty/page.tsx").default;
 const StandardsPage = require("../src/app/standards/page.tsx").default;
@@ -36,6 +37,26 @@ test("initial server markup uses Vietnamese before the language control hydrates
   assert.match(loyalty.querySelector(".loyalty-card:nth-child(2)").textContent, /HÀNH ĐỘNG/);
   const standards = render(React.createElement(StandardsPage));
   assert.equal(standards.querySelector(".standard-item:nth-child(7) h3").textContent, "Duyệt theo phiên bản");
+});
+
+test("homepage and standalone Atlas maps have separate SVG and accessibility IDs", () => {
+  const doc = render(React.createElement(React.Fragment, null,
+    React.createElement(GameAtlas), React.createElement(GameAtlas, { standalone: true })));
+  const maps = [...doc.querySelectorAll("svg.atlas-map")];
+  assert.equal(maps.length, 2);
+  const ids = [...doc.querySelectorAll("[id]")].map((element) => element.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const map of maps) {
+    for (const id of map.getAttribute("aria-labelledby").split(/\s+/)) {
+      assert.ok(map.querySelector(`[id="${id}"]`), `missing accessible label ${id}`);
+    }
+    for (const element of map.querySelectorAll("[clip-path], [fill]")) {
+      for (const name of ["clip-path", "fill"]) {
+        const match = element.getAttribute(name)?.match(/^url\(#([^)]+)\)$/);
+        if (match) assert.ok(map.querySelector(`[id="${match[1]}"]`), `missing SVG definition ${match[1]}`);
+      }
+    }
+  }
 });
 
 test("compact language labels keep full accessible names", () => {

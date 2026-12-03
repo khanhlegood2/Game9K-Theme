@@ -23,6 +23,7 @@
 
     ["Ripple tank", "Bể sóng"], ["RIPPLE TANK", "BỂ SÓNG"],
     ["Move across for f · up and down for spacing", "Di chuyển ngang để chỉnh tần số · lên xuống để chỉnh khoảng cách"],
+    ["Tap to set f and spacing · drag across for f", "Chạm để chỉnh tần số và khoảng cách · kéo ngang để chỉnh tần số"],
     ["Two dippers, in phase: the sources", "Hai đầu tạo sóng cùng pha: nguồn sóng"],
     ["Tank on legs, bridge and vibrating bar", "Bể trên chân đỡ, cầu đỡ và thanh rung"],
     ["The paper, 21.2 cm down: the pattern 1.53× life size", "Tờ giấy cách 21,2 cm bên dưới: hình ảnh lớn gấp 1,53 lần"],
