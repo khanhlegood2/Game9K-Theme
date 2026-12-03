@@ -23,6 +23,10 @@ const zones = [
 ];
 
 export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
+  // The homepage can remain mounted while the standalone Atlas is displayed.
+  // Give each map its own SVG definitions and accessible title/description.
+  const id = (name: string) => `${standalone ? "atlas" : "home-atlas"}-${name}`;
+
   return (
     <section className="atlas-section">
       <div className="container">
@@ -39,17 +43,17 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
         <figure className="atlas-figure">
           <AtlasMagnifier>
           <div className="atlas-map-stage" tabIndex={0} role="region" aria-label="Bản đồ tương tác Game9K. Có thể cuộn ngang để xem toàn bộ bản đồ.">
-            <svg className="atlas-map" viewBox="0 0 1400 780" role="group" aria-labelledby="atlas-title atlas-desc">
-              <title id="atlas-title">Game9K Play Atlas — bản đồ các vùng trải nghiệm game</title>
-              <desc id="atlas-desc">Bản đồ địa hình cách điệu với năm vùng game, ranh giới kiểm duyệt Game9K, cổng review và con đường từ khu studio đến thư viện game được tuyển chọn.</desc>
+            <svg className="atlas-map" viewBox="0 0 1400 780" role="group" aria-labelledby={`${id("title")} ${id("desc")}`}>
+              <title id={id("title")}>Game9K Play Atlas — bản đồ các vùng trải nghiệm game</title>
+              <desc id={id("desc")}>Bản đồ địa hình cách điệu với năm vùng game, ranh giới kiểm duyệt Game9K, cổng review và con đường từ khu studio đến thư viện game được tuyển chọn.</desc>
               <defs>
-                <clipPath id="atlas-land-clip">
+                <clipPath id={id("land-clip")}>
                   <path d="M220 198 L575 112 L1038 151 L1246 344 L1160 599 L770 706 L337 660 L170 444 Z"/>
                 </clipPath>
-                <pattern id="atlas-yard-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+                <pattern id={id("yard-hatch")} width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
                   <path d="M0 0 V10" stroke="var(--atlas-yard-line)" strokeWidth="1"/>
                 </pattern>
-                <pattern id="atlas-water-pattern" width="22" height="12" patternUnits="userSpaceOnUse">
+                <pattern id={id("water-pattern")} width="22" height="12" patternUnits="userSpaceOnUse">
                   <path d="M0 6 Q5 1 11 6 T22 6" fill="none" stroke="var(--atlas-water)" strokeWidth="1" opacity=".42"/>
                 </pattern>
               </defs>
@@ -64,10 +68,10 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
               </g>
 
               <path className="atlas-water-bank" d="M34 735 C200 674 302 754 476 714 S770 691 924 735 S1180 757 1370 698" fill="none"/>
-              <path d="M34 735 C200 674 302 754 476 714 S770 691 924 735 S1180 757 1370 698 L1370 780 L34 780 Z" fill="url(#atlas-water-pattern)" opacity=".45"/>
+              <path d="M34 735 C200 674 302 754 476 714 S770 691 924 735 S1180 757 1370 698 L1370 780 L34 780 Z" fill={`url(#${id("water-pattern")})`} opacity=".45"/>
 
               <path className="atlas-land-fill" d="M220 198 L575 112 L1038 151 L1246 344 L1160 599 L770 706 L337 660 L170 444 Z"/>
-              <g clipPath="url(#atlas-land-clip)" className="atlas-land-contours" aria-hidden="true">
+              <g clipPath={`url(#${id("land-clip")})`} className="atlas-land-contours" aria-hidden="true">
                 {Array.from({ length: 24 }, (_, i) => <path key={"field-"+i} d={contourPath(i, 1.8)} className={i % 6 === 0 ? "atlas-contour atlas-contour-major" : "atlas-contour"}/>)}
               </g>
 
@@ -146,7 +150,7 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
 
               <g className="atlas-yard">
                 <path d="M1175 625 L1328 612 L1352 704 L1194 718 Z" className="atlas-yard-boundary"/>
-                <path d="M1183 632 L1320 621 L1341 697 L1201 708 Z" fill="url(#atlas-yard-hatch)" opacity=".55"/>
+                <path d="M1183 632 L1320 621 L1341 697 L1201 708 Z" fill={`url(#${id("yard-hatch")})`} opacity=".55"/>
                 <path d="M1200 640 L1260 635 L1267 665 L1207 670 Z M1280 633 L1317 630 L1324 664 L1287 668 Z" className="atlas-yard-buildings"/>
                 <circle cx="1284" cy="650" r="15" className="atlas-yard-pin"/>
                 <path d="M1278 650 L1290 650 M1284 644 L1284 656" className="atlas-yard-cross"/>

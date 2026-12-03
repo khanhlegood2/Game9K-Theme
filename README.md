@@ -200,6 +200,8 @@ The six concept-game cards and their detail-page thumbnails use local interactiv
 
 These are animated editorial illustrations, not playable Game9K games or evidence that the concept games have been built. Their original hover and keyboard interactions remain available inside the thumbnails. The six standalone HTML figures and the MIT notice are stored locally in public/anatomy/.
 
+The catalogue hides non-matching cards instead of remounting their interactive frames. After the homepage has been visited, the root layout also retains it hidden during client-side navigation, avoiding expensive synchronous frame teardown. The figures pause when out of view and resume on return; their state is kept until the browser reloads or closes the page. A fresh visit to another route does not mount the homepage. The two Atlas maps use separate SVG and accessibility IDs when both are mounted.
+
 ## Interactive Folio illustrations
 
 Game9K embeds four interactive educational plates adapted from [Folio Anatomy](https://github.com/khanhlegood2/folio-anatomy) and its [live documentation](https://ramakm.github.io/folio-anatomy/docs/):
