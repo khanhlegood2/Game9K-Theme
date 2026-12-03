@@ -715,6 +715,9 @@ body { padding:0!important; }
     return `M${f(p[0])} ${f(p[1])}L${f(q[0])} ${f(q[1])}`;
   }
 
+  const svgEscape = (value) => String(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  const localize = (value) => typeof root.game9kIllustration?.translate === "function" ? root.game9kIllustration.translate(value) : value;
+
   /* Text engraved in a plane: ax is the world direction of the baseline, ay the world
      direction of "down" on the glyphs. Size is in world units. */
   function faceText(cam, origin, ax, ay, str, size, o = {}) {
@@ -723,8 +726,11 @@ body { padding:0!important; }
     const p0 = cam.p(origin);
     const px = cam.p(add(origin, ax)), py = cam.p(add(origin, ay));
     const a = (px[0] - p0[0]), b = (px[1] - p0[1]), c = (py[0] - p0[0]), d = (py[1] - p0[1]);
-    const esc = String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-    return `<text class="${o.cls || "engr"}" text-anchor="${o.anchor || "middle"}" font-size="${size}" transform="matrix(${f(a)} ${f(b)} ${f(c)} ${f(d)} ${f(p0[0])} ${f(p0[1])})">${esc}</text>`;
+    // Keep the source on translated labels so a language switch can restore it,
+    // including when this piece was last redrawn while Vietnamese was selected.
+    const source = o.i18n ? ` data-i18n-source="${svgEscape(str)}"` : "";
+    const text = o.i18n ? localize(str) : str;
+    return `<text class="${o.cls || "engr"}" text-anchor="${o.anchor || "middle"}" font-size="${size}" transform="matrix(${f(a)} ${f(b)} ${f(c)} ${f(d)} ${f(p0[0])} ${f(p0[1])})"${source}>${svgEscape(text)}</text>`;
   }
 
   /* A specimen pin: a small numbered disc set on a part, never a leader line. */
@@ -781,7 +787,7 @@ body { padding:0!important; }
   /* A point on a ring around an axis, at angle t: for parts that orbit a shaft. */
   function orbitPt(c, axis, r, t) { const [, u, v] = basis(axis); return ringPt(c, u, v, r, t); }
 
-  root.Folio = { camera, fit, path, box, rod, drum, ball, ringPath, arcPath, radialTicks, line, faceText, pin, screw, toneOf, f, add, sub, mul, dot, norm, cross, LIGHT, prism, ringArc, orbitPt };
+  root.Folio = { camera, fit, path, box, rod, drum, ball, ringPath, arcPath, radialTicks, line, faceText, pin, screw, toneOf, f, add, sub, mul, dot, norm, cross, LIGHT, prism, ringArc, orbitPt, svgEscape, localize };
 })(typeof window !== "undefined" ? window : globalThis);
 
 /* Folio live kit: the three views of a plate.
@@ -1101,7 +1107,7 @@ float caustic(vec2 q, float t) {
     const layer = document.createElementNS(NS, "svg");
     layer.setAttribute("class", "loupe-layer"); layer.setAttribute("viewBox", `0 0 ${o.W} ${o.H}`); layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = `<defs><clipPath id="${id}"><circle r="${o.r || 92}"/></clipPath></defs>
-      <g clip-path="url(#${id})"><rect class="loupe-bg" x="-5000" y="-5000" width="10000" height="10000"/><use href="#${o.sceneId}"/></g>
+      <g clip-path="url(#${id})"><rect class="loupe-bg" x="-5000" y="-5000" width="10000" height="10000"/><use/></g>
       <circle class="loupe-ring" r="${o.r || 92}"/><circle class="loupe-ring2" r="${(o.r || 92) + 5}"/>
       <line class="loupe-handle" x1="0" y1="0" x2="0" y2="0"/>`;
     o.fig.appendChild(layer);
@@ -1126,7 +1132,14 @@ float caustic(vec2 q, float t) {
     place();
     return {
       get on() { return on; },
-      toggle(v = !on) { on = v; o.fig.classList.toggle("loupe-on", on); layer.style.display = on ? "block" : "none"; if (on) place(); },
+      toggle(v = !on) {
+        on = v;
+        // A hidden <use> still maintains a full SVG shadow tree in some browsers.
+        // Refer to the animated scene only while the magnifier is actually open.
+        if (on) use.setAttribute("href", "#" + o.sceneId); else use.removeAttribute("href");
+        o.fig.classList.toggle("loupe-on", on); layer.style.display = on ? "block" : "none";
+        if (on) place();
+      },
       sync() { const vb = (o.svg.getAttribute("viewBox") || "").trim(); if (vb) layer.setAttribute("viewBox", vb); },
     };
   }
@@ -1313,10 +1326,10 @@ float caustic(vec2 q, float t) {
     S(box(cam, 0, 0, -24, PL.x1, PL.y1, 24, { hatch: 2.2, groove: 7, cls: "floor" }));
     for (const [x, y] of [[16, 16], [PL.x1 - 16, 16], [16, PL.y1 - 16], [PL.x1 - 16, PL.y1 - 16]]) S(screw(cam, x, y, 0, 3));
     if (cam.view[1] > 0) S(box(cam, 370, PL.y1, -19, 240, 1.4, 15, { cls: "brass" }));
-    S(faceText(cam, [490, PL.y1 + 1.5, -9.4], X, [0, 0, -1], "FOLIO · PLATE III · A POWER GRID IN MINIATURE", 5.2));
-    S(faceText(cam, [490, PL.y1 + 1.5, -15.4], X, [0, 0, -1], "ONE GENERATOR · TWO TRANSFORMERS · ONE LINE · ONE TOWN · 50 Hz", 3.3, { cls: "engr lo" }));
+    S(faceText(cam, [490, PL.y1 + 1.5, -9.4], X, [0, 0, -1], "FOLIO · PLATE III · A POWER GRID IN MINIATURE", 5.2, { i18n: true }));
+    S(faceText(cam, [490, PL.y1 + 1.5, -15.4], X, [0, 0, -1], "ONE GENERATOR · TWO TRANSFORMERS · ONE LINE · ONE TOWN · 50 Hz", 3.3, { cls: "engr lo", i18n: true }));
     if (cam.view[1] < 0) S(box(cam, 370, -1.4, -19, 240, 1.4, 15, { cls: "brass" }));
-    S(faceText(cam, [490, -1.5, -9.4], [-1, 0, 0], [0, 0, -1], "FOLIO · PLATE III · THE GRID SEEN FROM BEHIND", 5.2));
+    S(faceText(cam, [490, -1.5, -9.4], [-1, 0, 0], [0, 0, -1], "FOLIO · PLATE III · THE GRID SEEN FROM BEHIND", 5.2, { i18n: true }));
 
     const U = [];
     // The water tank and penstock
@@ -1408,7 +1421,7 @@ float caustic(vec2 q, float t) {
         const loop = [[xl, 150, 18], [xr, 150, 18], [xr, 150, 112], [xl, 150, 112]];
         const id = "fx" + flux.length; flux.push(id);
         S(`<path id="${id}" class="flux" d="${path(loop.map((p) => cam.p(p[0], api.backIsFar ? 158.5 : 141.5, p[2])))}"/>`);
-        S(faceText(cam, [(xl + xr) / 2, 192.2, 4], X, [0, 0, -1], name, 3.6, { cls: "engr lo" }));
+        S(faceText(cam, [(xl + xr) / 2, 192.2, 4], X, [0, 0, -1], name, 3.6, { cls: "engr lo", i18n: true }));
       } });
     }
     transformer(T1.x0, T1.xl, T1.xr, false, "STEP-UP · 11 kV TO LINE");
@@ -1489,7 +1502,7 @@ float caustic(vec2 q, float t) {
       for (let k = 0; k <= 16; k++) (k % 4 === 0 ? mj : mn).push(180 + (k / 16) * 180);
       S(`<path class="ln lo" d="${radialTicks(cam, g.x, FRONT, z, g.r * 0.8, g.r * 0.92, mn)}"/><path class="ln mid" d="${radialTicks(cam, g.x, FRONT, z, g.r * 0.7, g.r * 0.92, mj)}${arcPath(cam, g.x, FRONT, z, g.r * 0.92, 180, 360, 24)}"/>`);
       if (g.id === "gF") S(`<path class="ln zero" d="${arcPath(cam, g.x, FRONT, z, g.r * 0.86, ang(48), ang(G.P0.ufls), 8)}"/><path class="ln mid" d="${radialTicks(cam, g.x, FRONT, z, g.r * 0.55, g.r * 0.95, [ang(50)])}"/>`);
-      S(faceText(cam, [g.x, FRONT + g.r + 8.2, 2], X, [0, 0, -1], g.label, 3.2, { cls: "engr lo" }));
+      S(faceText(cam, [g.x, FRONT + g.r + 8.2, 2], X, [0, 0, -1], g.label, 3.2, { cls: "engr lo", i18n: true }));
       slot(g.id);
     } });
     U.push({ at: [CTRL.demand, FRONT, 6], draw() {
@@ -1497,7 +1510,7 @@ float caustic(vec2 q, float t) {
       const tk = [];
       for (let k = 0; k <= 14; k++) tk.push(160 + (k / 14) * 220);
       S(`<path class="ln lo" d="${radialTicks(cam, CTRL.demand, FRONT, 3, 15, 17.5, tk)}"/>`);
-      S(faceText(cam, [CTRL.demand, FRONT + 22.2, 1.5], X, [0, 0, -1], "TOWN DEMAND", 3.2, { cls: "engr lo" }));
+      S(faceText(cam, [CTRL.demand, FRONT + 22.2, 1.5], X, [0, 0, -1], "TOWN DEMAND", 3.2, { cls: "engr lo", i18n: true }));
       slot("kD");
     } });
     U.push({ at: [CTRL.volt, FRONT, 6], draw() {
@@ -1507,13 +1520,13 @@ float caustic(vec2 q, float t) {
         S(faceText(cam, [CTRL.volt + 19 * Math.cos(t), FRONT + 19 * Math.sin(t) + 1.2, 3], X, Y, String(kv), 3.2));
       });
       S(`<path class="ln mid" d="${radialTicks(cam, CTRL.volt, FRONT, 3, 11.5, 14, VANG)}"/>`);
-      S(faceText(cam, [CTRL.volt, FRONT + 22.2, 1.5], X, [0, 0, -1], "LINE kV", 3.2, { cls: "engr lo" }));
+      S(faceText(cam, [CTRL.volt, FRONT + 22.2, 1.5], X, [0, 0, -1], "LINE kV", 3.2, { cls: "engr lo", i18n: true }));
       slot("kV");
     } });
     U.push({ at: [CTRL.brk, FRONT, 8], draw() {
       S(box(cam, CTRL.brk - 20, FRONT - 16, 0, 40, 32, 3, { groove: 2.5 }));
       S(box(cam, CTRL.brk - 7, FRONT - 7, 3, 14, 14, 8, { cls: "housing" }));
-      S(faceText(cam, [CTRL.brk, FRONT + 16.2, 1.5], X, [0, 0, -1], "BREAKER", 3.2, { cls: "engr lo" }));
+      S(faceText(cam, [CTRL.brk, FRONT + 16.2, 1.5], X, [0, 0, -1], "BREAKER", 3.2, { cls: "engr lo", i18n: true }));
       slot("brk");
     } });
 

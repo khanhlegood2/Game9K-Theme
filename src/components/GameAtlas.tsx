@@ -15,11 +15,11 @@ function contourPath(index: number, variant: number) {
 }
 
 const zones = [
-  { name: "Parable Grove", sub: "Kinh Thánh & dụ ngôn", href: "/games/parable-path", mark: "circle" },
-  { name: "Wisdom Ridge", sub: "Tư duy & giải đố", href: "/games/wisdom-workshop", mark: "triangle" },
-  { name: "Discovery Fields", sub: "Khoa học & khám phá", href: "/games/seed-and-seasons", mark: "diamond" },
-  { name: "Maker Meadow", sub: "Sáng tạo & ngôn ngữ", href: "/games/word-builders", mark: "circle" },
-  { name: "Kindred Crossing", sub: "Kỹ năng sống & hợp tác", href: "/games/kindred-quest", mark: "diamond" }
+  { name: "Rừng Dụ ngôn", sub: "Kinh Thánh & dụ ngôn", href: "/games/parable-path", mark: "circle" },
+  { name: "Đồi Trí tuệ", sub: "Tư duy & giải đố", href: "/games/wisdom-workshop", mark: "triangle" },
+  { name: "Cánh đồng Khám phá", sub: "Khoa học & khám phá", href: "/games/seed-and-seasons", mark: "diamond" },
+  { name: "Đồng cỏ Sáng tạo", sub: "Sáng tạo & ngôn ngữ", href: "/games/word-builders", mark: "circle" },
+  { name: "Bến Gắn kết", sub: "Kỹ năng sống & hợp tác", href: "/games/kindred-quest", mark: "diamond" }
 ];
 
 export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
@@ -83,23 +83,23 @@ export function GameAtlas({ standalone = false }: { standalone?: boolean }) {
 
               <g className="atlas-zone-labels">
                 <a href="/games/parable-path" className="atlas-zone atlas-zone-parable">
-                  <text x="342" y="254" className="atlas-zone-name">Parable Grove</text>
+                  <text x="342" y="254" className="atlas-zone-name">{zones[0].name}</text>
                   <text x="342" y="278" className="atlas-zone-sub">Kinh Thánh &amp; dụ ngôn</text>
                 </a>
                 <a href="/games/wisdom-workshop" className="atlas-zone atlas-zone-wisdom">
-                  <text x="711" y="222" className="atlas-zone-name">Wisdom Ridge</text>
+                  <text x="711" y="222" className="atlas-zone-name">{zones[1].name}</text>
                   <text x="711" y="246" className="atlas-zone-sub">Tư duy &amp; giải đố</text>
                 </a>
                 <a href="/games/seed-and-seasons" className="atlas-zone atlas-zone-discovery">
-                  <text x="1046" y="291" className="atlas-zone-name">Discovery Fields</text>
-                  <text x="1046" y="315" className="atlas-zone-sub">Khoa học &amp; khám phá</text>
+                  <text x="920" y="291" className="atlas-zone-name">{zones[2].name}</text>
+                  <text x="920" y="315" className="atlas-zone-sub">Khoa học &amp; khám phá</text>
                 </a>
                 <a href="/games/word-builders" className="atlas-zone atlas-zone-maker">
-                  <text x="790" y="499" className="atlas-zone-name">Maker Meadow</text>
+                  <text x="790" y="499" className="atlas-zone-name">{zones[3].name}</text>
                   <text x="790" y="523" className="atlas-zone-sub">Sáng tạo &amp; ngôn ngữ</text>
                 </a>
                 <a href="/games/kindred-quest" className="atlas-zone atlas-zone-kindred">
-                  <text x="342" y="556" className="atlas-zone-name">Kindred Crossing</text>
+                  <text x="342" y="556" className="atlas-zone-name">{zones[4].name}</text>
                   <text x="342" y="580" className="atlas-zone-sub">Kỹ năng sống &amp; hợp tác</text>
                 </a>
               </g>
